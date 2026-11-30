@@ -21,16 +21,16 @@
           "url": "https://open.spotify.com/artist/1DevMHY3GQWCIDWbkoaHQe"
         },
         {
-          "name": "void",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f17865cc3ebb79d98c6ac627b736",
-          "url": "https://open.spotify.com/artist/5ySK6tR70ZunnmPEHCrCwF"
-        },
-        {
           "name": "Skepta",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f1789b4eb6af9fdcc71799c5c5ba",
           "url": "https://open.spotify.com/artist/2p1fiYHYiXz9qi0JJyxBzN"
+        },
+        {
+          "name": "void",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f17865cc3ebb79d98c6ac627b736",
+          "url": "https://open.spotify.com/artist/5ySK6tR70ZunnmPEHCrCwF"
         },
         {
           "name": "Cap1talA",
@@ -45,10 +45,10 @@
           "url": "https://open.spotify.com/artist/137W8MRPWKqSmrBGDBFSop"
         },
         {
-          "name": "Drake",
+          "name": "Anderson .Paak",
           "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f1784293385d324db8558179afd9",
-          "url": "https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4"
+          "image": "https://i.scdn.co/image/ab6761610000f17896287bd47570ff13f0c01496",
+          "url": "https://open.spotify.com/artist/3jK9MiCrA42lLAdMGUZpwa"
         }
       ]
     },
@@ -97,10 +97,10 @@
           "url": "https://open.spotify.com/artist/6fxyWrfmjcbj5d12gXeiNV"
         },
         {
-          "name": "CONNIE",
+          "name": "Quavo",
           "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f178b4531a5d306cf9171368f909",
-          "url": "https://open.spotify.com/artist/1DevMHY3GQWCIDWbkoaHQe"
+          "image": "https://i.scdn.co/image/ab6761610000f178516b687c9a1571dd3ecb5e05",
+          "url": "https://open.spotify.com/artist/0VRj0yCOv2FXJNP47XQnx5"
         }
       ]
     },
@@ -131,16 +131,16 @@
           "url": "https://open.spotify.com/artist/0Y5tJX1MQlPlqiwlOH1tJY"
         },
         {
-          "name": "Tory Lanez",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f1780bb76de09defd5d14e735176",
-          "url": "https://open.spotify.com/artist/2jku7tDXc6XoB6MO2hFuqg"
-        },
-        {
           "name": "Zach Bryan",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f1786492861f8e00ecfb8cabea3f",
           "url": "https://open.spotify.com/artist/40ZNYROS4zLfyyBSs2PGe2"
+        },
+        {
+          "name": "Tory Lanez",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f1780bb76de09defd5d14e735176",
+          "url": "https://open.spotify.com/artist/2jku7tDXc6XoB6MO2hFuqg"
         },
         {
           "name": "Gunna",
