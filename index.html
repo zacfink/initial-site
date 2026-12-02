@@ -3228,6 +3228,7 @@ html { touch-action: manipulation; } /* no double-tap zoom; pinch still works */
             .filter((n) => shown(n.href) && (!/^#/.test(n.href) || SECTIONS.includes(n.href.slice(1))))
             .map((n) => `<a href="${esc(safeUrl(n.href))}">${esc(n.label)}</a>`)
             .join("") +
+            (SITE.nav.some((n) => /\/apps/.test(n.href)) ? "" : `<a href="/apps/">Apps</a>`) +
             // the phone menu's sign-off: who, where, and every way to reach me
             `<div class="nav-foot"><span class="nav-stamp">${esc(SITE.brand)}<span class="dot">.</span></span><span class="nav-where">${esc((SITE.about.facts.find((f) => /stud/i.test(f.label)) || {}).value || "")}</span><span class="nav-links">${footLinks}</span></div>` +
             `<button class="nav-log" type="button" data-open-log aria-controls="log" aria-expanded="false" hidden><span class="nav-log-dot" aria-hidden="true"></span><span class="nav-log-label">Log</span></button>`;
