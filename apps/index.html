@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Apps — Zac Finkelstein</title>
+<meta name="description" content="Mac and iPhone apps built by Zac Finkelstein — Brain, SupaBaseFolder, Roundtable, Notch, Glisse, Nod, and more.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f7;--card:#ffffff;--ink:#0a0a0a;--ink2:#4a4e57;--mute:#5a5f66;--line:#e3e5e8;--accent:#3a35ff;--ok:#1f9d55;--display:"Space Grotesk",-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#17171e;--ink:#f3f3f8;--ink2:#b8b8c4;--mute:#828290;--line:#262631}}
+*{box-sizing:border-box}
+html{touch-action:manipulation}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:26px 20px 72px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+.brand .mark{width:40px;height:40px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.15))}
+.brand h1{margin:0;font-family:var(--display);font-size:22px;letter-spacing:-.03em;font-weight:700}
+.brand small{display:block;font-size:12px;color:var(--mute);margin-top:-2px}
+.controls{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.back{font-size:12.5px;color:var(--mute);text-decoration:none;font-weight:500}
+.back:hover{color:var(--ink)}
+.seg{display:inline-flex;background:color-mix(in srgb,var(--ink) 6%,transparent);padding:3px;border-radius:11px;gap:2px}
+.seg button{border:0;background:none;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:8px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.hero{background:linear-gradient(135deg,#111118,#231e54);color:#fff;border-radius:22px;padding:24px 26px;display:flex;align-items:center;gap:22px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:240px;height:240px;background:radial-gradient(circle,#3a35ff66,transparent 70%);pointer-events:none}
+.hero .hicon{width:76px;height:76px;flex:none;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
+.hero .tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#a5b4fc;font-weight:700}
+.hero h2{margin:2px 0 4px;font-family:var(--display);font-size:23px;letter-spacing:-.03em}
+.hero p{margin:0;color:#d4d4e0;font-size:13.5px;max-width:520px}
+.hero .act{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:7px 18px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none;white-space:nowrap}
+.btn.soft{background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent)}
+.btn.muted{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--mute);cursor:default}
+.btn.white{background:#fff;color:#0a0a0a}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 12px}
+.sec h3{margin:0;font-family:var(--display);font-size:17px;letter-spacing:-.02em}
+.sec span{font-size:12px;color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(410px,1fr));gap:12px;margin-bottom:28px}
+@media (max-width:640px){.list{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}.hero .act{margin-left:0;align-items:flex-start}}
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px;transition:transform .15s,border-color .15s}
+.app:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.aicon{width:58px;height:58px;flex:none;filter:drop-shadow(0 5px 10px rgba(0,0,0,.14))}
+.info{min-width:0;flex:1}
+.info .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.info b{font-family:var(--display);font-size:15.5px;letter-spacing:-.02em}
+.ver{font-size:11px;color:var(--mute);background:color-mix(in srgb,var(--ink) 6%,transparent);padding:1px 6px;border-radius:6px;font-variant-numeric:tabular-nums}
+.ver.live{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);font-weight:600}
+.pill-tag{font-size:10.5px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:1px 7px;border-radius:999px;font-weight:600}
+.info p{margin:3px 0 0;font-size:12.5px;color:var(--ink2)}
+.info small{display:block;margin-top:4px;font-size:11.5px;color:var(--mute)}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.right small{font-size:10.5px;color:var(--mute)}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);z-index:40;align-items:center;justify-content:center;padding:18px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:22px;max-width:470px;width:100%;padding:22px 24px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.mhd{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.mhd .aicon{width:54px;height:54px}
+.mhd h3{margin:0;font-family:var(--display);font-size:19px}
+.mhd small{color:var(--mute);font-size:12px}
+.mhd .x{margin-left:auto;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
+.steps{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.step{background:color-mix(in srgb,var(--ink) 3.5%,transparent);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px}
+.step b{display:block;margin-bottom:4px;font-size:12.5px}
+.cmd{display:flex;align-items:center;gap:8px;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:11.5px ui-monospace,Menlo,monospace}
+.cmd code{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmd button{border:0;background:var(--accent);color:#fff;border-radius:6px;padding:3px 9px;font:inherit;font-size:11px;cursor:pointer}
+footer{margin-top:32px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{color:inherit}
+</style></head><body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">
+      <div class="mark" id="zmark"></div>
+      <div><h1>Zac's Apps</h1><small id="sub">Mac apps + Mac-paired companions</small></div>
+    </a>
+    <div class="controls">
+      <a class="back" href="/">← zacfinkelstein.ca</a>
+      <div class="seg" id="seg">
+        <button data-p="mac" class="on">Mac Apps</button>
+        <button data-p="phone">iPhone Apps</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero" id="hero"></div>
+
+  <div class="sec"><h3 id="sec-title">Mac Apps & Companions</h3><span id="sec-count"></span></div>
+  <div class="list" id="apps"></div>
+
+  <footer>
+    <span>Versions & downloads auto-sync from <a href="https://github.com/zacfink" target="_blank" rel="noopener">github.com/zacfink</a></span>
+    <a href="/">zacfinkelstein.ca</a>
+  </footer>
+</div>
+
+<div class="modal-bg" id="mbg"><div class="modal" id="modal"></div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+function iconSvg({letter, dot, bg1="#ffffff", bg2="#f3f3f8", ink="#3a35ff", serif=false, dark=false, xOff=-6, dotX=74.5, dotY=68.5, dotR=6.3, multi=false, id}) {
+  const fam = serif ? 'Georgia,"New York",serif' : '"Space Grotesk",-apple-system,sans-serif';
+  const dotEl = multi
+    ? `<circle cx="71.5" cy="69.5" r="4.9" fill="#d97757"/><circle cx="79.8" cy="61.2" r="4.1" fill="#4f7cff"/><circle cx="79.8" cy="70.5" r="3.6" fill="#10a37f"/>`
+    : `<circle cx="${dotX}" cy="${dotY}" r="${dotR}" fill="${dot}"/>`;
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="g-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+    <rect x="1" y="1" width="98" height="98" rx="22.5" fill="url(#g-${id})" stroke="${dark?'rgba(255,255,255,.12)':'rgba(0,0,0,.07)'}" stroke-width="1"/>
+    <text x="${50+xOff}" y="53" text-anchor="middle" dominant-baseline="central" font-size="${serif?60:64}" font-weight="700" font-family='${fam}' fill="${ink}">${letter}</text>
+    ${dotEl}
+  </svg>`;
+}
+
+const APPS = {
+  mac: [
+    {id:"brain", repo:"brain", name:"Brain", ver:"v1.0.0", companion:"Mac + iPhone", desc:"Plain-markdown second brain with tiles, nudges, daily briefs, and a phone web app.", note:"Open source · auto-checks GitHub Releases", size:"macOS · GitHub Release", url:"https://github.com/zacfink/brain/releases/latest", cmd:"git clone https://github.com/zacfink/brain.git", pair:"Set up on Mac first, then add the synced mobile page to your iPhone Home Screen.", icon:{letter:"B", dot:"#2f855a", bg1:"#ffc363", bg2:"#f49b24", ink:"#1a1204", serif:true, xOff:-6.5, dotX:75}},
+    {id:"supa", repo:"SupaBaseFolder", name:"SupaBaseFolder", ver:"v1.1.0", desc:"Keep Supabase tables live as .xlsx and .json files right in Finder, syncing both ways.", note:"Direct .dmg download · Apple Silicon", size:"macOS · .dmg", url:"https://github.com/zacfink/SupaBaseFolder/releases/latest", cmd:"git clone https://github.com/zacfink/SupaBaseFolder.git", icon:{letter:"S", dot:"#3ecf8e", xOff:-5.5, dotX:74}},
+    {id:"notch", repo:"boring.notch", name:"Notch", ver:"source", desc:"Dynamic Island for MacBook with a Brain tab, top nudge, and live Claude activity.", note:"Public fork · build with Xcode", size:"macOS · Swift", url:"https://github.com/zacfink/boring.notch", cmd:"git clone https://github.com/zacfink/boring.notch.git", icon:{letter:"N", dot:"#4f7cff", bg1:"#1d1d24", bg2:"#111116", ink:"#fff", dark:true, dotX:77}},
+    {id:"glisse", repo:"glisse", name:"Glisse", ver:"source", desc:"Trackpad haptic feedback when Claude finishes a turn.", note:"Public fork · macOS", size:"macOS · Swift", url:"https://github.com/zacfink/glisse", cmd:"git clone https://github.com/zacfink/glisse.git", icon:{letter:"G", dot:"#8b5cf6", xOff:-6, dotX:77}},
+    {id:"nod", repo:"nod", name:"Nod", ver:"source", desc:"Answer Claude yes/no aloud through AirPods with a nod or shake — no voice needed.", note:"Public repo · macOS + AirPods", size:"macOS · Swift", url:"https://github.com/zacfink/nod", cmd:"git clone https://github.com/zacfink/nod.git", icon:{letter:"N", dot:"#f59e0b", xOff:-6, dotX:77}},
+    {id:"desk", repo:"screen-intelligence", name:"Screen Intelligence", ver:"source", desc:"macOS desktop control toolkit combining accessibility, Safari DOM, and vision.", note:"Public repo · CLI", size:"macOS · Python", url:"https://github.com/zacfink/screen-intelligence", cmd:"git clone https://github.com/zacfink/screen-intelligence.git", icon:{letter:"D", dot:"#06b6d4", xOff:-6, dotX:76}},
+    {id:"rt", name:"Roundtable", ver:"private", companion:"Mac + iPhone", private:true, desc:"Multi-model group chat with breakout tables, live source checks, debates, and Claude/Gemini/GPT side by side.", note:"In testing · public release coming soon", size:"macOS + iOS", icon:{letter:"R", multi:true, xOff:-8}},
+    {id:"scout", name:"Scout", ver:"private", companion:"Mac → iPhone", private:true, desc:"Phone companion for Claude on your Mac: remote control, Ghost drafts, and hot-mail alerts.", note:"In testing · requires Mac bridge", size:"macOS + iOS", icon:{letter:"S", dot:"#ff4f38", xOff:-5.5, dotX:74}},
+    {id:"wall", name:"Wall", ver:"private", companion:"Mac → Apple TV", private:true, desc:"Living clock faces, pet creature, deadlines, and leave-for-class alerts on Apple TV.", note:"In testing · requires Mac feed", size:"macOS + tvOS", icon:{letter:"W", dot:"#0ea5e9", xOff:-6, dotX:81, dotR:5.8}},
+  ],
+  phone: [
+    {id:"brain-m", repo:"brain", name:"Brain for iPhone", ver:"v1.0.0", companion:"Mac + iPhone", desc:"Swipe strip, quick capture, nudges, and live tiles on your phone — works offline as a Home Screen app.", note:"Set up Brain on Mac, then Add to Home Screen", size:"iOS · PWA", url:"https://github.com/zacfink/brain/releases/latest", pair:"Install Brain on your Mac first, then open your repo's mobile page in Safari → Share → Add to Home Screen.", icon:{letter:"B", dot:"#2f855a", bg1:"#ffc363", bg2:"#f49b24", ink:"#1a1204", serif:true, xOff:-6.5, dotX:75}},
+    {id:"rt-m", name:"Roundtable Mobile", ver:"private", companion:"Needs Mac setup", private:true, desc:"Full multi-model rooms, breakout tables, and clickable source reader synced with your Mac.", note:"In testing · served over Tailscale", size:"iOS · Companion", icon:{letter:"R", multi:true, xOff:-8}},
+    {id:"scout-m", name:"Scout", ver:"private", companion:"Needs Mac setup", private:true, desc:"Talk to Claude on your Mac, Remote video control, and Ghost reply drafts from your phone.", note:"In testing · served over Tailscale", size:"iOS · Companion", icon:{letter:"S", dot:"#ff4f38", xOff:-5.5, dotX:74}},
+  ]
+};
+
+const releases = {};
+let plat = /iPhone|iPad|Android/i.test(navigator.userAgent) ? "phone" : "mac";
+
+function openInstall(a){
+  const rel = a.repo && releases[a.repo];
+  const dlUrl = (rel && rel.assetUrl) || a.url;
+  const dlName = (rel && rel.assetName) || (a.ver === "source" ? "View on GitHub" : "Download latest release");
+  $("#modal").innerHTML = `
+    <div class="mhd">
+      <div class="aicon">${iconSvg({...a.icon, id:"m-"+a.id})}</div>
+      <div><h3>${a.name}</h3><small>${(rel && rel.tag) || a.ver} · ${a.size}</small></div>
+      <button class="x" id="mx">✕</button>
+    </div>
+    <p style="margin:0;font-size:13px;color:var(--ink2)">${a.desc}</p>
+    <div class="steps">
+      ${dlUrl ? `<div class="step"><b>1. ${rel && rel.assetUrl ? "Direct download (easiest)" : "Get from GitHub"}</b>
+        ${rel && rel.assetName ? `Download <code>${rel.assetName}</code> and open it.` : `Grab the latest release or source from GitHub.`}
+        <div style="margin-top:9px;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn" href="${dlUrl}" target="_blank" rel="noopener">${dlName}</a>
+          ${rel && rel.htmlUrl && rel.assetUrl ? `<a class="btn soft" href="${rel.htmlUrl}" target="_blank" rel="noopener">Release notes</a>` : ""}
+        </div></div>` : ""}
+      ${a.cmd ? `<div class="step"><b>Or clone via Terminal</b><div class="cmd"><code>${a.cmd}</code><button onclick="navigator.clipboard?.writeText('${a.cmd}');this.textContent='Copied'">Copy</button></div></div>` : ""}
+      ${a.pair ? `<div class="step"><b>Companion setup</b>${a.pair}</div>` : ""}
+    </div>`;
+  $("#mbg").classList.add("open");
+  $("#mx").onclick = () => $("#mbg").classList.remove("open");
+}
+
+function render(){
+  $("#zmark").innerHTML = iconSvg({letter:"Z", dot:"#3a35ff", id:"zm", xOff:-6, dotX:74});
+  document.querySelectorAll("#seg button").forEach(b => b.classList.toggle("on", b.dataset.p === plat));
+  $("#sub").textContent = plat === "mac" ? "Mac apps + Mac-paired companions · live GitHub Releases" : "iPhone web apps & Mac companions";
+  const list = APPS[plat];
+  const feat = list[0], rel = feat.repo && releases[feat.repo];
+  $("#hero").innerHTML = `<div class="hicon">${iconSvg({...feat.icon, id:"h-"+feat.id})}</div>
+    <div><div class="tag">${plat === "mac" ? "Featured · Open Source" : "Featured · iPhone PWA"}</div>
+      <h2>${feat.name} ${(rel && rel.tag) || feat.ver}</h2><p>${feat.desc}</p></div>
+    <div class="act"><button class="btn white" id="hbtn">${rel && rel.assetUrl ? "Download " + rel.tag : "Get " + feat.name}</button></div>`;
+  $("#hbtn").onclick = () => openInstall(feat);
+  $("#sec-title").textContent = plat === "mac" ? "Mac Apps & Companions" : "iPhone Apps";
+  $("#sec-count").textContent = `${list.length} apps`;
+  $("#apps").innerHTML = list.map((a, i) => {
+    const r = a.repo && releases[a.repo];
+    const ver = (r && r.tag) || a.ver;
+    const isRel = ver.startsWith("v");
+    const btn = a.private
+      ? `<span class="btn muted">Soon</span>`
+      : `<button class="btn ${isRel ? "" : "soft"}" data-i="${i}">${isRel ? "Get" : "Source"}</button>`;
+    return `<div class="app">
+      <div class="aicon">${iconSvg({...a.icon, id:"a-"+a.id})}</div>
+      <div class="info">
+        <div class="row"><b>${a.name}</b><span class="ver ${isRel ? "live" : ""}">${ver}</span>${a.companion ? `<span class="pill-tag">${a.companion}</span>` : ""}</div>
+        <p>${a.desc}</p><small>${a.note}</small>
+      </div>
+      <div class="right">${btn}<small>${a.size}</small></div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => openInstall(list[Number(b.dataset.i)]));
+}
+
+$("#seg").onclick = e => { const b = e.target.closest("button"); if (b) { plat = b.dataset.p; render(); } };
+$("#mbg").onclick = e => { if (e.target.id === "mbg") $("#mbg").classList.remove("open"); };
+render();
+
+// Auto-fetch latest GitHub Releases for public release repos
+["brain", "SupaBaseFolder"].forEach(repo => {
+  fetch(`https://api.github.com/repos/zacfink/${repo}/releases/latest`)
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (!d || !d.tag_name) return;
+      const asset = (d.assets || []).find(a => /\.(dmg|zip|pkg)$/i.test(a.name)) || (d.assets || [])[0];
+      releases[repo] = {tag: d.tag_name, htmlUrl: d.html_url, assetUrl: asset && asset.browser_download_url, assetName: asset && asset.name};
+      render();
+    }).catch(() => {});
+});
+</script></body></html>
