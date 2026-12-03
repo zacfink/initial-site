@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Apps — Zac Finkelstein</title>
 <meta name="description" content="Mac and iPhone apps built by Zac Finkelstein — Brain, SupaBaseFolder, Roundtable, Notch, Glisse, Nod, and more.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f6f7;--card:#ffffff;--ink:#0a0a0a;--ink2:#4a4e57;--mute:#5a5f66;--line:#e3e5e8;--accent:#3a35ff;--ok:#1f9d55;--display:"Space Grotesk",-apple-system,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#17171e;--ink:#f3f3f8;--ink2:#b8b8c4;--mute:#828290;--line:#262631}}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#17171e;--ink:#f3f3f8;--ink2:#b8b8c4;--mute:#828290;--line:#262631;--accent:#7572ff}}
 *{box-sizing:border-box}
 html{touch-action:manipulation}
 body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -95,7 +95,7 @@ footer a{color:inherit}
   <div class="list" id="apps"></div>
 
   <footer>
-    <span>Versions & downloads auto-sync from <a href="https://github.com/zacfink" target="_blank" rel="noopener">github.com/zacfink</a></span>
+    <span>Versions & downloads auto-sync from <a href="https://github.com/zacfink" target="_blank" rel="noopener">github.com/zacfink</a><span id="sync-status"></span></span>
     <a href="/">zacfinkelstein.ca</a>
   </footer>
 </div>
@@ -104,6 +104,8 @@ footer a{color:inherit}
 
 <script>
 const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = u => (typeof u === "string" && /^https?:\/\//i.test(u)) ? esc(u) : "";
 const APP_BG = {   // [top, bottom, optional middle]: what each app is about
   brain:  ["#f49b24", "#f49b24"],              // Brain's own orange
   supa:   ["#22a872", "#22a872"],              // Supabase green
@@ -154,31 +156,40 @@ const APPS = {
 };
 
 const releases = {};
+let ghFallback = false;
 let plat = /iPhone|iPad|Android/i.test(navigator.userAgent) ? "phone" : "mac";
 
 function openInstall(a){
   const rel = a.repo && releases[a.repo];
-  const dlUrl = (rel && rel.assetUrl) || a.url;
-  const dlName = (rel && rel.assetName) || (a.ver === "source" ? "View on GitHub" : "Download latest release");
+  const dlUrl = safeUrl((rel && rel.assetUrl) || a.url);
+  const relHtmlUrl = safeUrl(rel && rel.htmlUrl);
+  const dlName = esc((rel && rel.assetName) || (a.ver === "source" ? "View on GitHub" : "Download latest release"));
+  const relTag = esc((rel && rel.tag) || a.ver);
+  const relAssetName = rel && rel.assetName ? esc(rel.assetName) : "";
+  const isDirectZip = Boolean((rel && rel.assetUrl) || (a.size && a.size.includes(".zip")));
   $("#modal").innerHTML = `
     <div class="mhd">
       <div class="aicon">${iconSvg({...a.icon, id:"m-"+a.id})}</div>
-      <div><h3>${a.name}</h3><small>${(rel && rel.tag) || a.ver} · ${a.size}</small></div>
-      <button class="x" id="mx">✕</button>
+      <div><h3>${esc(a.name)}</h3><small>${relTag} · ${esc(a.size)}</small></div>
+      <button class="x" id="mx" aria-label="Close">✕</button>
     </div>
-    <p style="margin:0;font-size:13px;color:var(--ink2)">${a.desc}</p>
+    <p style="margin:0;font-size:13px;color:var(--ink2)">${esc(a.desc)}</p>
     <div class="steps">
       ${dlUrl ? `<div class="step"><b>1. ${rel && rel.assetUrl ? "Direct download (easiest)" : "Get from GitHub"}</b>
-        ${rel && rel.assetName ? `Download <code>${rel.assetName}</code> and open it.` : `Grab the latest release or source from GitHub.`}
+        ${relAssetName ? `Download <code>${relAssetName}</code> and open it.` : `Grab the latest release or source from GitHub.`}
         <div style="margin-top:9px;display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn" href="${dlUrl}" target="_blank" rel="noopener">${dlName}</a>
-          ${rel && rel.htmlUrl && rel.assetUrl ? `<a class="btn soft" href="${rel.htmlUrl}" target="_blank" rel="noopener">Release notes</a>` : ""}
-        </div></div>` : ""}
-      ${a.cmd ? `<div class="step"><b>Or via Terminal</b><div class="cmd"><code>${a.cmd}</code><button onclick="navigator.clipboard?.writeText('${a.cmd}');this.textContent='Copied'">Copy</button></div></div>` : ""}
-      ${a.pair ? `<div class="step"><b>Companion setup</b>${a.pair}</div>` : ""}
+          ${relHtmlUrl && rel && rel.assetUrl ? `<a class="btn soft" href="${relHtmlUrl}" target="_blank" rel="noopener">Release notes</a>` : ""}
+        </div>
+        ${isDirectZip ? `<div style="margin-top:7px;font-size:11.5px;color:var(--mute)">First launch on macOS: if Gatekeeper warns, open System Settings → Privacy &amp; Security → Open Anyway.</div>` : ""}
+      </div>` : ""}
+      ${a.cmd ? `<div class="step"><b>Or via Terminal</b><div class="cmd"><code>${esc(a.cmd)}</code><button id="mcopy">Copy</button></div></div>` : ""}
+      ${a.pair ? `<div class="step"><b>Companion setup</b>${esc(a.pair)}</div>` : ""}
     </div>`;
   $("#mbg").classList.add("open");
   $("#mx").onclick = () => $("#mbg").classList.remove("open");
+  const copyBtn = $("#mcopy");
+  if (copyBtn) copyBtn.onclick = () => { navigator.clipboard?.writeText(a.cmd); copyBtn.textContent = "Copied"; };
 }
 
 function render(){
@@ -187,45 +198,59 @@ function render(){
   $("#sub").textContent = plat === "mac" ? "Mac apps + Mac-paired companions · live GitHub Releases" : "iPhone web apps & Mac companions";
   const list = APPS[plat];
   const feat = list[0], rel = feat.repo && releases[feat.repo];
+  const featTag = esc((rel && rel.tag) || feat.ver);
   $("#hero").innerHTML = `<div class="hicon">${iconSvg({...feat.icon, id:"h-"+feat.id})}</div>
     <div><div class="tag">${plat === "mac" ? "Featured · Open Source" : "Featured · iPhone PWA"}</div>
-      <h2>${feat.name} ${(rel && rel.tag) || feat.ver}</h2><p>${feat.desc}</p></div>
-    <div class="act"><button class="btn white" id="hbtn">${rel && rel.assetUrl ? "Download " + rel.tag : "Get " + feat.name}</button></div>`;
+      <h2>${esc(feat.name)} ${featTag}</h2><p>${esc(feat.desc)}</p></div>
+    <div class="act"><button class="btn white" id="hbtn">${rel && rel.assetUrl ? "Download " + esc(rel.tag) : "Get " + esc(feat.name)}</button></div>`;
   $("#hbtn").onclick = () => openInstall(feat);
   $("#sec-title").textContent = plat === "mac" ? "Mac Apps & Companions" : "iPhone Apps";
   $("#sec-count").textContent = `${list.length} apps`;
   $("#apps").innerHTML = list.map((a, i) => {
     const r = a.repo && releases[a.repo];
-    const ver = (r && r.tag) || a.ver;
-    const isRel = ver.startsWith("v");
+    const verRaw = (r && r.tag) || a.ver;
+    const isRel = String(verRaw).startsWith("v");
     const btn = a.private
       ? `<span class="btn muted">Soon</span>`
       : `<button class="btn ${isRel ? "" : "soft"}" data-i="${i}">${isRel ? "Get" : "Source"}</button>`;
     return `<div class="app">
       <div class="aicon">${iconSvg({...a.icon, id:"a-"+a.id})}</div>
       <div class="info">
-        <div class="row"><b>${a.name}</b><span class="ver ${isRel ? "live" : ""}">${ver}</span>${a.companion ? `<span class="pill-tag">${a.companion}</span>` : ""}</div>
-        <p>${a.desc}</p><small>${a.note}</small>
+        <div class="row"><b>${esc(a.name)}</b><span class="ver ${isRel ? "live" : ""}">${esc(verRaw)}</span>${a.companion ? `<span class="pill-tag">${esc(a.companion)}</span>` : ""}</div>
+        <p>${esc(a.desc)}</p><small>${esc(a.note)}</small>
       </div>
-      <div class="right">${btn}<small>${a.size}</small></div>
+      <div class="right">${btn}<small>${esc(a.size)}</small></div>
     </div>`;
   }).join("");
   document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => openInstall(list[Number(b.dataset.i)]));
+  const st = $("#sync-status");
+  if (st) st.textContent = ghFallback ? " · live check unavailable, showing defaults" : "";
 }
 
 $("#seg").onclick = e => { const b = e.target.closest("button"); if (b) { plat = b.dataset.p; render(); } };
 $("#mbg").onclick = e => { if (e.target.id === "mbg") $("#mbg").classList.remove("open"); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#mbg").classList.remove("open"); });
 render();
 
-// Auto-fetch latest GitHub Releases for public release repos
+// Auto-fetch latest GitHub Releases for public release repos (cached in sessionStorage)
 ["brain", "SupaBaseFolder"].forEach(repo => {
+  const key = "gh-rel:" + repo;
+  try {
+    const cached = sessionStorage.getItem(key);
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (parsed && parsed.tag) { releases[repo] = parsed; render(); return; }
+    }
+  } catch {}
   fetch(`https://api.github.com/repos/zacfink/${repo}/releases/latest`)
-    .then(r => r.ok ? r.json() : null)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(d => {
       if (!d || !d.tag_name) return;
       const asset = (d.assets || []).find(a => /\.(dmg|zip|pkg)$/i.test(a.name)) || (d.assets || [])[0];
-      releases[repo] = {tag: d.tag_name, htmlUrl: d.html_url, assetUrl: asset && asset.browser_download_url, assetName: asset && asset.name};
+      const info = {tag: d.tag_name, htmlUrl: d.html_url, assetUrl: asset && asset.browser_download_url, assetName: asset && asset.name};
+      releases[repo] = info;
+      try { sessionStorage.setItem(key, JSON.stringify(info)); } catch {}
       render();
-    }).catch(() => {});
+    }).catch(() => { ghFallback = true; render(); });
 });
 </script></body></html>
