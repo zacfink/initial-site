@@ -104,13 +104,13 @@ footer a{color:inherit}
 
 <script>
 const $ = s => document.querySelector(s);
-function iconSvg({letter, dot, bg1="#ffffff", bg2="#f3f3f8", ink="#3a35ff", serif=false, dark=false, xOff=-6, dotX=74.5, dotY=68.5, dotR=6.3, multi=false, id}) {
+function iconSvg({letter, dot, bg1="#ffffff", bg2="#f3f3f8", ink="#3a35ff", serif=false, dark=false, xOff=-6, dotX=74.5, dotY=68.5, dotR=6.3, multi=false, mid, id}) {
   const fam = serif ? 'Georgia,"New York",serif' : '"Space Grotesk",-apple-system,sans-serif';
   const dotEl = multi
     ? `<circle cx="71.5" cy="69.5" r="4.9" fill="#d97757"/><circle cx="79.8" cy="61.2" r="4.1" fill="#4f7cff"/><circle cx="79.8" cy="70.5" r="3.6" fill="#10a37f"/>`
     : `<circle cx="${dotX}" cy="${dotY}" r="${dotR}" fill="${dot}"/>`;
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="g-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+    <defs><linearGradient id="g-${id}" x1="0" y1="0" x2="${mid?1:0}" y2="1"><stop offset="0%" stop-color="${bg1}"/>${mid?`<stop offset="55%" stop-color="${mid}"/>`:""}<stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
     <rect x="1" y="1" width="98" height="98" rx="22.5" fill="url(#g-${id})" stroke="${dark?'rgba(255,255,255,.12)':'rgba(0,0,0,.07)'}" stroke-width="1"/>
     <text x="${50+xOff}" y="53" text-anchor="middle" dominant-baseline="central" font-size="${serif?60:64}" font-weight="700" font-family='${fam}' fill="${ink}">${letter}</text>
     ${dotEl}
@@ -126,13 +126,13 @@ const APPS = {
     {id:"nod", repo:"nod", name:"Nod", ver:"source", desc:"Answer Claude yes/no aloud through AirPods with a nod or shake — no voice needed.", note:"Public repo · macOS + AirPods", size:"macOS · Swift", url:"https://github.com/zacfink/nod", cmd:"git clone https://github.com/zacfink/nod.git", icon:{letter:"N", dot:"#f59e0b", xOff:-6, dotX:77}},
     {id:"desk", repo:"screen-intelligence", name:"Screen Intelligence", ver:"source", desc:"macOS desktop control toolkit combining accessibility, Safari DOM, and vision.", note:"Public repo · CLI", size:"macOS · Python", url:"https://github.com/zacfink/screen-intelligence", cmd:"git clone https://github.com/zacfink/screen-intelligence.git", icon:{letter:"D", dot:"#06b6d4", xOff:-6, dotX:76}},
     {id:"rt", name:"Roundtable", ver:"private", companion:"Mac + iPhone", private:true, desc:"Multi-model group chat with breakout tables, live source checks, debates, and Claude/Gemini/GPT side by side.", note:"In testing · public release coming soon", size:"macOS + iOS", icon:{letter:"R", multi:true, xOff:-8}},
-    {id:"scout", name:"Scout", ver:"private", companion:"Mac → iPhone", private:true, desc:"Phone companion for Claude on your Mac: remote control, Ghost drafts, and hot-mail alerts.", note:"In testing · requires Mac bridge", size:"macOS + iOS", icon:{letter:"S", dot:"#ff4f38", xOff:-5.5, dotX:74}},
+    {id:"scout", name:"Scout", ver:"private", companion:"Mac → iPhone", private:true, desc:"Phone companion for Claude on your Mac: remote control, Ghost drafts, and hot-mail alerts.", note:"In testing · requires Mac bridge", size:"macOS + iOS", icon:{letter:"S", dot:"#ffffff", bg1:"#8f8bff", mid:"#ff7ad9", bg2:"#ffb86b", ink:"#ffffff", xOff:-6}},
     {id:"wall", name:"Wall", ver:"private", companion:"Mac → Apple TV", private:true, desc:"Living clock faces, pet creature, deadlines, and leave-for-class alerts on Apple TV.", note:"In testing · requires Mac feed", size:"macOS + tvOS", icon:{letter:"W", dot:"#0ea5e9", xOff:-6, dotX:81, dotR:5.8}},
   ],
   phone: [
     {id:"brain-m", repo:"brain", name:"Brain for iPhone", ver:"v1.0.0", companion:"Mac + iPhone", desc:"Swipe strip, quick capture, nudges, and live tiles on your phone — works offline as a Home Screen app.", note:"Set up Brain on Mac, then Add to Home Screen", size:"iOS · PWA", url:"https://github.com/zacfink/brain/releases/latest", pair:"Install Brain on your Mac first, then open your repo's mobile page in Safari → Share → Add to Home Screen.", icon:{letter:"B", dot:"#2f855a", bg1:"#ffc363", bg2:"#f49b24", ink:"#1a1204", serif:true, xOff:-6.5, dotX:75}},
     {id:"rt-m", name:"Roundtable Mobile", ver:"private", companion:"Needs Mac setup", private:true, desc:"Full multi-model rooms, breakout tables, and clickable source reader synced with your Mac.", note:"In testing · served over Tailscale", size:"iOS · Companion", icon:{letter:"R", multi:true, xOff:-8}},
-    {id:"scout-m", name:"Scout", ver:"private", companion:"Needs Mac setup", private:true, desc:"Talk to Claude on your Mac, Remote video control, and Ghost reply drafts from your phone.", note:"In testing · served over Tailscale", size:"iOS · Companion", icon:{letter:"S", dot:"#ff4f38", xOff:-5.5, dotX:74}},
+    {id:"scout-m", name:"Scout", ver:"private", companion:"Needs Mac setup", private:true, desc:"Native iPhone app: hold to talk to Claude on your Mac. Anything that sends or changes something waits for Do it, and Apple's on-device model answers when the Mac is off.", note:"In testing · talks to your Mac over Tailscale", size:"iOS · native app", icon:{letter:"S", dot:"#ffffff", bg1:"#8f8bff", mid:"#ff7ad9", bg2:"#ffb86b", ink:"#ffffff", xOff:-6}},
   ]
 };
 

@@ -2491,6 +2491,7 @@ html { touch-action: manipulation; } /* no double-tap zoom; pinch still works */
       :is(#atiles, #work) .at p { margin: clamp(3px, .7vw, 8px) 0 0; font-size: clamp(.7rem, 1.25vw, 1rem); color: var(--ink-muted); max-width: 36ch; }
       :is(#atiles, #work) .at-link { display: inline-block; margin: clamp(8px, 1.4vw, 14px) 0 clamp(12px, 2.2vw, 22px); font: 600 clamp(.72rem, 1.2vw, .95rem)/1 var(--body); color: var(--signal); text-decoration: none; }
       :is(#atiles, #work) .at-link:hover { text-decoration: underline; }
+      #work .at-ic { width: 1.05em; height: 1.05em; border-radius: 24%; vertical-align: -0.14em; margin-right: 0.35em; }
       :is(#atiles, #work) .at-vis { margin-top: auto; width: 100%; display: flex; justify-content: center; align-items: flex-end; }
       :is(#atiles, #work) .at-vis img { display: block; width: min(100%, 640px); height: auto; border-radius: 12px 12px 0 0; border: 1px solid var(--hairline); border-bottom: 0; }
       :is(#atiles, #work) .at.half .at-vis img { width: min(100%, 460px); }
@@ -3362,7 +3363,7 @@ html { touch-action: manipulation; } /* no double-tap zoom; pinch still works */
             .map((p) => {
               const im = TILE_IMG[slug(p.title)];
               const link = p.repo ? `<a class="at-link" href="${esc(safeUrl(p.repo))}" target="_blank" rel="noopener">${esc(p.linkLabel || (/github\.com/.test(p.repo) ? "See the repo" : "Visit"))} &rsaquo;</a>` : `<span class="at-link" style="color:var(--ink-muted)">${esc(p.meta || "Private")}</span>`;
-              return `<div class="at ${p.wide ? "wide" : "half"}"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>${link}${im ? `<div class="at-vis"><img${im[2] ? ` class="${im[2]}"` : ""} src="${im[0]}" alt="${esc(im[1])}" loading="lazy"></div>` : ""}</div>`;
+              return `<div class="at ${p.wide ? "wide" : "half"}"><h3>${slug(p.title) === "scout" ? `<img class="at-ic" src="assets/scout-icon.png" alt="" width="30" height="30">` : ""}${esc(p.title)}</h3><p>${esc(p.desc)}</p>${link}${im ? `<div class="at-vis"><img${im[2] ? ` class="${im[2]}"` : ""} src="${im[0]}" alt="${esc(im[1])}" loading="lazy"></div>` : ""}</div>`;
             })
             .join("");
 
