@@ -2,6 +2,7 @@
 
 > Software developer in Toronto. Computer Science (Cognitive Science specialization) at Queen's University, class of 2028. Builds AI tools that do real work, with a person still in charge.
 
+- Incoming Network Systems Engineering Intern at AMD (May 2027).
 - Set up the AI assistant an RBC Dominion Securities advisory team uses every day (client emails, documents, research).
 - Co-chair of Queen's Web Development Club (QWeb), 2026-27: rebuilt qweb.dev, runs a ten-week tutorial series, team of seven.
 - Side project: Raised, raising a neural network in a simulated house to see whether how it's raised changes how it thinks.
