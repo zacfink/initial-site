@@ -167,7 +167,7 @@ footer a{color:inherit}
     border-radius: 20px; padding: 18px 20px;
   }
   .rules h3 { margin: 0 0 12px; font-family: var(--display); font-size: 17px; }
-  .rule-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .rule-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 680px) { .rule-grid { grid-template-columns: 1fr; } }
   .rule-item {
     background: var(--bg); border: 1px solid var(--line);
@@ -229,8 +229,11 @@ footer a{color:inherit}
         <b>Stop upgrading so fast</b>
         <span>A new computer more than once every 4 years is too much. A new iPhone every 2 years is ridiculous.</span>
       </div>
+      <div class="rule-item">
+        <b>Don't buy Apple for gaming</b>
+        <span>Looking for a gaming machine? Don't buy Apple for gaming. That's the whole advice.</span>
+      </div>
     </div>
-    <div class="gaming"><b>Looking for a gaming machine?</b> Don't buy Apple for gaming. That's the whole advice.</div>
   </section>
 
   <footer>
@@ -277,8 +280,8 @@ const PRODUCTS = [
   { id: "ipad-pro", cat: "iPad", name: "iPad Pro", verdict: "Only If You Know", vClass: "v-know",
     take: "Only if you specifically want the smoother screen, Face ID, and extra speed. Still not a laptop.",
     link: LINKS.refurbIpad },
-  { id: "ipad-base", cat: "iPad", name: "Regular iPad", verdict: "Skip", vClass: "v-skip",
-    take: "Skip unless you're on a strict budget. The iPad Air is much nicer to live with.",
+  { id: "ipad-base", cat: "iPad", name: "Regular iPad", verdict: "Budget Only", vClass: "v-keep",
+    take: "Very basic. Only get it if you want an iPad and you're on a tight budget. The iPad Air is much nicer to live with.",
     link: LINKS.bestBuy },
   { id: "homepod", cat: "Audio & Home", name: "HomePod / HomePod mini", verdict: "Slept On", vClass: "v-slept",
     take: "People are sleeping on these. Affordable, packed with features, and genuinely worth buying.",
@@ -362,7 +365,7 @@ const FLOWS = [
       if (a.want === "pro") return {
         pick: "iPhone Pro",
         why: "Pro comes down to two things: a smoother screen and better cameras. If those two things matter to you every day, buy the Pro.",
-        keep: "Pick whatever storage fits your photo library, and keep it for 3–4 years.",
+        keep: "Pick whatever storage fits your photo library. Pros last longer, so no upgrading every 2 years.",
         skip: "Skip AppleCare+ and skip upgrading again in 2 years.",
         links: [LINKS.appleStore, LINKS.refurbPhone]
       };
@@ -421,7 +424,7 @@ const FLOWS = [
       };
       if (a.pref === "budget") return {
         pick: "Regular iPad (only because of strict budget)",
-        why: "Normally I skip the regular iPad, but if your budget is hard-capped, it gets the job done for notes and movies.",
+        why: "It's very basic, so it's only worth it if you want an iPad and your budget is tight. It still gets the job done for notes and movies.",
         keep: "Check Apple Education Store or Best Buy deals first — you might find an Air close in price.",
         skip: "Skip keyboard cases.",
         links: [LINKS.bestBuy, LINKS.eduStore]
