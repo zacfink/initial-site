@@ -3424,6 +3424,7 @@ html { touch-action: manipulation; } /* no double-tap zoom; pinch still works */
           // footer — availability is set as copy, not bolted on as a badge
           $("#footer-left").textContent = SITE.footer.left;
           $("#footer-right").textContent = SITE.footer.right;
+          $("#footer-right").append(" · ", Object.assign(document.createElement("a"), { href: "/apple/", textContent: "Apple picks" }));
         }
 
         /* The Log as a subway map: each entry belongs to a thread of work (a

@@ -11,6 +11,7 @@
     <image:image><image:loc>https://zacfinkelstein.ca/assets/og.png</image:loc></image:image>
   </url>
   <url><loc>https://zacfinkelstein.ca/apps/</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zacfinkelstein.ca/apple/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://zacfinkelstein.ca/assets/resume.pdf</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://zacfinkelstein.ca/llms.txt</loc><lastmod>2026-11-07</lastmod></url>
 </urlset>
