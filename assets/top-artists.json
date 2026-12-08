@@ -9,16 +9,16 @@
           "url": "https://open.spotify.com/artist/4Ow1x6ryzipQhyRqsUuu77"
         },
         {
-          "name": "void",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f17865cc3ebb79d98c6ac627b736",
-          "url": "https://open.spotify.com/artist/5ySK6tR70ZunnmPEHCrCwF"
-        },
-        {
           "name": "Don Toliver",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f17895ef459a84c75fbdc20a070c",
           "url": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
+        },
+        {
+          "name": "void",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f17865cc3ebb79d98c6ac627b736",
+          "url": "https://open.spotify.com/artist/5ySK6tR70ZunnmPEHCrCwF"
         },
         {
           "name": "Jack Harlow",
@@ -33,16 +33,16 @@
           "url": "https://open.spotify.com/artist/1DevMHY3GQWCIDWbkoaHQe"
         },
         {
-          "name": "Skepta",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f1789b4eb6af9fdcc71799c5c5ba",
-          "url": "https://open.spotify.com/artist/2p1fiYHYiXz9qi0JJyxBzN"
-        },
-        {
           "name": "Wiz Khalifa",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f178c66b0a8c3268f0b6556f64a8",
           "url": "https://open.spotify.com/artist/137W8MRPWKqSmrBGDBFSop"
+        },
+        {
+          "name": "Skepta",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f1789b4eb6af9fdcc71799c5c5ba",
+          "url": "https://open.spotify.com/artist/2p1fiYHYiXz9qi0JJyxBzN"
         },
         {
           "name": "Anderson .Paak",
@@ -85,6 +85,12 @@
           "url": "https://open.spotify.com/artist/5ySK6tR70ZunnmPEHCrCwF"
         },
         {
+          "name": "Don Toliver",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f17895ef459a84c75fbdc20a070c",
+          "url": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
+        },
+        {
           "name": "moshc0re",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f17825f00d743398287ca0c1a847",
@@ -95,12 +101,6 @@
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f1788e265da892579da2139b659f",
           "url": "https://open.spotify.com/artist/6fxyWrfmjcbj5d12gXeiNV"
-        },
-        {
-          "name": "Quavo",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f178516b687c9a1571dd3ecb5e05",
-          "url": "https://open.spotify.com/artist/0VRj0yCOv2FXJNP47XQnx5"
         }
       ]
     },
