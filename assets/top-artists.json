@@ -27,12 +27,6 @@
           "url": "https://open.spotify.com/artist/1DevMHY3GQWCIDWbkoaHQe"
         },
         {
-          "name": "Jack Harlow",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f178a429476ce354e2f9047ee841",
-          "url": "https://open.spotify.com/artist/2LIk90788K0zvyj2JJVwkJ"
-        },
-        {
           "name": "Wiz Khalifa",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f178c66b0a8c3268f0b6556f64a8",
@@ -43,6 +37,12 @@
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f17896287bd47570ff13f0c01496",
           "url": "https://open.spotify.com/artist/3jK9MiCrA42lLAdMGUZpwa"
+        },
+        {
+          "name": "Jack Harlow",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f178a429476ce354e2f9047ee841",
+          "url": "https://open.spotify.com/artist/2LIk90788K0zvyj2JJVwkJ"
         },
         {
           "name": "Drake",
