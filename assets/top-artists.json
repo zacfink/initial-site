@@ -15,22 +15,28 @@
           "url": "https://open.spotify.com/artist/4Ow1x6ryzipQhyRqsUuu77"
         },
         {
-          "name": "CONNIE",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f178b4531a5d306cf9171368f909",
-          "url": "https://open.spotify.com/artist/1DevMHY3GQWCIDWbkoaHQe"
-        },
-        {
           "name": "void",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f17865cc3ebb79d98c6ac627b736",
           "url": "https://open.spotify.com/artist/5ySK6tR70ZunnmPEHCrCwF"
         },
         {
+          "name": "CONNIE",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f178b4531a5d306cf9171368f909",
+          "url": "https://open.spotify.com/artist/1DevMHY3GQWCIDWbkoaHQe"
+        },
+        {
           "name": "Wiz Khalifa",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f178c66b0a8c3268f0b6556f64a8",
           "url": "https://open.spotify.com/artist/137W8MRPWKqSmrBGDBFSop"
+        },
+        {
+          "name": "Kid Cudi",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f178bd7560b982df1601b6e1047c",
+          "url": "https://open.spotify.com/artist/0fA0VVWsXO9YnASrzqfmYu"
         },
         {
           "name": "Anderson .Paak",
@@ -43,12 +49,6 @@
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f1784293385d324db8558179afd9",
           "url": "https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4"
-        },
-        {
-          "name": "Kid Cudi",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f178bd7560b982df1601b6e1047c",
-          "url": "https://open.spotify.com/artist/0fA0VVWsXO9YnASrzqfmYu"
         }
       ]
     },
@@ -143,16 +143,16 @@
           "url": "https://open.spotify.com/artist/2hlmm7s2ICUX0LVIhVFlZQ"
         },
         {
-          "name": "Zach Bryan",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f1786492861f8e00ecfb8cabea3f",
-          "url": "https://open.spotify.com/artist/40ZNYROS4zLfyyBSs2PGe2"
-        },
-        {
           "name": "Kanye West",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f1786e835a500e791bf9c27a422a",
           "url": "https://open.spotify.com/artist/5K4W6rqBFWDnAN6FQUkS6x"
+        },
+        {
+          "name": "Zach Bryan",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f1786492861f8e00ecfb8cabea3f",
+          "url": "https://open.spotify.com/artist/40ZNYROS4zLfyyBSs2PGe2"
         }
       ]
     }
