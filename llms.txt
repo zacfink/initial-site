@@ -1,6 +1,6 @@
 # Zac Finkelstein
 
-> Software developer in Toronto. Computer Science (Cognitive Science specialization) at Queen's University, class of 2028. Builds AI tools that do real work, with a person still in charge.
+> Zac (Zachary) Finkelstein, software developer in Toronto. Computer Science (Cognitive Science specialization) at Queen's University, class of 2028. Builds AI tools that do real work, with a person still in charge.
 
 - Incoming Network Systems Engineering Intern at AMD (May 2027).
 - Set up the AI assistant an RBC Dominion Securities advisory team uses every day (client emails, documents, research).
