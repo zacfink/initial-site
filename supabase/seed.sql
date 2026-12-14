@@ -127,7 +127,7 @@ values (
     "heading": "Hey, glad you''re here.",
     "paragraphs": [
       "I study computer science at Queen''s, specializing in cognitive science, which is a fancy way of saying I want to know how thinking works, in people and in machines. Most of what I build comes out of that question, or out of being annoyed at doing the same thing twice.",
-      "At RBC Dominion Securities I work with an advisor''s team, finding the tedious parts of their day and handing them to AI. The AI assistant I set up for them handles their emails, documents and research, and the whole team uses it every day.",
+      "At RBC Dominion Securities I work with an advisor''s team, finding the tedious parts of their day and handing them to AI. I set up an AI assistant the team uses for emails, documents and research.",
       "I also co-chair Queen''s Web Dev. We teach people to build for the web, and this year I''m mostly building the club itself: the team, the tutorials, the new site. If you''ve never written a line of HTML, you''re exactly who we''re for."
     ]
   },
