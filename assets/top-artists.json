@@ -27,12 +27,6 @@
           "url": "https://open.spotify.com/artist/1DevMHY3GQWCIDWbkoaHQe"
         },
         {
-          "name": "Wiz Khalifa",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f178c66b0a8c3268f0b6556f64a8",
-          "url": "https://open.spotify.com/artist/137W8MRPWKqSmrBGDBFSop"
-        },
-        {
           "name": "Kid Cudi",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f178bd7560b982df1601b6e1047c",
@@ -49,6 +43,12 @@
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f1784293385d324db8558179afd9",
           "url": "https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4"
+        },
+        {
+          "name": "J. Cole",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f178c401ea77e86ee984b1ba9fc2",
+          "url": "https://open.spotify.com/artist/6l3HvQ5sa6mXTsMTB19rO5"
         }
       ]
     },
@@ -79,16 +79,16 @@
           "url": "https://open.spotify.com/artist/2LIk90788K0zvyj2JJVwkJ"
         },
         {
-          "name": "void",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f17865cc3ebb79d98c6ac627b736",
-          "url": "https://open.spotify.com/artist/5ySK6tR70ZunnmPEHCrCwF"
-        },
-        {
           "name": "Tory Lanez",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f1780bb76de09defd5d14e735176",
           "url": "https://open.spotify.com/artist/2jku7tDXc6XoB6MO2hFuqg"
+        },
+        {
+          "name": "void",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f17865cc3ebb79d98c6ac627b736",
+          "url": "https://open.spotify.com/artist/5ySK6tR70ZunnmPEHCrCwF"
         },
         {
           "name": "moshc0re",
@@ -149,10 +149,10 @@
           "url": "https://open.spotify.com/artist/5K4W6rqBFWDnAN6FQUkS6x"
         },
         {
-          "name": "Zach Bryan",
+          "name": "Don Toliver",
           "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f1786492861f8e00ecfb8cabea3f",
-          "url": "https://open.spotify.com/artist/40ZNYROS4zLfyyBSs2PGe2"
+          "image": "https://i.scdn.co/image/ab6761610000f17895ef459a84c75fbdc20a070c",
+          "url": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
         }
       ]
     }
