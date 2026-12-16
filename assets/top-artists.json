@@ -21,12 +21,6 @@
           "url": "https://open.spotify.com/artist/5ySK6tR70ZunnmPEHCrCwF"
         },
         {
-          "name": "CONNIE",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f178b4531a5d306cf9171368f909",
-          "url": "https://open.spotify.com/artist/1DevMHY3GQWCIDWbkoaHQe"
-        },
-        {
           "name": "Kid Cudi",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f178bd7560b982df1601b6e1047c",
@@ -37,6 +31,12 @@
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f1784293385d324db8558179afd9",
           "url": "https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4"
+        },
+        {
+          "name": "CONNIE",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f178b4531a5d306cf9171368f909",
+          "url": "https://open.spotify.com/artist/1DevMHY3GQWCIDWbkoaHQe"
         },
         {
           "name": "Anderson .Paak",
