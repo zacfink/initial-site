@@ -9,12 +9,6 @@
           "url": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
         },
         {
-          "name": "moshc0re",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f17825f00d743398287ca0c1a847",
-          "url": "https://open.spotify.com/artist/4Ow1x6ryzipQhyRqsUuu77"
-        },
-        {
           "name": "void",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f17865cc3ebb79d98c6ac627b736",
@@ -25,6 +19,12 @@
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f178bd7560b982df1601b6e1047c",
           "url": "https://open.spotify.com/artist/0fA0VVWsXO9YnASrzqfmYu"
+        },
+        {
+          "name": "moshc0re",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f17825f00d743398287ca0c1a847",
+          "url": "https://open.spotify.com/artist/4Ow1x6ryzipQhyRqsUuu77"
         },
         {
           "name": "Drake",
@@ -45,10 +45,10 @@
           "url": "https://open.spotify.com/artist/6l3HvQ5sa6mXTsMTB19rO5"
         },
         {
-          "name": "Pearl Jam",
+          "name": "Jimi Hendrix",
           "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f178e431fb8ba17cdee73e4ce08a",
-          "url": "https://open.spotify.com/artist/1w5Kfo2jwwIPruYS2UWh56"
+          "image": "https://i.scdn.co/image/ab6761610000f17890c8b988fa6e6b40e0d0bf81",
+          "url": "https://open.spotify.com/artist/776Uo845nYHJpNaStv1Ds4"
         }
       ]
     },
