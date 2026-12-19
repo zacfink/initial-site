@@ -291,7 +291,7 @@ values (
       {
         "when": "2025 – 2026",
         "title": "RBC Dominion Securities",
-        "text": "Two years on an advisor''s team. Set up the AI assistant they use every day."
+        "text": "Two years on an advisor''s team. Set up the AI assistant they use."
       },
       {
         "when": "Fall 2026",
