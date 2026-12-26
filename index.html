@@ -73,7 +73,7 @@
             "alumniOf": { "@type": "CollegeOrUniversity", "name": "Queen's University", "url": "https://www.queensu.ca/", "sameAs": "https://en.wikipedia.org/wiki/Queen%27s_University_at_Kingston" },
             "hasCredential": { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Bachelor of Computing (Honours), Cognitive Science specialization (expected 2028)", "recognizedBy": { "@type": "CollegeOrUniversity", "name": "Queen's University" } },
             "worksFor": { "@type": "Organization", "name": "RBC Dominion Securities", "url": "https://www.rbcds.com/" },
-            "memberOf": { "@type": "OrganizationRole", "roleName": "Co-chair", "startDate": "2026-09", "memberOf": { "@type": "Organization", "name": "Queen's Web Development Club (QWeb)", "url": "https://www.qweb.dev" } },
+            "memberOf": { "@type": "OrganizationRole", "roleName": "Co-chair", "startDate": "2026-04", "memberOf": { "@type": "Organization", "name": "Queen's Web Development Club (QWeb)", "url": "https://www.qweb.dev" } },
             "knowsAbout": ["Artificial intelligence", "AI agents", "Large language models", "Claude Code", "Cognitive science", "Web development", "macOS automation", "Python", "JavaScript", "TypeScript", "Supabase", "Electron"],
             "knowsLanguage": "en",
             "sameAs": ["https://www.linkedin.com/in/zacfinkelstein", "https://github.com/zacfink", "https://www.instagram.com/zac.finkelstein/", "https://x.com/zacfinkelstein", "https://twitter.com/zacfinkelstein"],
@@ -3014,7 +3014,7 @@ html { touch-action: manipulation; } /* no double-tap zoom; pinch still works */
               { "when": "Grade 9", "icon": "vr", "title": "My art room, in VR", "text": "Built a VR version of my art room for my IB project." },
               { "when": "Summer 2024", "icon": "phone", "title": "First real app", "text": "Whats Up Toronto: a React Native guide to what's on in the city.", "more": "Over the next few months came a calendar app, an AI desktop client, a batch headshot editor and UMarket, a campus marketplace." },
               { "when": "2024", "icon": "cap", "title": "Queen's", "text": "Computer science with cognitive science.", "more": "Bachelor of Computing, specializing in Cognitive Science. Class of '28." },
-              { "when": "2024", "icon": "teach", "title": "Teaching at QWeb", "text": "Education exec: weekly React, Next.js and Git workshops.", "more": "September 2024 to June 2026. Every workshop had full participation, and I supervised project teams that shipped client websites on time." },
+              { "when": "2024", "icon": "teach", "title": "Teaching at QWeb", "text": "Development director, then education exec: weekly React, Next.js and Git workshops.", "more": "September 2024 to April 2026. Every workshop had full participation, and I supervised project teams that shipped client websites on time." },
               { "when": "Jan 2025", "icon": "bolt", "title": "QHacks 2025", "text": "Built QuixBids, a silent-auction app, over the hackathon weekend.", "more": "Built on top of UMarket, the campus marketplace app I'd started that fall." },
               { "when": "Jan 2025", "icon": "rocket", "title": "A startup", "text": "Joined Skul, an early-stage startup, to build its AI shopping assistant.", "more": "Plain-English shopping that ranked Amazon products, then a rebuild as a Shopify app. The startup didn't work out." },
               { "when": "Feb 2025", "icon": "cursor", "title": "An AI that uses my computer", "text": "Smart Cursor turned typed commands into mouse and keyboard actions.", "more": "Then Screen Assist planned from screenshots. That line of work became desk, the Mac agent I still build on." },
@@ -3432,11 +3432,11 @@ html { touch-action: manipulation; } /* no double-tap zoom; pinch still works */
            each entry fold under it. Threads, exact dates and steps live here
            because the published row only has month/kind/title/desc/href.
            ponytail: hand-kept maps; move them into the row if they go stale. */
-        const LOG_THREAD = { brain: ["Brain", "#7b76f5"], claude: ["Claude tools", "#f08a3c"], desk: ["desk", "#1fa7d6"], sbf: ["SupaBaseFolder", "#2fb47c"],
+        const LOG_THREAD = { brain: ["Brain", "#7b76f5"], claude: ["AI tools", "#f08a3c"], desk: ["desk", "#1fa7d6"], sbf: ["SupaBaseFolder", "#2fb47c"],
           site: ["This site", "#c99a00"], raised: ["Raised", "#e85d5d"], qweb: ["QWeb", "#e35aa8"], voice: ["Voice assistants", "#65a30d"],
           early: ["Early builds", "#a3794f"], solo: ["Standalone", "#9a9aa3"] };
         const LOG_LANES = Object.keys(LOG_THREAD);
-        const threadOf = (title) => ([[/^AR Desk$/i, "solo"], [/SupaBaseFolder/i, "sbf"], [/Screen Intelligence|\bdesk\b|^Smart Cursor$|^Screen Assist$/i, "desk"],
+        const threadOf = (title) => ([[/^(A different model for each job|Nine small models, one test|The model I trained and dropped|AIs checking each other|One rulebook for every AI)$/, "claude"], [/^AR Desk$/i, "solo"], [/SupaBaseFolder/i, "sbf"], [/Screen Intelligence|\bdesk\b|^Smart Cursor$|^Screen Assist$/i, "desk"],
           [/^Household assistant$|^Everything AI$|^AI news podcast$/i, "voice"],
           [/^(Whats Up Toronto|Time to Chill|AI Desktop Client|Automated Headshot Editor|UMarket|QuixBids|Financial inventory|Stock prediction AI|Car AI)/i, "early"], [/qweb|COMPSA/i, "qweb"], [/^This site/i, "site"],
           [/^Raised/i, "raised"], [/Claude|^Nod$|Glissé|Boring Notch/i, "claude"], [/Brain|Betting|^Wall$/i, "brain"]].find(([re]) => re.test(title)) || [0, "solo"])[1];
@@ -3447,6 +3447,7 @@ html { touch-action: manipulation; } /* no double-tap zoom; pinch still works */
           "Betting against my AI": "2026-11-03", "Scout": "2026-11-03", "Glissé fork": "2026-11-01", "This site, redone": "2026-11-01", "Brain's front page": "2026-11-04",
           "desk js and roam": "2026-11-07", "Copilot on CarPlay": "2026-11-10", "desk roam and a Wikipedia race": "2026-11-10", "COMPSA × QWeb GitHub workshop": "2026-11-11", "Wall": "2026-11-14",
           "Roundtable": "2026-12-02", "Whiteboard": "2026-12-02", "AR Desk": "2026-12-18", "Dispatch": "2026-12-21", "Screen Intelligence, the app": "2026-12-25",
+          "A different model for each job": "2026-12-25", "Nine small models, one test": "2026-12-25", "The model I trained and dropped": "2026-12-25", "AIs checking each other": "2026-12-25", "One rulebook for every AI": "2026-12-19",
           // before the Log existed: dated from git history and file dates in ~/Projects
           "Whats Up Toronto": "2024-08-13", "Time to Chill": "2024-09-15", "AI Desktop Client": "2024-09-30", "Automated Headshot Editor": "2024-10-16",
           "UMarket": "2024-11-23", "QuixBids at QHacks 2025": "2025-01-24", "Smart Cursor": "2025-02-05", "Screen Assist": "2025-03-01",
