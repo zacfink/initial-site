@@ -3436,7 +3436,7 @@ html { touch-action: manipulation; } /* no double-tap zoom; pinch still works */
           site: ["This site", "#c99a00"], raised: ["Raised", "#e85d5d"], qweb: ["QWeb", "#e35aa8"], voice: ["Voice assistants", "#65a30d"],
           early: ["Early builds", "#a3794f"], solo: ["Standalone", "#9a9aa3"] };
         const LOG_LANES = Object.keys(LOG_THREAD);
-        const threadOf = (title) => ([[/SupaBaseFolder/i, "sbf"], [/Screen Intelligence|\bdesk\b|^Smart Cursor$|^Screen Assist$/i, "desk"],
+        const threadOf = (title) => ([[/^AR Desk$/i, "solo"], [/SupaBaseFolder/i, "sbf"], [/Screen Intelligence|\bdesk\b|^Smart Cursor$|^Screen Assist$/i, "desk"],
           [/^Household assistant$|^Everything AI$|^AI news podcast$/i, "voice"],
           [/^(Whats Up Toronto|Time to Chill|AI Desktop Client|Automated Headshot Editor|UMarket|QuixBids|Financial inventory|Stock prediction AI|Car AI)/i, "early"], [/qweb|COMPSA/i, "qweb"], [/^This site/i, "site"],
           [/^Raised/i, "raised"], [/Claude|^Nod$|Glissé|Boring Notch/i, "claude"], [/Brain|Betting|^Wall$/i, "brain"]].find(([re]) => re.test(title)) || [0, "solo"])[1];
@@ -3446,6 +3446,7 @@ html { touch-action: manipulation; } /* no double-tap zoom; pinch still works */
           "Brain themes and a home that rearranges itself": "2026-10-20", "Custom tiles in Brain": "2026-10-22", "Boring Notch fork": "2026-10-29", "Brain 1.0": "2026-10-29",
           "Betting against my AI": "2026-11-03", "Scout": "2026-11-03", "Glissé fork": "2026-11-01", "This site, redone": "2026-11-01", "Brain's front page": "2026-11-04",
           "desk js and roam": "2026-11-07", "Copilot on CarPlay": "2026-11-10", "desk roam and a Wikipedia race": "2026-11-10", "COMPSA × QWeb GitHub workshop": "2026-11-11", "Wall": "2026-11-14",
+          "Roundtable": "2026-12-02", "Whiteboard": "2026-12-02", "AR Desk": "2026-12-18", "Dispatch": "2026-12-21", "Screen Intelligence, the app": "2026-12-25",
           // before the Log existed: dated from git history and file dates in ~/Projects
           "Whats Up Toronto": "2024-08-13", "Time to Chill": "2024-09-15", "AI Desktop Client": "2024-09-30", "Automated Headshot Editor": "2024-10-16",
           "UMarket": "2024-11-23", "QuixBids at QHacks 2025": "2025-01-24", "Smart Cursor": "2025-02-05", "Screen Assist": "2025-03-01",

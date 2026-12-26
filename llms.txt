@@ -4,7 +4,7 @@
 
 - Incoming Network Systems Engineering Intern at AMD (May 2027).
 - Set up the AI assistant an RBC Dominion Securities advisory team uses (client emails, documents, research).
-- Co-chair of Queen's Web Development Club (QWeb), 2026-27: rebuilt qweb.dev, runs a ten-week tutorial series, team of seven.
+- Co-chair of Queen's Web Development Club (QWeb), 2026-27: rebuilt qweb.dev, ran weekly tutorials in the fall, and runs Thursday nights on Discord this winter with teams building sites for real clients. Team of seven.
 - Side project: Raised, raising a neural network in a simulated house to see whether how it's raised changes how it thinks.
 
 ## Projects
