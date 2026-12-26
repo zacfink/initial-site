@@ -1,0 +1,119 @@
+<style>
+#fun{margin-bottom:0}
+.fun{display:grid;grid-template-columns:10fr 8fr;gap:40px}
+.fun>div{min-width:0}
+.fun h3{font-size:1.1rem;margin-bottom:12px}
+.line{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:5px 3px;margin:0 -3px}
+.line::-webkit-scrollbar{display:none}
+.line>*{flex:0 0 46px;width:46px;height:46px;border-radius:50%;padding:0;border:0;background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .35s var(--ease),box-shadow .25s}
+.line>*:hover,.line>*:focus-visible{transform:scale(1.14);box-shadow:0 0 0 2px var(--accent)}
+.line img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.line button img{object-fit:contain;padding:8px}
+.cap{font-size:14px;color:var(--mute);margin-top:8px;min-height:3em}
+.cap b{color:var(--ink);font-weight:600}
+.cap .team-line{display:inline}
+.cap .team-line::before{content:" · "}
+.cap .team-line b{margin-right:5px}
+@media(max-width:820px){
+  .fun{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+.fun .line{flex-wrap:wrap;gap:8px;overflow:visible;margin:0}
+.fun .line>*{margin:0}
+</style>
+
+<section id="fun"><div class="fun"><div><h3 data-b="text:fun.teamsHeading">Teams I follow</h3><div class="line" id="teamrow"></div><p class="cap" id="teamcap"></p></div><div><h3 data-b="text:fun.musicHeading">On repeat</h3><div class="line" id="artrow"></div><p class="cap" id="artcap"></p></div></div></section>
+
+<script>
+const ESPN = "https://site.api.espn.com/apis/site/v2/sports/";
+
+// timed = false: ESPN has only the day (its placeholder is midnight Eastern)
+const when = (iso, timed = true) =>
+  new Date(iso).toLocaleString("en-CA", timed
+    ? { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }
+    : { weekday: "short", month: "short", day: "numeric", timeZone: "America/New_York" });
+const line = (label, text) =>
+  `<div class="team-line"><b>${esc(label)}<\/b>${esc(text)}<\/div>`;
+const getJSON = async (url) => {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
+};
+
+async function espnLines(path) {
+  const d = await getJSON(ESPN + path + "/schedule");
+  const id = d.team.id;
+  const games = (d.events || [])
+    .map((e) => {
+      const c = e.competitions[0];
+      const us = c.competitors.find((x) => x.team.id === id);
+      const them = c.competitors.find((x) => x !== us);
+      return { date: e.date, timed: e.timeValid !== false, state: c.status.type.state, done: c.status.type.completed, us, them };
+    })
+    .filter((g) => g.us && g.them)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const vs = (g) => `${g.us.homeAway === "away" ? "@" : "vs"} ${g.them.team.abbreviation}`;
+  const next = games.find((g) => g.state === "pre" && new Date(g.date) > Date.now());
+  const last = games.filter((g) => g.done).pop();
+
+  /* Off-season card: just how the season that ended went. The soccer
+     feed carries no record, so it is counted from the games (W-D-L);
+     ESPN's team endpoint has it but sends no CORS header.
+     ponytail: "no upcoming game listed" = off-season, so a team in
+     playoffs ESPN's schedule doesn't list reads as off-season. */
+  const done = games.filter((g) => g.done);
+  const n = (f) => done.filter(f).length;
+  const rec = d.team.recordSummary || (done.length &&
+    `${n((g) => g.us.winner)}-${n((g) => !g.us.winner && !g.them.winner)}-${n((g) => g.them.winner)}`);
+  if (!next) {
+    const rank = d.team.standingSummary && d.team.standingSummary.replace(/ Conference Division$/, " Conference");
+    const result = [rec, rank].filter(Boolean).join(", ");
+    const year = String(d.season.displayName).split(" ")[0];
+    return line("Off-season", result ? `${year}: ${result}` : "");
+  }
+
+  let out = "";
+  if (rec) out += line("Record", rec); // NHL W-L-OTL, MLS W-D-L (counted)
+  if (next) out += line("Next", `${when(next.date, next.timed)} ${vs(next)}`);
+  if (last) {
+    const r = last.us.winner ? "W" : last.them.winner ? "L" : "T";
+    out += line("Last", `${r} ${last.us.score.displayValue}–${last.them.score.displayValue} ${vs(last)}`);
+  }
+  return out;
+}
+
+async function f1Lines(team) {
+  const api = "https://api.jolpi.ca/ergast/f1/current/";
+  const [next, last] = await Promise.all([
+    getJSON(api + "next.json").catch(() => null),
+    getJSON(api + `last/constructors/${team}/results.json`).catch(() => null),
+  ]);
+  const gp = (name) => name.replace("Grand Prix", "GP");
+  const nr = next && next.MRData.RaceTable.Races[0];
+  const lr = last && last.MRData.RaceTable.Races[0];
+  const st = await getJSON(api + `constructors/${team}/constructorStandings.json`).catch(() => null);
+  const list = st && st.MRData.StandingsTable.StandingsLists[0];
+  const c = list && list.ConstructorStandings[0];
+  if (!nr) {
+    // off-season: last season's constructors' finish
+    return line("Off-season", c ? `${list.season}: P${c.position} in constructors, ${c.points} pts` : "");
+  }
+  let out = "";
+  if (c) out += line("Constructors", `P${c.position}, ${c.points} pts`);
+  if (nr) out += line("Next", `${gp(nr.raceName)} · ${when(nr.date + "T" + (nr.time || "12:00:00Z"))}`);
+  if (lr) {
+    const pos = (t) => (/^\d+$/.test(t) ? "P" + t : t === "R" ? "DNF" : t);
+    out += line("Last", `${gp(lr.raceName)}: ` +
+      lr.Results.map((r) => `${pos(r.positionText)} ${r.Driver.familyName}`).join(", "));
+  }
+  return out;
+}
+
+const live={},cap=(el,t)=>{grow(el,()=>el.innerHTML=t);el.animate?.([{opacity:0},{opacity:1}],{duration:calm.matches?0:250})};let ALL=[],team=-1;const pick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.i!==team){team=+b.dataset.i;const t=ALL[team];cap($('#teamcap'),`<b>${esc(t.name)}</b> ${esc(t.league)}${live[t.name]||''}`)}};['pointerover','focusin','click'].forEach(v=>$('#teamrow').addEventListener(v,pick));
+const teamrow=d=>{const T=(d?.teams||[]).filter(t=>t?.name&&link(t.logo));if(!T.length)return;ALL=T;team=-1;$('#teamrow').innerHTML=ALL.map((t,i)=>`<button data-i="${i}" aria-label="${esc(t.name)}"><img src="${link(t.logo)}" alt=""></button>`).join('');$('#teamcap').textContent=d.teamsCaption||'';$('#artcap').textContent=d.musicCaption||'';
+  ALL.forEach(t=>{if(live[t.name]!=null)return;live[t.name]='';const p=t.espn?espnLines(t.espn):t.f1?f1Lines(t.f1):null;p?.then(h=>{live[t.name]=h}).catch(()=>{})})};
+teamrow(/*data:fun*/);on('content',d=>teamrow(d.fun));
+/* shipped copy; the daily file replaces it below */
+let ART={"short_term": {"artists": [{"name": "Don Toliver", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f17895ef459a84c75fbdc20a070c", "url": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"}, {"name": "moshc0re", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f17825f00d743398287ca0c1a847", "url": "https://open.spotify.com/artist/4Ow1x6ryzipQhyRqsUuu77"}, {"name": "void", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f17865cc3ebb79d98c6ac627b736", "url": "https://open.spotify.com/artist/5ySK6tR70ZunnmPEHCrCwF"}, {"name": "CONNIE", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f178b4531a5d306cf9171368f909", "url": "https://open.spotify.com/artist/1DevMHY3GQWCIDWbkoaHQe"}, {"name": "Wiz Khalifa", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f178c66b0a8c3268f0b6556f64a8", "url": "https://open.spotify.com/artist/137W8MRPWKqSmrBGDBFSop"}, {"name": "Kid Cudi", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f178bd7560b982df1601b6e1047c", "url": "https://open.spotify.com/artist/0fA0VVWsXO9YnASrzqfmYu"}, {"name": "Anderson .Paak", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f17896287bd47570ff13f0c01496", "url": "https://open.spotify.com/artist/3jK9MiCrA42lLAdMGUZpwa"}, {"name": "Drake", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f1784293385d324db8558179afd9", "url": "https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4"}]}, "medium_term": {"artists": [{"name": "Drake", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f1784293385d324db8558179afd9", "url": "https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4"}, {"name": "Future", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f1782c472c891062acb4f3068583", "url": "https://open.spotify.com/artist/1RyvyyTE3xzB2ZywiAwp0i"}, {"name": "Don Toliver", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f17895ef459a84c75fbdc20a070c", "url": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"}, {"name": "Jack Harlow", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f178a429476ce354e2f9047ee841", "url": "https://open.spotify.com/artist/2LIk90788K0zvyj2JJVwkJ"}, {"name": "void", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f17865cc3ebb79d98c6ac627b736", "url": "https://open.spotify.com/artist/5ySK6tR70ZunnmPEHCrCwF"}, {"name": "Tory Lanez", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f1780bb76de09defd5d14e735176", "url": "https://open.spotify.com/artist/2jku7tDXc6XoB6MO2hFuqg"}, {"name": "moshc0re", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f17825f00d743398287ca0c1a847", "url": "https://open.spotify.com/artist/4Ow1x6ryzipQhyRqsUuu77"}, {"name": "Denzel Curry", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f1788e265da892579da2139b659f", "url": "https://open.spotify.com/artist/6fxyWrfmjcbj5d12gXeiNV"}]}, "long_term": {"artists": [{"name": "Drake", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f1784293385d324db8558179afd9", "url": "https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4"}, {"name": "Future", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f1782c472c891062acb4f3068583", "url": "https://open.spotify.com/artist/1RyvyyTE3xzB2ZywiAwp0i"}, {"name": "J. Cole", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f178c401ea77e86ee984b1ba9fc2", "url": "https://open.spotify.com/artist/6l3HvQ5sa6mXTsMTB19rO5"}, {"name": "Travis Scott", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f17819c2790744c792d05570bb71", "url": "https://open.spotify.com/artist/0Y5tJX1MQlPlqiwlOH1tJY"}, {"name": "Tory Lanez", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f1780bb76de09defd5d14e735176", "url": "https://open.spotify.com/artist/2jku7tDXc6XoB6MO2hFuqg"}, {"name": "Gunna", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f178b99bd0e431142f2919a58276", "url": "https://open.spotify.com/artist/2hlmm7s2ICUX0LVIhVFlZQ"}, {"name": "Kanye West", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f1786e835a500e791bf9c27a422a", "url": "https://open.spotify.com/artist/5K4W6rqBFWDnAN6FQUkS6x"}, {"name": "Zach Bryan", "genre": "", "image": "https://i.scdn.co/image/ab6761610000f1786492861f8e00ecfb8cabea3f", "url": "https://open.spotify.com/artist/40ZNYROS4zLfyyBSs2PGe2"}]}}.medium_term.artists.slice(0,8);const arts=()=>$('#artrow').innerHTML=ART.map((a,i)=>`<a data-i="${i}" href="${esc(a.url)}" aria-label="${esc(a.name)}"><img src="${esc(a.image)}" alt="" loading="lazy"></a>`).join('');arts();
+['pointerover','focusin'].forEach(v=>$('#artrow').addEventListener(v,e=>{const a=e.target.closest('a');if(a)cap($('#artcap'),`<b>${esc(ART[a.dataset.i].name)}</b>`)}));
+fetch(ROOT+'assets/top-artists.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{const a=(d?.ranges?.medium_term?.artists||[]).filter(x=>x?.name&&/^https:/.test(x.url)&&/^https:/.test(x.image));if(a.length){ART=a.slice(0,8);arts()}}).catch(()=>{});
+</script>

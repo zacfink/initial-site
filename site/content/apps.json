@@ -1,0 +1,141 @@
+{
+ "heading": "Apps I've made.",
+ "lead": "Two are ready to download, four have open code, and the rest I'm still building.",
+ "readyHeading": "Ready to use.",
+ "codeHeading": "Build it yourself.",
+ "codeLead": "No download yet, but the code is all there.",
+ "buildingHeading": "Still building.",
+ "buildingLead": "Still in testing. Tap one to see what it does.",
+ "ready": [
+  {
+   "icon": "assets/icons/brain.png",
+   "title": "Brain",
+   "text": "A plain-markdown second brain with tiles, nudges and daily briefs. It comes with a phone page you can add to your iPhone Home Screen.",
+   "linkLabel": "Get Brain",
+   "link": "https://github.com/zacfink/brain/releases/latest",
+   "commandLabel": "Install with Homebrew",
+   "command": "brew tap zacfink/tap && brew trust zacfink/tap && brew install brain",
+   "note": "Set it up on your Mac first. Then open your repo's mobile page in Safari on your iPhone and choose Share, Add to Home Screen.",
+   "image": "assets/brain-front-page.png",
+   "imageAlt": "Brain screenshot"
+  },
+  {
+   "icon": "assets/icons/supa.png",
+   "title": "SupaBaseFolder",
+   "text": "Keeps your Supabase tables as live spreadsheet and JSON files in Finder, syncing both ways. For Apple Silicon Macs.",
+   "linkLabel": "Download for Mac",
+   "link": "https://github.com/zacfink/SupaBaseFolder/releases/latest/download/SupaBaseFolder.zip",
+   "commandLabel": "Install with Homebrew",
+   "command": "brew tap zacfink/tap && brew trust zacfink/tap && brew install --cask supabasefolder",
+   "note": "If your Mac warns you the first time you open it, go to System Settings, Privacy & Security, and choose Open Anyway.",
+   "image": "assets/supabasefolder-table.png",
+   "imageAlt": "SupaBaseFolder screenshot"
+  }
+ ],
+ "code": [
+  {
+   "icon": "assets/icons/desk.png",
+   "title": "Screen Intelligence",
+   "text": "Tell your Mac what to do in plain English. It reads the screen, clicks and types, and asks before anything risky.",
+   "linkLabel": "See the code",
+   "link": "https://github.com/zacfink/screen-intelligence",
+   "commandLabel": "Get it with one line",
+   "command": "git clone https://github.com/zacfink/screen-intelligence.git"
+  },
+  {
+   "icon": "assets/icons/nod.png",
+   "title": "Nod",
+   "text": "Answer Claude's yes or no questions through AirPods with a nod or a shake.",
+   "linkLabel": "See the code",
+   "link": "https://github.com/zacfink/nod",
+   "commandLabel": "Get it with one line",
+   "command": "git clone https://github.com/zacfink/nod.git"
+  },
+  {
+   "icon": "assets/icons/notch.png",
+   "title": "Notch",
+   "text": "Dynamic Island for MacBook, with a Brain tab and live Claude activity. My version of Boring Notch.",
+   "linkLabel": "See the code",
+   "link": "https://github.com/zacfink/boring.notch",
+   "commandLabel": "Get it with one line",
+   "command": "git clone https://github.com/zacfink/boring.notch.git"
+  },
+  {
+   "icon": "assets/icons/glisse.png",
+   "title": "Glisse",
+   "text": "A tap from the trackpad when Claude finishes a turn. My version of Glissé.",
+   "linkLabel": "See the code",
+   "link": "https://github.com/zacfink/glisse",
+   "commandLabel": "Get it with one line",
+   "command": "git clone https://github.com/zacfink/glisse.git"
+  }
+ ],
+ "building": [
+  {
+   "title": "Roundtable",
+   "icon": "assets/icons/rt.png",
+   "where": "Mac and iPhone",
+   "text": "A group chat with several AI models at once: breakout tables, live source checks and debates."
+  },
+  {
+   "title": "Dispatch",
+   "icon": "assets/icons/dispatch.png",
+   "where": "Mac",
+   "text": "One box for any question. A tiny on-device model picks who answers: a Mac tool, a private local model, or a bigger one in the cloud."
+  },
+  {
+   "title": "Scout",
+   "icon": "assets/icons/scout.png",
+   "where": "iPhone, needs a Mac",
+   "text": "Hold to talk to Claude on your Mac. Anything that sends or changes something waits for \"Do it\"."
+  },
+  {
+   "title": "AR Desk",
+   "icon": "assets/icons/ardesk.png",
+   "where": "iPhone, needs a Mac",
+   "text": "Pins floating screens to playing cards on your real desk. The Mac app picks what each card shows."
+  },
+  {
+   "title": "Whiteboard",
+   "icon": "assets/icons/wb.png",
+   "where": "Mac",
+   "text": "Floating white windows Claude draws live diagrams in. Draw back with the pink pen and Claude reads it."
+  },
+  {
+   "title": "Claude Status",
+   "icon": "assets/icons/cstatus.png",
+   "where": "Mac",
+   "text": "A menu bar badge showing what Claude Code is doing right now, filling up as the steps go by."
+  },
+  {
+   "title": "Wall",
+   "icon": "assets/icons/wall.png",
+   "where": "Apple TV, needs a Mac",
+   "text": "Living clock faces, a pet creature, deadlines and leave-for-class alerts on the TV."
+  },
+  {
+   "title": "Copilot",
+   "icon": "assets/icons/copilot.png",
+   "where": "iPhone and CarPlay",
+   "text": "A driving companion: For you, Next up and Drives, with far fewer taps."
+  },
+  {
+   "title": "Set",
+   "icon": "assets/icons/set.png",
+   "where": "Mac",
+   "text": "A two-deck DJ app played on the trackpad. Hold a key and each finger becomes a fader, filter or pad."
+  },
+  {
+   "title": "Themer",
+   "icon": "assets/icons/themer.png",
+   "where": "Mac and iPhone",
+   "text": "A themed browser where tabs are blobs, and search pulls in open tabs, Brain notes and quick answers."
+  },
+  {
+   "title": "Playroom",
+   "icon": "assets/icons/playroom.png",
+   "where": "Mac",
+   "text": "A sandbox that collects UI pieces from every project onto shelves you can poke at."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "heading": "Let's talk.",
+ "links": [
+  {
+   "label": "Email me",
+   "link": "mailto:zacfinkelstein@gmail.com"
+  },
+  {
+   "label": "GitHub",
+   "link": "https://github.com/zacfink"
+  },
+  {
+   "label": "LinkedIn",
+   "link": "https://www.linkedin.com/in/zacfinkelstein"
+  },
+  {
+   "label": "Instagram",
+   "link": "https://www.instagram.com/zac.finkelstein/"
+  },
+  {
+   "label": "X",
+   "link": "https://x.com/zacfinkelstein"
+  },
+  {
+   "label": "Résumé",
+   "link": "assets/resume.pdf"
+  },
+  {
+   "label": "Apps",
+   "link": "apps/"
+  },
+  {
+   "label": "Apple picks",
+   "link": "apple/"
+  }
+ ]
+}

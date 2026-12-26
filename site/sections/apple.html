@@ -1,0 +1,60 @@
+<style>
+.intro{text-align:center;padding:44px 0 8px;margin-bottom:28px}
+.intro h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:650;letter-spacing:-.04em;line-height:1.04;margin:0 auto 12px;max-width:13em}
+.intro .lead{margin-bottom:0}
+.q{margin:0 0 18px;padding:0;border:0;min-width:0}
+.q legend,.q .t{font-weight:650;margin-bottom:8px;padding:0}
+#pick .fil{margin-bottom:0}
+#pick .fil button{min-height:44px;padding:6px 14px;font-size:15px;white-space:normal;text-align:left}
+#shop{justify-content:center;margin-bottom:28px!important}
+#asks,#answer{max-width:640px;margin-left:auto;margin-right:auto}
+#answer{margin-top:26px;background:#f1f0fd;gap:12px}
+#answer h2{text-align:left;margin:0;font-size:clamp(1.5rem,4vw,1.9rem)}
+#answer .m{font-size:15px}
+#answer p{color:var(--ink)}
+.go{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:4px}
+.go .pill{padding:10px 20px}
+.go button{border:0;background:none;color:var(--accent);padding:10px 0;min-height:44px}
+.lineup{max-width:640px;margin:0 auto}
+.lineup h3{font-size:1.05rem;margin:26px 0 4px}
+.lineup details{border-bottom:1px solid var(--line)}
+.lineup summary{display:flex;align-items:center;gap:4px;min-height:52px;font-weight:550}
+.lineup summary span{margin-left:auto;font-size:14px;color:var(--mute);font-weight:500;padding-left:12px;text-align:right}
+.lineup summary .buy{color:#14733f}
+.lineup details p{color:var(--mute);padding:0 0 6px 22px}
+.lineup details a{display:inline-block;padding:6px 0 16px 22px}
+h2:has(+.rules){margin-bottom:22px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+</style>
+
+<section class="intro"><h1 data-b="text:apple.heading">What Apple thing should you buy?</h1><p class="lead" data-b="text:apple.lead">Tell me what you're shopping for. I'll tell you what to get in 10 seconds.</p></section>
+<section id="pick"><div class="fil" id="shop" role="group" aria-label="What are you shopping for?"></div><div id="asks"></div><div class="card" id="answer" aria-live="polite"></div></section>
+<section id="all"><h2 data-b="text:apple.productsHeading">Every product, at a glance.</h2><p class="lead" data-b="text:apple.productsLead">Tap one for my reason.</p><div class="lineup" id="lineup"></div></section>
+<section><h2 data-b="text:apple.rulesHeading">Four rules that save you hundreds.</h2><div class="rules" data-list="apple.rules">
+<article class="card"><h3 data-b="text:title">Buy Refurbished or Education</h3><p data-b="text:text">Apple Refurbished basically rebuilds the device. Best Buy also checks theirs. Don't pay full price if you don't have to.</p></article>
+<article class="card"><h3 data-b="text:title">Skip AppleCare+</h3><p data-b="text:text">I don't buy it. Put that money toward 16 GB of memory or a better model instead.</p></article>
+<article class="card"><h3 data-b="text:title">Stop upgrading so fast</h3><p data-b="text:text">A new computer more than once every 4 years is too much. A new iPhone every 2 years is ridiculous.</p></article>
+<article class="card"><h3 data-b="text:title">Don't buy Apple for gaming</h3><p data-b="text:text">Looking for a gaming machine? Don't buy Apple for gaming. That's the whole advice.</p></article>
+</div><p class="lead" style="margin:26px auto 0" data-b="text:apple.footnote">No affiliate links, just what I'd text a friend. Updated Dec 2026.</p></section>
+
+<script>
+let D,flow,ans,LINK;
+/* first pick whose "when" matches the answers; {size} in a pick is filled from the answer */
+const decide=()=>{const r=(flow.picks||[]).find(r=>Object.entries(r.when||{}).every(([k,v])=>ans[k]===v))||flow.picks[0];return {...r,pick:String(r.pick).replace(/\{(\w+)\}/g,(m,k)=>ans[k]??m),links:(r.links||[]).map(n=>LINK[n]).filter(l=>l&&link(l.url))}};
+const btn=(t,on,i)=>`<button data-i="${i}" aria-pressed="${on}">${esc(t)}</button>`;
+const shop=()=>$('#shop').innerHTML=D.flows.map((f,i)=>btn(f.label,f===flow,i)).join('');
+const asks=()=>$('#asks').innerHTML=flow.questions.map((q,n)=>`<fieldset class="q" data-n="${n}"><legend>${esc(q.label)}</legend><div class="fil">${q.options.map((o,i)=>btn(o.text,ans[q.key]===o.value,i)).join('')}</div></fieldset>`).join('');
+const press=(box,b)=>box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const answer=()=>{const r=decide();$('#answer').innerHTML=`<span class="m">${esc(D.pickLabel||'')}</span><h2>${esc(r.pick)}</h2>${r.flag?`<strong>${esc(r.flag)}.</strong>`:''}<p>${rich(r.why)}</p><p><strong>${esc(D.keepLabel||'')}</strong> ${rich(r.keep)}</p><p>${rich(r.skip)}</p>
+  <div class="go">${r.links.map((l,i)=>`<a ${i?'':'class="pill"'} href="${link(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}<button id="share">Copy link</button></div>`};
+const save=()=>history.replaceState(null,'','#'+new URLSearchParams({f:flow.id,...ans}));
+$('#shop').onclick=e=>{const b=e.target.closest('button');if(!b||D.flows[b.dataset.i]===flow)return;flow=D.flows[b.dataset.i];ans={...flow.start};press($('#shop'),b);grow($('#asks'),asks);grow($('#answer'),answer);fadeIn($('#asks').children);fadeIn($('#answer').children);save()};
+$('#asks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const box=b.closest('.q'),q=flow.questions[box.dataset.n],v=q.options[b.dataset.i].value;if(ans[q.key]===v)return;ans[q.key]=v;press(box,b);grow($('#answer'),answer);fadeIn($('#answer').children);save()};
+$('#answer').onclick=e=>{if(e.target.id!=='share')return;save();navigator.clipboard?.writeText(location.href).then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy link',1400)},()=>{})};
+const page=d=>{if(!d?.flows?.length)return;D=d;LINK=Object.fromEntries((d.links||[]).map(l=>[l.name,l]));
+  /* the picks live in the address, so a shared link opens on the same answer */
+  const h=new URLSearchParams(location.hash.slice(1));flow=D.flows.find(f=>f.id===h.get('f'))||D.flows[0];ans={...flow.start};if(flow.id===h.get('f'))flow.questions.forEach(q=>{if(q.options.some(o=>o.value===h.get(q.key)))ans[q.key]=h.get(q.key)});
+  shop();asks();answer();const P=(d.products||[]).filter(p=>p?.name);
+  $('#lineup').innerHTML=[...new Set(P.map(p=>p.group))].map(c=>`<h3>${esc(c)}</h3>`+P.filter(p=>p.group===c).map(p=>`<details data-group="lineup"><summary>${esc(p.name)}<span class="${p.recommend?'buy':''}">${esc(p.verdict)}</span></summary><p>${rich(p.text)}</p>${LINK[p.link]?`<a href="${link(LINK[p.link].url)}" target="_blank" rel="noopener">${esc(LINK[p.link].label)}</a>`:''}</details>`).join('')).join('')};
+page(/*data:apple*/);on('content',d=>page(d.apple));
+</script>

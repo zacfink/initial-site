@@ -1,0 +1,21 @@
+<style>
+.desk{align-items:center}
+pre{margin:0;background:#141418;color:#ececf1;border-radius:12px;padding:20px;font:13.5px/1.75 var(--mono);white-space:pre-wrap}
+pre code{font:inherit}
+pre .d{color:#9c9ca8}
+pre .g{color:#71d99b}
+.desk pre{width:100%;text-align:left;margin:0;box-sizing:border-box;white-space:pre-wrap;min-height:148px}
+.ln2{display:block}
+.ln2.wait2{visibility:hidden}
+</style>
+
+<section id="deskt" class="toy"><h2 data-b="text:home.ask.heading">Just ask.</h2><p class="lead" data-b="text:home.ask.lead">desk runs my Mac from plain English and checks that every click changed something.</p>
+<div class="card desk"><pre><code id="run"><span class="ln2" data-b="text:home.ask.command">$ desk do "Open Safari, search kingston weather"</span><span class="ln2"><span class="d" data-b="text:home.ask.step1">read screen   found search field</span><span class="ln2" data-b="text:home.ask.step2">typed query   pressed return</span></span><span class="ln2"><span class="g" data-b="text:home.ask.done">✓ done in 3 steps</span></span></code></pre><button id="replay" data-b="text:home.ask.button">Run it</button><a href="https://github.com/zacfink/screen-intelligence" data-b="text:home.ask.linkLabel href:home.ask.link">Code</a></div></section>
+
+<script>
+const lines=[...document.querySelectorAll('.ln2')];let t=[];
+const play=()=>{t.forEach(clearTimeout);if(calm.matches)return;t=lines.map((l,i)=>{l.classList.add('wait2');return setTimeout(()=>l.classList.remove('wait2'),350+i*650)})};
+$('#replay').onclick=play;
+/* a nod in the Nod section runs this one */
+on('run-desk',()=>{const d=$('.desk'),k=d.getBoundingClientRect();if(k.bottom>innerHeight||k.top<60)d.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'center'});play()});
+</script>

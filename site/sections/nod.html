@@ -1,0 +1,13 @@
+<style>
+.nod{align-items:center}
+.nod div{display:flex;gap:10px}
+.bud.big{width:96px;height:96px}
+</style>
+
+<section id="nodt" class="toy"><h2 data-b="text:home.nod.heading">Nod at it.</h2><p class="lead" data-b="text:home.nod.lead">Nod answers my AI through AirPods. No hands, no talking. Try it with a tap.</p>
+<div class="card nod"><svg class="bud big" viewBox="-.5 -.5 1 1" aria-hidden="true"><circle r=".45"/><g fill="#fff"><circle cx="-.15" cy="-.03" r=".09"/><circle cx=".15" cy="-.03" r=".09"/></g></svg><p id="q" aria-live="polite" data-b="text:home.nod.question data-yes:home.nod.afterYes data-no:home.nod.afterNo" data-yes="Good nod. Watch my Mac." data-no="Fair. Shake received.">Want to see my Mac do something?</p><div><button data-a="yes" data-b="text:home.nod.yes">Yes</button><button data-a="no" data-b="text:home.nod.no">No</button></div><a href="https://github.com/zacfink/nod" data-b="text:home.nod.linkLabel href:home.nod.link">Code</a></div></section>
+
+<script>
+const b=$('.bud.big'),q=$('#q');
+$('.nod div').onclick=e=>{const a=e.target.dataset.a;if(!a)return;b.classList.remove('yes','no');void b.getBoundingClientRect();b.classList.add(a);q.textContent=q.dataset[a];if(a==='yes')setTimeout(()=>send('run-desk'),900)};
+</script>

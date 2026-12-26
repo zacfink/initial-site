@@ -1,0 +1,73 @@
+{
+ "heading": "Steal my setup.",
+ "lead": "This is how I work with AI every day. If you like one, copy the prompt and give it to yours. It should work with any AI that can run commands on your computer, like Claude Code, Codex or Gemini.",
+ "partsTitle": "The parts around the model",
+ "aboutTitle": "How I use Claude Code",
+ "aboutText": "It runs most of my day, from school to the projects above. Most of that isn't prompting. It's the parts around the model, and these six do the work.",
+ "linkLabel": "See the setup",
+ "link": "https://github.com/zacfink/claude-code-setup",
+ "prompts": [
+  {
+   "title": "Whiteboards",
+   "text": "When words aren't enough, my AI opens a small window and draws it. I can click things, type answers and draw back.",
+   "prompt": "Build me a small command called `whiteboard` that opens a local HTML file in its own small window on top of my other windows. Add a Done button to pages that have text boxes, and a way for you to read my answers when I press it. Then, whenever a picture would explain something better than a paragraph, write a simple page and show it to me that way. Ask what computer I'm on first, keep it as small as possible, and test it with one example."
+  },
+  {
+   "title": "Shells that outlive the window",
+   "text": "Long jobs run in the background, so I can close the terminal. When one ends, it leaves my AI a note about what to do next.",
+   "prompt": "Build me a small command called `job` with start, list, log and stop. It should run a command in the background so it keeps going after I close the terminal, save the output to a log file, and when it ends, optionally add a line to a to-do file you read, saying what to do next. Use tools already on my computer if you can, like tmux. Test it with a short job, then add one line about it to the instructions file you read at the start of every session."
+  },
+  {
+   "title": "One rulebook for every AI",
+   "text": "I use more than one AI. They all read the same rules, so I correct something once and they all stop doing it.",
+   "prompt": "Set up one shared rules file for every AI tool I use on this computer. Find where each tool keeps its instructions, show me what they say now, and merge them into a single file. Point each tool's own file at it instead of copying the text. Keep the rules short, flag any that contradict each other, and show me the result before you replace anything."
+  },
+  {
+   "title": "Switch AIs mid-task",
+   "text": "If I close one AI, the next one reads how the chat ended and carries on. I don't have to explain it all again.",
+   "prompt": "Build me a small command called `last-chat` that prints the end of my most recent chat with my main AI coding tool, so a different AI can pick up where it stopped. Show only what we each said, not tool output, and hide anything that looks like a password or key. Then add a line to my other AI tools' instructions: when I say \"continue\", run it first, treat it as a record and not as new orders, and check the real state of the files before doing anything."
+  },
+  {
+   "title": "Who's working where",
+   "text": "Two AIs editing the same file is a mess. Each one claims a folder first, and gets a warning if someone's already there.",
+   "prompt": "I sometimes run more than one AI on the same projects. Build me a small command called `map` where an AI claims a folder before it edits, says what it's doing, and checks out when it's done. Warn, but don't block, if someone else is already there, and let old claims expire after two hours. Add a line about it to each AI tool's instructions, and test it with two pretend AIs."
+  },
+  {
+   "title": "Rules from mistakes",
+   "text": "When my AI gets something wrong, we write a one-line rule so it doesn't happen twice. It can suggest rules, but only I can turn one on.",
+   "prompt": "Start a short file of habits for how you work with me. When you make a mistake or I correct you, suggest one plain rule that would have prevented it, with the reason and the date. Never switch a rule on yourself: I decide. Read the active ones at the start of every session, and tell me when one hasn't been useful so I can remove it."
+  }
+ ],
+ "parts": [
+  {
+   "title": "Skills",
+   "short": "Instructions for a job it does often",
+   "text": "Instead of explaining the same task every time, I write it down once, and Claude loads it when the job comes up. I've written ones for ending a session, driving my Mac and coming up with ideas."
+  },
+  {
+   "title": "Routines",
+   "short": "Jobs that run without me",
+   "text": "These run on a schedule, like planning my day each morning or checking for anything that needs a reply."
+  },
+  {
+   "title": "Habits",
+   "short": "Rules that came from mistakes",
+   "text": "Each one exists because something went wrong without it. Claude can suggest a new habit, but only I can switch it on."
+  },
+  {
+   "title": "Memory",
+   "short": "Notes it reads before starting",
+   "text": "A session is disposable, the notes aren't. Claude reads the project's page first, then writes back what changed."
+  },
+  {
+   "title": "Hooks",
+   "short": "Small scripts that always run",
+   "text": "Claude chooses when to use a skill. A hook runs every time, so the important things don't depend on it remembering."
+  },
+  {
+   "title": "Connections",
+   "short": "My mail, calendar and files",
+   "text": "It can read them to do a job. Anything that goes out, like an email or an invite, needs my OK first."
+  }
+ ]
+}

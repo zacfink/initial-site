@@ -1,0 +1,41 @@
+<style>
+.log{list-style:none;margin:0;padding:0}
+.log time{font:13px var(--mono);color:var(--mute)}
+.log b{font-weight:600}
+.log span{color:var(--mute);font-size:15.5px}
+.more{border:0;background:none;color:var(--accent);padding:12px 0}
+@media(max-width:820px){
+  .log li{grid-template-columns:84px 1fr}
+  .log span{grid-column:2}
+}
+.fil i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}
+.log li{display:grid;gap:2px 18px;align-items:baseline;position:relative;padding:12px 8px 12px 30px!important;grid-template-columns:108px 200px 1fr;border-radius:12px;transition:background .5s}
+.log li::before{content:"";position:absolute;left:9px;top:20px;bottom:-20px;width:3px;background:linear-gradient(var(--c),var(--n))}
+.log li::after{content:"";position:absolute;left:4px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
+.log time em{display:block;font:600 12px/1.5 var(--sans);color:color-mix(in srgb,var(--c) 60%,var(--ink))}
+.log li.hit{background:color-mix(in srgb,var(--c) 12%,transparent)}
+@media(max-width:759px){
+  #fil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px 14px;padding:0 20px}
+  #fil::-webkit-scrollbar{display:none}
+  .log li{grid-template-columns:86px 1fr;display:block!important}
+  .log time{display:flex;gap:10px;align-items:baseline;margin-bottom:2px}
+  .log b,.log span{display:block}
+}
+</style>
+
+<section id="log"><h2 data-b="text:log.heading">Log</h2><div class="fil" id="fil"></div><ol class="log" id="list"></ol><button class="more" id="more"></button></section>
+
+<script>
+let LOG=[],THREAD={},f='',all=false;const fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-CA',{month:'short',year:'numeric'});
+const hue=n=>/^#[0-9a-f]{3,8}$/i.test(THREAD[n])?THREAD[n]:'#9a9aa3';
+/* each entry belongs to a coloured thread of work */
+const setLog=d=>{const rows=(d?.items||[]).filter(l=>l?.title&&/^\d{4}-\d{2}(-\d{2})?$/.test(l.date));if(!rows.length)return;THREAD=Object.fromEntries((d.threads||[]).map(t=>[t.name,t.color]));
+  LOG=rows.map(l=>[l.date.length<8?l.date+'-28':l.date,l.thread||'Other',String(l.title),String(l.text||''),link(l.link)]).sort((a,b)=>b[0].localeCompare(a[0]));if(!LOG.some(l=>l[1]===f))f='';fils();log()};
+const fils=()=>{const used=[...new Set([...Object.keys(THREAD),...LOG.map(l=>l[1])])].filter(k=>LOG.some(l=>l[1]===k));$('#fil').innerHTML=`<button data-f="">All</button>`+used.map(k=>`<button data-f="${esc(k)}" style="--c:${hue(k)}"><i></i>${esc(k)} <span class="m">${LOG.filter(l=>l[1]===k).length}</span></button>`).join('')};
+function log(){const r=LOG.filter(l=>!f||l[1]===f),v=all?r:r.slice(0,5),c=l=>hue(l[1]);$('#list').innerHTML=v.map((l,i)=>`<li data-t="${esc(l[2])}" style="--c:${c(l)};--n:${v[i+1]?c(v[i+1]):'transparent'}"><time datetime="${l[0]}">${fmt(l[0])}<em>${esc(l[1])}</em></time><b>${l[4]?`<a href="${l[4]}">${esc(l[2])}</a>`:esc(l[2])}</b><span>${rich(l[3])}</span></li>`).join('');$('#more').hidden=r.length<=5;$('#more').textContent=all?'Show less':`Show all ${r.length}`;$('#fil').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f))}
+$('#fil').onclick=e=>{const b=e.target.closest('button');if(b){f=b.dataset.f;all=false;change()}};$('#more').onclick=()=>{all=!all;change(all?null:$('#more'))};
+const change=keep=>{const had=new Set([...$('#list').children].map(x=>x.dataset.t));grow($('#list'),log,{keep});fadeIn([...$('#list').children].filter(x=>!had.has(x.dataset.t)))};
+/* a stop on the timeline can jump to its entries in the log */
+on('show-log',title=>{f='';all=true;log();const li=[...document.querySelectorAll('#list li')].find(l=>l.querySelector('b').textContent===title);if(!li)return;li.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'center'});li.classList.add('hit');setTimeout(()=>li.classList.remove('hit'),2600)});
+setLog(/*data:log*/);on('content',d=>setLog(d.log));
+</script>

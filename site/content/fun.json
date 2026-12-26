@@ -1,0 +1,78 @@
+{
+ "teamsHeading": "Teams I follow",
+ "musicHeading": "On repeat",
+ "teamsCaption": "Football, basketball, hockey, soccer and F1.",
+ "teams": [
+  {
+   "name": "Green Bay Packers",
+   "league": "NFL",
+   "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+   "espn": "football/nfl/teams/gb",
+   "f1": ""
+  },
+  {
+   "name": "Queen's Gaels",
+   "league": "U Sports",
+   "logo": "assets/teams/queens-gaels.svg",
+   "espn": "",
+   "f1": ""
+  },
+  {
+   "name": "Michigan State Spartans",
+   "league": "NCAA",
+   "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/127.png",
+   "espn": "football/college-football/teams/127",
+   "f1": ""
+  },
+  {
+   "name": "Toronto Raptors",
+   "league": "NBA",
+   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
+   "espn": "basketball/nba/teams/tor",
+   "f1": ""
+  },
+  {
+   "name": "Sacramento Kings",
+   "league": "NBA",
+   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+   "espn": "basketball/nba/teams/sac",
+   "f1": ""
+  },
+  {
+   "name": "Toronto Tempo",
+   "league": "WNBA",
+   "logo": "https://a.espncdn.com/i/teamlogos/wnba/500/tor.png",
+   "espn": "basketball/wnba/teams/131935",
+   "f1": ""
+  },
+  {
+   "name": "Toronto Maple Leafs",
+   "league": "NHL",
+   "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/tor.png",
+   "espn": "hockey/nhl/teams/tor",
+   "f1": ""
+  },
+  {
+   "name": "Team Canada",
+   "league": "International",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
+   "espn": "",
+   "f1": ""
+  },
+  {
+   "name": "Toronto FC",
+   "league": "MLS",
+   "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7318.png",
+   "espn": "soccer/usa.1/teams/7318",
+   "f1": ""
+  },
+  {
+   "name": "McLaren",
+   "league": "Formula 1",
+   "logo": "assets/teams/mclaren.svg",
+   "espn": "",
+   "f1": "mclaren"
+  }
+ ],
+ "musicCaption": "My most played artists from the last 6 months."
+}

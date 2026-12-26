@@ -1,0 +1,359 @@
+{
+ "heading": "Log",
+ "items": [
+  {
+   "date": "2026-12-25",
+   "title": "Screen Intelligence, the app",
+   "text": "My Mac agent is a real app now. I type what I want in plain English, it works through it a few steps at a time, and anything risky waits until I press Y.",
+   "thread": "desk",
+   "link": "https://github.com/zacfink/screen-intelligence"
+  },
+  {
+   "date": "2026-12-25",
+   "title": "A different model for each job",
+   "text": "I use a different AI for each kind of work. Claude builds, Gemini does the research, GPT gives the second opinion, Amazon's Ergo reads whole codebases at once, and a Qwen model on my Mac takes anything private.",
+   "thread": "AI tools",
+   "link": ""
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Nine small models, one test",
+   "text": "I ran nine small AI models through 256 yes/no questions, then the best three through 796 new ones. Jev, in the cloud, got 87.4%. Perplexity's, running on my laptop, got 85.8%, so private questions can stay on my Mac.",
+   "thread": "AI tools",
+   "link": ""
+  },
+  {
+   "date": "2026-12-25",
+   "title": "The model I trained and dropped",
+   "text": "I tried training my own small model to make quick yes/no calls. Halfway through it scored 52.9%, worse than the 57.2% it got before I trained it, so I stopped and went back to the ones that work.",
+   "thread": "AI tools",
+   "link": ""
+  },
+  {
+   "date": "2026-12-25",
+   "title": "AIs checking each other",
+   "text": "When a plan matters, I get models from different companies to go at it. For my last one, a group of them drafted it, GPT wrote it up, and Claude found three rules that didn't add up.",
+   "thread": "AI tools",
+   "link": ""
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Dispatch",
+   "text": "One box on my Mac for any question. A tiny model I fine-tuned reads it in about a tenth of a second and picks who answers: a tool on my Mac, a private local model, or a bigger one in the cloud.",
+   "thread": "AI tools",
+   "link": ""
+  },
+  {
+   "date": "2026-12-19",
+   "title": "One rulebook for every AI",
+   "text": "Claude, GPT and Gemini all work on my Mac, sometimes at the same time. Now they read the same rules and the same notes, and each one claims a folder before editing it so they don't overwrite each other.",
+   "thread": "AI tools",
+   "link": ""
+  },
+  {
+   "date": "2026-12-18",
+   "title": "AR Desk",
+   "text": "An iPhone app that pins floating screens to playing cards on my real desk. A Mac app picks what each card shows, like a window, my calendar or the whole screen.",
+   "thread": "Other",
+   "link": ""
+  },
+  {
+   "date": "2026-12-02",
+   "title": "Roundtable",
+   "text": "A group chat with AI models. I post once, they each answer, and on big questions they split into breakout tables and argue it out.",
+   "thread": "AI tools",
+   "link": ""
+  },
+  {
+   "date": "2026-12-02",
+   "title": "Whiteboard",
+   "text": "White pop-up windows Claude draws in to explain things to me. I can draw back with a pen, and it reads what I drew.",
+   "thread": "AI tools",
+   "link": ""
+  },
+  {
+   "date": "2026-11-14",
+   "title": "Wall",
+   "text": "A native Apple TV app for the projector in my room. Clock faces, a study timer, leave-for-class alerts and a small pet that roams the wall, fed live from my notes.",
+   "thread": "Brain",
+   "link": ""
+  },
+  {
+   "date": "2026-11-11",
+   "title": "COMPSA × QWeb GitHub workshop",
+   "text": "Co-ran a GitHub workshop with COMPSA. I built the practice repo: students opened pull requests that showed up live on a projected wall, and a bot merged the ones that passed.",
+   "thread": "QWeb",
+   "link": "https://github.com/queens-web-development-club/compsa-qweb-git-2026"
+  },
+  {
+   "date": "2026-11-10",
+   "title": "Copilot on CarPlay",
+   "text": "My car dashboard app now does real things: a Next up card, my past drives, and one-tap guesses on CarPlay.",
+   "thread": "Other",
+   "link": ""
+  },
+  {
+   "date": "2026-11-07",
+   "title": "desk js and roam",
+   "text": "My Mac agent now drives Safari through the page itself, about 10x faster than clicking pixels, and can roam the web on its own or race to a target Wikipedia page.",
+   "thread": "desk",
+   "link": "https://github.com/zacfink/screen-intelligence"
+  },
+  {
+   "date": "2026-11-03",
+   "title": "Scout",
+   "text": "A small AI that lives on my Mac and runs fully offline. It reads my calendar, flags important emails to my phone within two minutes, and I can text it from anywhere.",
+   "thread": "AI tools",
+   "link": ""
+  },
+  {
+   "date": "2026-10-29",
+   "title": "Brain 1.0",
+   "text": "First proper release of my second brain: custom tiles from any markdown file, five themes, a home screen that arranges itself by urgency, and a phone app you can talk to.",
+   "thread": "Brain",
+   "link": "https://github.com/zacfink/brain"
+  },
+  {
+   "date": "2026-10-21",
+   "title": "Nod",
+   "text": "Answer my AI with my head. When Claude has a yes/no question, my AirPods read it out loud, and I nod or shake my head to reply.",
+   "thread": "AI tools",
+   "link": "https://github.com/zacfink/nod"
+  },
+  {
+   "date": "2026-10-20",
+   "title": "SupaBaseFolder on Awesome Supabase",
+   "text": "My pull request adding SupaBaseFolder to the community's Awesome Supabase list got merged.",
+   "thread": "SupaBase",
+   "link": "https://github.com/giovannism20/awesome-supabase"
+  },
+  {
+   "date": "2026-10-06",
+   "title": "SupaBaseFolder 1.1",
+   "text": "First public release, with a JSON tree editor for editing nested data without touching raw JSON.",
+   "thread": "SupaBase",
+   "link": "https://github.com/zacfink/SupaBaseFolder"
+  },
+  {
+   "date": "2026-09-30",
+   "title": "Screen Intelligence",
+   "text": "A macOS agent that sees the screen and drives the mouse and keyboard, checking each click actually changed something.",
+   "thread": "desk",
+   "link": "https://github.com/zacfink/screen-intelligence"
+  },
+  {
+   "date": "2026-09-29",
+   "title": "Jev-Reply",
+   "text": "A terminal chat assistant that talks only by picking saved sentences, grades its own answers, and asks to be taught when it doesn't know.",
+   "thread": "Other",
+   "link": "https://github.com/zacfink/jev-reply"
+  },
+  {
+   "date": "2026-09-23",
+   "title": "SupaBaseFolder",
+   "text": "A menu bar app that keeps Supabase tables live as spreadsheet and JSON files on my Mac, so I (or an AI agent) can edit a backend by saving a file.",
+   "thread": "SupaBase",
+   "link": "https://github.com/zacfink/SupaBaseFolder"
+  },
+  {
+   "date": "2026-09-16",
+   "title": "Raised",
+   "text": "Research in progress: a blank neural network grows up in a simulated house with AI caregivers, compared on markers of consciousness.",
+   "thread": "Raised",
+   "link": ""
+  },
+  {
+   "date": "2026-09-14",
+   "title": "Brain",
+   "text": "A plain-markdown second brain for working with Claude Code, with a small local app to browse and act on it.",
+   "thread": "Brain",
+   "link": "https://github.com/zacfink/brain"
+  },
+  {
+   "date": "2026-09-07",
+   "title": "qweb.dev",
+   "text": "Rebuilt and launched the Queen's Web Development Club site with the club's dev team.",
+   "thread": "QWeb",
+   "link": "https://www.qweb.dev"
+  },
+  {
+   "date": "2026-04-15",
+   "title": "Co-chair, Queen's Web Dev",
+   "text": "Co-leading the club and its team of seven: hiring directors, tutorials, client projects and a rebuilt qweb.dev.",
+   "thread": "Jobs",
+   "link": "https://www.qweb.dev"
+  },
+  {
+   "date": "2025-09-05",
+   "title": "AI news podcast",
+   "text": "Turns today's headlines into a short spoken briefing: four news sources, GPT-4o mini writes the script, OpenAI text-to-speech reads it.",
+   "thread": "Voice",
+   "link": "https://github.com/zacfink/news-podcast"
+  },
+  {
+   "date": "2025-06-05",
+   "title": "Everything AI",
+   "text": "The household assistant, rebuilt: a wake word, a camera, AI reasoning and an animated face on screen.",
+   "thread": "Voice",
+   "link": ""
+  },
+  {
+   "date": "2025-05-28",
+   "title": "Household assistant",
+   "text": "A voice assistant for home: wake word, speech in and out, and face recognition so it knows who's in the room.",
+   "thread": "Voice",
+   "link": ""
+  },
+  {
+   "date": "2025-04-15",
+   "title": "Student intern, RBC Dominion Securities",
+   "text": "Finding the tedious parts of an advisor's day and handing them to AI.",
+   "thread": "Jobs",
+   "link": ""
+  },
+  {
+   "date": "2025-04-10",
+   "title": "Education executive, Queen's Web Dev",
+   "text": "Taught weekly React, Next.js and Git workshops.",
+   "thread": "Jobs",
+   "link": ""
+  },
+  {
+   "date": "2025-03-17",
+   "title": "Car AI",
+   "text": "Scrapes AutoTrader listings across Ontario to see what used cars actually sell for.",
+   "thread": "Early builds",
+   "link": ""
+  },
+  {
+   "date": "2025-03-13",
+   "title": "Stock prediction AI",
+   "text": "Pulls a stock's numbers and news, then has AI boil it down into a read on the stock.",
+   "thread": "Early builds",
+   "link": ""
+  },
+  {
+   "date": "2025-03-11",
+   "title": "Financial inventory",
+   "text": "Reads a folder of Word and PDF documents and pulls the key fields into structured data, with a web front end.",
+   "thread": "Early builds",
+   "link": ""
+  },
+  {
+   "date": "2025-03-01",
+   "title": "Screen Assist",
+   "text": "Second try at an AI that uses my Mac: it screenshots the screen, plans the steps, and checks before-and-after shots. It grew into desk.",
+   "thread": "desk",
+   "link": ""
+  },
+  {
+   "date": "2025-02-05",
+   "title": "Smart Cursor",
+   "text": "My first try at an AI that uses my computer: typed commands turn into mouse and keyboard actions.",
+   "thread": "desk",
+   "link": ""
+  },
+  {
+   "date": "2025-01-24",
+   "title": "QuixBids at QHacks 2025",
+   "text": "A silent-auction app built over the QHacks weekend on top of UMarket.",
+   "thread": "Early builds",
+   "link": ""
+  },
+  {
+   "date": "2025-01-10",
+   "title": "Skul, an early-stage startup",
+   "text": "Built its AI shopping assistant, then a Shopify version. The startup didn't work out.",
+   "thread": "Jobs",
+   "link": ""
+  },
+  {
+   "date": "2024-11-23",
+   "title": "UMarket",
+   "text": "A React Native marketplace for students to buy and sell on campus.",
+   "thread": "Early builds",
+   "link": ""
+  },
+  {
+   "date": "2024-10-16",
+   "title": "Automated Headshot Editor",
+   "text": "A Mac app: drop in a stack of headshots, it processes them in one batch, and exports them all.",
+   "thread": "Early builds",
+   "link": ""
+  },
+  {
+   "date": "2024-09-30",
+   "title": "AI Desktop Client",
+   "text": "An Electron app for chatting with AI on Mac and Windows.",
+   "thread": "Early builds",
+   "link": ""
+  },
+  {
+   "date": "2024-09-15",
+   "title": "Time to Chill",
+   "text": "A React Native calendar app for iPhone and Mac that reads my calendar and lays out the day.",
+   "thread": "Early builds",
+   "link": ""
+  },
+  {
+   "date": "2024-09-10",
+   "title": "Development director, Queen's Web Dev",
+   "text": "My first exec role at the club, in first year.",
+   "thread": "Jobs",
+   "link": ""
+  },
+  {
+   "date": "2024-08-13",
+   "title": "Whats Up Toronto",
+   "text": "My first real app: a React Native guide to what's on in Toronto, with accounts and event pages.",
+   "thread": "Early builds",
+   "link": ""
+  }
+ ],
+ "threads": [
+  {
+   "name": "Jobs",
+   "color": "#2f6fde"
+  },
+  {
+   "name": "AI tools",
+   "color": "#f08a3c"
+  },
+  {
+   "name": "Brain",
+   "color": "#7b76f5"
+  },
+  {
+   "name": "desk",
+   "color": "#1fa7d6"
+  },
+  {
+   "name": "Raised",
+   "color": "#e85d5d"
+  },
+  {
+   "name": "QWeb",
+   "color": "#e35aa8"
+  },
+  {
+   "name": "SupaBase",
+   "color": "#2fb47c"
+  },
+  {
+   "name": "This site",
+   "color": "#c99a00"
+  },
+  {
+   "name": "Voice",
+   "color": "#65a30d"
+  },
+  {
+   "name": "Early builds",
+   "color": "#a3794f"
+  },
+  {
+   "name": "Other",
+   "color": "#9a9aa3"
+  }
+ ]
+}

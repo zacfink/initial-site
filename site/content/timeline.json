@@ -1,0 +1,242 @@
+{
+ "heading": "How I got here.",
+ "lead": "Most of what I build starts with wondering how thinking works, or with being annoyed at doing something twice.",
+ "items": [
+  {
+   "when": "May 2027",
+   "title": "AMD",
+   "short": "AMD",
+   "text": "Incoming Network Systems Engineering intern.",
+   "more": "",
+   "points": [
+    "A 16-month internship in Markham, May 2027 to August 2028."
+   ],
+   "related": [],
+   "icon": "cpu",
+   "color": "#e8643c",
+   "current": false
+  },
+  {
+   "when": "Now",
+   "title": "Raised",
+   "short": "Raised",
+   "text": "Raising a neural network in a simulated house.",
+   "more": "First it learned to stay alive on its own. Now copies of it are growing up with AI parents.",
+   "points": [
+    "In testing, the trained one survived all 20 runs. Random moves survived none.",
+    "The parents are AI models that run locally."
+   ],
+   "related": [
+    "Raised"
+   ],
+   "icon": "spark",
+   "color": "#e85d5d",
+   "current": true
+  },
+  {
+   "when": "June 2026",
+   "title": "This site",
+   "short": "This site",
+   "text": "zacfinkelstein.ca went live.",
+   "more": "Rebuilt from scratch in November in an Apple keynote style, and the Log tracks everything I ship.",
+   "points": [
+    "The words live in a database, so I can change them without touching the code."
+   ],
+   "related": [],
+   "icon": "globe",
+   "color": "#c99a00",
+   "current": false
+  },
+  {
+   "when": "May 2026",
+   "title": "An AI-narrated seminar",
+   "short": "AI video",
+   "text": "Turned a client seminar into an AI-narrated video.",
+   "more": "The tool turns slides and scripts into narrated videos: 10+ hours of client training so far, with 80% less recording time.",
+   "points": [],
+   "related": [],
+   "icon": "video",
+   "color": "#1fa7d6",
+   "current": false
+  },
+  {
+   "when": "April 2026",
+   "title": "Co-chair, Queen's Web Dev",
+   "short": "QWeb chair",
+   "text": "I co-lead the club with a team of seven.",
+   "more": "We rebuilt qweb.dev with React, TypeScript and Supabase, so the execs edit club content without code.",
+   "points": [
+    "Hired the directors.",
+    "Ran a ten-week tutorial series in the fall.",
+    "This winter is Thursday nights on Discord, with teams building sites for real clients."
+   ],
+   "related": [
+    "qweb.dev",
+    "COMPSA × QWeb GitHub workshop"
+   ],
+   "icon": "team",
+   "color": "#e35aa8",
+   "current": false
+  },
+  {
+   "when": "2025 – now",
+   "title": "RBC Dominion Securities",
+   "short": "RBC",
+   "text": "Student intern on an advisor's team since April 2025.",
+   "more": "Full-time in the summer, part-time during school.",
+   "points": [
+    "Built an AI agent for the team's emails, documents, research and calculations. The advisor and all three associates use it.",
+    "Organized the files, so people can find records themselves.",
+    "Made a tool that turns slides into AI-narrated videos: 10+ hours of client training, with 80% less recording time.",
+    "Built and looked after the advisor's client websites."
+   ],
+   "related": [],
+   "icon": "work",
+   "color": "#2f6fde",
+   "current": false
+  },
+  {
+   "when": "May 2025",
+   "title": "Talking to my house",
+   "short": "Voice AI",
+   "text": "A voice assistant with a wake word and face recognition.",
+   "more": "Rebuilt a week later as Everything AI, with a camera and an animated face on screen.",
+   "points": [],
+   "related": [
+    "Household assistant",
+    "Everything AI"
+   ],
+   "icon": "mic",
+   "color": "#65a30d",
+   "current": false
+  },
+  {
+   "when": "Feb 2025",
+   "title": "An AI that uses my computer",
+   "short": "AI agent",
+   "text": "Smart Cursor turned typed commands into mouse and keyboard actions.",
+   "more": "Then Screen Assist planned from screenshots. That line of work became desk, the Mac agent I still build on.",
+   "points": [],
+   "related": [
+    "Smart Cursor",
+    "Screen Assist",
+    "desk js and roam",
+    "Screen Intelligence, the app"
+   ],
+   "icon": "cursor",
+   "color": "#1fa7d6",
+   "current": false
+  },
+  {
+   "when": "Jan 2025",
+   "title": "A startup",
+   "short": "Startup",
+   "text": "Joined Skul, an early-stage startup, to build its AI shopping assistant.",
+   "more": "Plain-English shopping that ranked Amazon products, then a rebuild as a Shopify app. The startup didn't work out.",
+   "points": [],
+   "related": [],
+   "icon": "rocket",
+   "color": "#8b5cf6",
+   "current": false
+  },
+  {
+   "when": "Jan 2025",
+   "title": "QHacks 2025",
+   "short": "QHacks",
+   "text": "Built QuixBids, a silent-auction app, over the hackathon weekend.",
+   "more": "Built on top of UMarket, the campus marketplace app I'd started that fall.",
+   "points": [],
+   "related": [
+    "QuixBids at QHacks 2025",
+    "UMarket"
+   ],
+   "icon": "bolt",
+   "color": "#d99a00",
+   "current": false
+  },
+  {
+   "when": "2024",
+   "title": "Teaching at QWeb",
+   "short": "Teaching",
+   "text": "Development director, then education exec, September 2024 to April 2026.",
+   "more": "",
+   "points": [
+    "Taught weekly React, Next.js and Git workshops.",
+    "Every workshop had full participation.",
+    "Supervised project teams that shipped client websites on time."
+   ],
+   "related": [],
+   "icon": "teach",
+   "color": "#e35aa8",
+   "current": false
+  },
+  {
+   "when": "2024",
+   "title": "Queen's",
+   "short": "Queen's",
+   "text": "Computer science with cognitive science.",
+   "more": "Bachelor of Computing, specializing in Cognitive Science. Class of '28.",
+   "points": [
+    "Courses so far include programming paradigms, logic, and cognition and computation."
+   ],
+   "related": [],
+   "icon": "cap",
+   "color": "#2f6fde",
+   "current": false
+  },
+  {
+   "when": "Summer 2024",
+   "title": "First real app",
+   "short": "First app",
+   "text": "Whats Up Toronto: a React Native guide to what's on in the city.",
+   "more": "Over the next few months came a calendar app, an AI desktop client, a batch headshot editor and UMarket, a campus marketplace.",
+   "points": [],
+   "related": [
+    "Whats Up Toronto",
+    "Time to Chill",
+    "AI Desktop Client",
+    "Automated Headshot Editor",
+    "UMarket"
+   ],
+   "icon": "phone",
+   "color": "#a3794f",
+   "current": false
+  },
+  {
+   "when": "Grade 9",
+   "title": "My art room, in VR",
+   "short": "VR room",
+   "text": "Built a VR version of my art room for my IB project.",
+   "more": "",
+   "points": [],
+   "related": [],
+   "icon": "vr",
+   "color": "#8b5cf6",
+   "current": false
+  },
+  {
+   "when": "Grade 4",
+   "title": "First PC build",
+   "short": "First PC",
+   "text": "Still building computers.",
+   "more": "",
+   "points": [],
+   "related": [],
+   "icon": "cpu",
+   "color": "#1fa7d6",
+   "current": false
+  },
+  {
+   "when": "Age 6",
+   "title": "First code",
+   "short": "First code",
+   "text": "Coding since I was six. My mom has the report cards.",
+   "more": "",
+   "points": [],
+   "related": [],
+   "icon": "code",
+   "color": "#2fb47c",
+   "current": false
+  }
+ ]
+}

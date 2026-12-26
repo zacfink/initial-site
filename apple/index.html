@@ -1,665 +1,252 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zac's Apple Opinions — Zac Finkelstein</title>
-<meta name="description" content="What Apple product to buy, in plain English. Pick what you're shopping for and get one exact recommendation in 10 seconds.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What Apple thing should you buy? · Zac Finkelstein</title>
+<meta name="description" content="Tell me what you're shopping for and I'll tell you what to get in 10 seconds. No affiliate links.">
+<link rel="canonical" href="https://zacfinkelstein.ca/apple/">
+<meta name="author" content="Zac Finkelstein">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zacfinkelstein.ca/apple/">
+<meta property="og:site_name" content="Zac Finkelstein">
+<meta property="og:title" content="What Apple thing should you buy? · Zac Finkelstein">
+<meta property="og:description" content="Tell me what you're shopping for and I'll tell you what to get in 10 seconds. No affiliate links.">
+<meta property="og:image" content="https://zacfinkelstein.ca/assets/og.png?v=20261116">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/site/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#f5f6f7;--card:#ffffff;--ink:#0a0a0a;--ink2:#4a4e57;--mute:#5a5f66;--line:#e3e5e8;--accent:#3a35ff;--ok:#1f9d55;--warn:#b46900;--bad:#d6246e;--display:"Space Grotesk",-apple-system,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#17171e;--ink:#f3f3f8;--ink2:#b8b8c4;--mute:#828290;--line:#262631;--accent:#7572ff;--warn:#e0a040;--bad:#ff5c98}}
+/* shared by every section: colours, type, buttons, cards */
+@font-face{font-family:"Space Grotesk";src:url(/assets/site/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
 *{box-sizing:border-box}
-html{touch-action:manipulation;scroll-behavior:smooth}
-body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-.wrap{max-width:980px;margin:0 auto;padding:26px 20px 72px}
-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
-.brand .mark{width:40px;height:40px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.15))}
-.brand h1{margin:0;font-family:var(--display);font-size:22px;letter-spacing:-.03em;font-weight:700}
-.brand small{display:block;font-size:12px;color:var(--mute);margin-top:-2px}
-.controls{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.back{font-size:12.5px;color:var(--mute);text-decoration:none;font-weight:500}
-.back:hover{color:var(--ink)}
-.stamp{font-size:12px;font-weight:600;color:var(--mute);background:var(--card);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
-footer{margin-top:32px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-footer a{color:inherit}
-/* Main interactive card */
-  .picker {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 24px; padding: 24px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.04);
-    margin-bottom: 28px;
-  }
-  .step-lbl {
-    font-size: 11.5px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .07em; color: var(--mute); margin-bottom: 10px;
-  }
-  .cats {
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 8px; margin-bottom: 22px;
-  }
-  @media (max-width: 720px) { .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 440px) { .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .cat-btn {
-    border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
-    border-radius: 14px; padding: 11px 8px; cursor: pointer;
-    font: inherit; font-size: 13.5px; font-weight: 650; text-align: center;
-    transition: border-color .12s, background .12s, color .12s, transform .1s;
-  }
-  .cat-btn:hover { border-color: var(--accent); }
-  .cat-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  .q-group { display: flex; flex-direction: column; gap: 16px; margin-bottom: 22px; }
-  .q-row label {
-    display: block; font-family: var(--display); font-size: 15px; font-weight: 700;
-    margin-bottom: 8px; letter-spacing: -.01em;
-  }
-  .opts { display: flex; gap: 8px; flex-wrap: wrap; }
-  .opt {
-    border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
-    font: inherit; font-size: 13.5px; font-weight: 600;
-    padding: 8px 14px; border-radius: 12px; cursor: pointer;
-    transition: border-color .12s, background .12s, color .12s;
-  }
-  .opt:hover { border-color: var(--accent); }
-  .opt.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-
-  /* Result box */
-  .result {
-    background: color-mix(in srgb, var(--accent) 7%, var(--bg));
-    border: 1.5px solid color-mix(in srgb, var(--accent) 30%, var(--line));
-    border-radius: 18px; padding: 20px 22px;
-  }
-  .res-top {
-    display: flex; align-items: flex-start; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap; margin-bottom: 8px;
-  }
-  .res-kicker {
-    font-size: 11.5px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .07em; color: var(--accent);
-  }
-  .result h2 {
-    margin: 2px 0 0; font-family: var(--display); font-size: 24px;
-    line-height: 1.15; letter-spacing: -.03em;
-  }
-  .flag {
-    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-    background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn);
-    white-space: nowrap;
-  }
-  .res-why { margin: 8px 0 12px; font-size: 15px; color: var(--ink); }
-  .res-meta {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px; margin-bottom: 16px;
-  }
-  @media (max-width: 600px) { .res-meta { grid-template-columns: 1fr; } }
-  .meta-box {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 12px; padding: 10px 13px; font-size: 13px; color: var(--ink2);
-  }
-  .meta-box b { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 2px; }
-
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    border: 0; border-radius: 999px; padding: 9px 16px;
-    font: inherit; font-size: 13px; font-weight: 650; cursor: pointer;
-    background: var(--accent); color: #fff; text-decoration: none;
-  }
-  .btn.soft {
-    background: var(--card); color: var(--ink);
-    border: 1px solid var(--line);
-  }
-  .btn.soft:hover { border-color: var(--accent); }
-
-  /* Full lineup section */
-  .sec {
-    display: flex; align-items: baseline; justify-content: space-between;
-    margin: 30px 0 12px; gap: 10px; flex-wrap: wrap;
-  }
-  .sec h3 { margin: 0; font-family: var(--display); font-size: 19px; letter-spacing: -.02em; }
-  .sec span { font-size: 13px; color: var(--mute); }
-
-  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-  .pill {
-    border: 1px solid var(--line); background: var(--card); color: var(--ink2);
-    font: inherit; font-size: 12.5px; font-weight: 600;
-    padding: 5px 12px; border-radius: 999px; cursor: pointer;
-  }
-  .pill.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-
-  .catalog {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  @media (max-width: 660px) { .catalog { grid-template-columns: 1fr; } }
-  .prod {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 16px; padding: 14px 16px;
-    display: flex; flex-direction: column; gap: 6px;
-  }
-  .prod-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .prod-name { font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: -.02em; }
-  .vbadge {
-    font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
-  }
-  .v-buy    { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
-  .v-refurb { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-  .v-know   { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
-  .v-keep   { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink2); }
-  .v-slept  { background: color-mix(in srgb, #8b5cf6 16%, transparent); color: #8b5cf6; }
-  .v-skip   { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
-  .prod p { margin: 0; font-size: 13.5px; color: var(--ink2); }
-  .prod-link {
-    margin-top: 4px; font-size: 12.5px; font-weight: 650; color: var(--accent);
-    text-decoration: none; align-self: flex-start;
-  }
-  .prod-link:hover { text-decoration: underline; }
-
-  /* Golden rules */
-  .rules {
-    margin-top: 28px; background: var(--card); border: 1px solid var(--line);
-    border-radius: 20px; padding: 18px 20px;
-  }
-  .rules h3 { margin: 0 0 12px; font-family: var(--display); font-size: 17px; }
-  .rule-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  @media (max-width: 680px) { .rule-grid { grid-template-columns: 1fr; } }
-  .rule-item {
-    background: var(--bg); border: 1px solid var(--line);
-    border-radius: 12px; padding: 12px 14px;
-  }
-  .rule-item b { display: block; font-size: 13.5px; margin-bottom: 3px; }
-  .rule-item span { font-size: 12.5px; color: var(--ink2); }
-
-  .gaming {
-    margin-top: 12px; padding: 10px 14px; border-radius: 12px;
-    border: 1px dashed var(--line); font-size: 13px; color: var(--ink2);
-  }
-  .gaming b { color: var(--ink); }
-
-</style></head><body>
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h3{font-size:1.5rem;font-weight:650}
+button{font:inherit;color:inherit;cursor:pointer}
+.m{color:var(--mute)}
+@keyframes bob{to{margin-top:-4px}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+[hidden]{display:none!important}
+.fil{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.fil .m{font-variant-numeric:tabular-nums}
+.fil [aria-pressed=true] .m{color:inherit;opacity:.7}
+.fil [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
+.seg button,.fil button{transition:background .3s,color .3s,box-shadow .3s}
+a,.play{transition:opacity .2s}
+html[lang],html[lang] body{background:var(--bg)!important}
+@media(max-width:820px){
+  section{padding-top:60px}
+  body{padding-bottom:170px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+.wrap{display:block;max-width:920px;margin:0 auto;padding:0 20px}
+main{display:block;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:0}
+h2{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:650;text-align:center;margin-bottom:12px}
+.lead{text-wrap:balance;text-align:center;max-width:34em;margin:0 auto 24px;color:var(--mute)}
+.pill{display:inline-block;background:var(--accent);color:var(--on)!important;border-radius:99px;padding:12px 26px;font-weight:600}
+.proof{max-width:640px;margin:20px auto 0}
+.proof>summary{cursor:pointer;text-align:center;color:var(--accent);padding:10px}
+.nod,.desk{max-width:440px;margin:0 auto;align-items:center;text-align:center}
+.card button{border:0;border-radius:99px;background:var(--bg);padding:11px 30px;min-height:44px}
+.bud{fill:var(--accent);width:36px;height:36px}
+.bud.yes{animation:y .5s 2}
+.bud.no{animation:n .5s 2}
+@keyframes y{50%{transform:translateY(14px)}}
+@keyframes n{25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card h3{margin:0}
+.card p{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){
+  .bud{animation:none!important}
+}
+.wrap,header.top>div{max-width:920px}
+#about,#log{margin-left:auto;margin-right:auto;max-width:none}
+section{margin:0 0 88px;padding:0;margin-bottom:72px;scroll-margin-top:64px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 16px;align-items:stretch}
+.pair section{display:flex;flex-direction:column}
+.pair .card{flex:1;justify-content:center;width:100%;box-sizing:border-box;max-width:none}
+.pair .lead{min-height:3.2em}
+:root{--bg:light-dark(#fff,#0d0d0f);--soft:light-dark(#f5f5f7,#18181b);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#63636a,#a1a1a8);--line:light-dark(#dedee3,#2c2c31);--accent:light-dark(#4b48d1,#9a98ff);--on:light-dark(#fff,#111);--sans:"Space Grotesk",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;--wall:light-dark(#26253d,#d9d8f5);--floor:light-dark(#f1f0fb,#1d1c2b);--night:light-dark(#c9c6ea,#0a0912);--c1:light-dark(#4b48d1,#7f7cf5);--c2:light-dark(#c8553d,#d9694f);--ease:cubic-bezier(.22,1,.36,1);color-scheme:light}
+@media(max-width:759px){
+  .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none}
+  .grid::-webkit-scrollbar{display:none}
+  .grid .card{flex:0 0 84%;scroll-snap-align:start;box-sizing:border-box}
+}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.12)}}
+html[lang] body{color:var(--ink);font-family:var(--sans);position:relative;background:linear-gradient(180deg,#7c5cff14 0,#e86f9a0f 420px,#0000 900px,#0000 26%,#4f8df50d 38%,#0000 50%,#f08a3c0d 60%,#0000 71%,#2fb47c0a 82%,#0000 90%,#7c5cff12 100%) var(--bg)!important}
+.card{border-radius:22px;padding:22px;overflow:hidden;display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:var(--soft)}
+.fil button{border:1px solid var(--line);border-radius:9px;padding:5px 11px;font-size:14px;background:var(--bg);min-height:38px;flex:none;white-space:nowrap}
+.card[hidden]{display:none}
+@media(max-width:759px){
+  section{margin-bottom:56px}
+}
+/* dropdown arrows turn; buttons press in a little */
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .6em .12em .1em;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(-45deg);transition:transform .35s var(--ease)}
+details[open]:not(.closing)>summary::before{transform:translateY(-.12em) rotate(45deg)}
+button,.pill{transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s,border-color .25s}
+button:active,.pill:active{transform:scale(.96)}
+/* nav */
+.top div{max-width:1160px;margin:auto;padding:0 24px;height:54px;display:flex;align-items:center;gap:26px}
+.brand{font-weight:700;font-size:22px;letter-spacing:-.04em;color:var(--ink);margin-right:auto}
+.brand i{color:var(--accent);font-style:normal}
+.top a:not(.brand){color:var(--ink);font-size:15px}
+@media(max-width:820px){
+  .top div{gap:16px}
+  .top a:not(.brand){font-size:14px}
+}
+@media(max-width:380px){
+  .top div{gap:11px;padding:0 16px}
+  .top a:not(.brand){font-size:13px}
+}
+header.top>div{display:flex;align-items:center;gap:20px;max-width:920px;margin:0 auto;padding:10px 20px}
+header.top .brand{margin-right:auto}
+.pill.sm{padding:5px 14px;font-size:15px}
+header.top a:not(.brand){padding:10px 6px}
+header.top .pill.sm{background:none;color:var(--accent)!important;padding:10px 6px;font-size:inherit}
+header.top{display:block!important;position:sticky;top:0;z-index:9;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);background:color-mix(in srgb,var(--bg) 70%,transparent)!important}
+/* apple */
+.intro{text-align:center;padding:44px 0 8px;margin-bottom:28px}
+.intro h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:650;letter-spacing:-.04em;line-height:1.04;margin:0 auto 12px;max-width:13em}
+.intro .lead{margin-bottom:0}
+.q{margin:0 0 18px;padding:0;border:0;min-width:0}
+.q legend,.q .t{font-weight:650;margin-bottom:8px;padding:0}
+#pick .fil{margin-bottom:0}
+#pick .fil button{min-height:44px;padding:6px 14px;font-size:15px;white-space:normal;text-align:left}
+#shop{justify-content:center;margin-bottom:28px!important}
+#asks,#answer{max-width:640px;margin-left:auto;margin-right:auto}
+#answer{margin-top:26px;background:#f1f0fd;gap:12px}
+#answer h2{text-align:left;margin:0;font-size:clamp(1.5rem,4vw,1.9rem)}
+#answer .m{font-size:15px}
+#answer p{color:var(--ink)}
+.go{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:4px}
+.go .pill{padding:10px 20px}
+.go button{border:0;background:none;color:var(--accent);padding:10px 0;min-height:44px}
+.lineup{max-width:640px;margin:0 auto}
+.lineup h3{font-size:1.05rem;margin:26px 0 4px}
+.lineup details{border-bottom:1px solid var(--line)}
+.lineup summary{display:flex;align-items:center;gap:4px;min-height:52px;font-weight:550}
+.lineup summary span{margin-left:auto;font-size:14px;color:var(--mute);font-weight:500;padding-left:12px;text-align:right}
+.lineup summary .buy{color:#14733f}
+.lineup details p{color:var(--mute);padding:0 0 6px 22px}
+.lineup details a{display:inline-block;padding:6px 0 16px 22px}
+h2:has(+.rules){margin-bottom:22px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+/* footer */
+footer{margin-top:72px;border-top:1px solid var(--line);padding:40px 20px 44px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+footer .bud{width:48px;height:48px}
+footer p{font-size:1.7rem;font-weight:650;letter-spacing:-.04em;line-height:1}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;max-width:760px;font-size:16px}
+footer nav a{padding:10px 4px}
+@media(max-width:759px){
+  footer{margin-top:56px;padding:28px 16px 30px;gap:10px}
+  footer .bud{width:40px;height:40px}
+  footer nav{display:grid;grid-template-columns:repeat(4,auto);gap:0 18px;font-size:15px}
+}
+</style>
+</head><body>
+<header class="top"><div><a class="brand" href="/">Zac<i>.</i></a><a href="/#raised" data-b="text:home.menu.work">Work</a><a href="/#log" data-b="text:home.menu.log">Log</a><a class="pill sm" href="#contact" data-b="text:home.menu.contact">Say hi</a></div></header>
 <div class="wrap">
-  <header>
-    <a class="brand" href="/">
-      <div class="mark"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="98" height="98" rx="22.5" fill="#fff" stroke="rgba(0,0,0,.07)" stroke-width="1"/><text x="44" y="53" text-anchor="middle" dominant-baseline="central" font-size="64" font-weight="700" font-family='"Space Grotesk",-apple-system,sans-serif' fill="#3a35ff">Z</text><circle cx="74" cy="68.5" r="6.3" fill="#3a35ff"/></svg></div>
-      <div><h1>Zac's Apple Opinions</h1><small>Tell me what you're shopping for — I'll tell you what to buy in 10 seconds.</small></div>
-    </a>
-    <div class="controls">
-      <a class="back" href="/">← zacfinkelstein.ca</a>
-      <span class="stamp">Updated Dec 2026</span>
-    </div>
-  </header>
-  <!-- 10-SECOND INTERACTIVE PICKER -->
-  <section class="picker">
-    <div class="step-lbl">1 · What are you shopping for?</div>
-    <div class="cats" id="cats"></div>
-
-    <div class="step-lbl">2 · Narrow it down</div>
-    <div class="q-group" id="questions"></div>
-
-    <div class="result" id="result"></div>
-  </section>
-
-  <!-- FULL LINEUP CHEAT SHEET -->
-  <div class="sec">
-    <h3>Every Apple product — at a glance</h3>
-    <span id="cat-count">13 products</span>
-  </div>
-  <div class="filters" id="filters"></div>
-  <div class="catalog" id="catalog"></div>
-
-  <!-- SIMPLE BUYING RULES -->
-  <section class="rules">
-    <h3>Four rules that save you hundreds</h3>
-    <div class="rule-grid">
-      <div class="rule-item">
-        <b>Buy Refurbished or Education</b>
-        <span>Apple Refurbished basically rebuilds the device. Best Buy also checks theirs. Don't pay full price if you don't have to.</span>
-      </div>
-      <div class="rule-item">
-        <b>Skip AppleCare+</b>
-        <span>I don't buy it. Put that money toward 16 GB of memory or a better model instead.</span>
-      </div>
-      <div class="rule-item">
-        <b>Stop upgrading so fast</b>
-        <span>A new computer more than once every 4 years is too much. A new iPhone every 2 years is ridiculous.</span>
-      </div>
-      <div class="rule-item">
-        <b>Don't buy Apple for gaming</b>
-        <span>Looking for a gaming machine? Don't buy Apple for gaming. That's the whole advice.</span>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span>Plain English, no affiliate links, just what I'd text a friend.</span>
-    <span><a href="/apps/">Zac's Apps</a> · <a href="/">zacfinkelstein.ca</a></span>
-  </footer>
-</div>
+<main id="top">
+<section class="intro"><h1 data-b="text:apple.heading">What Apple thing should you buy?</h1><p class="lead" data-b="text:apple.lead">Tell me what you're shopping for. I'll tell you what to get in 10 seconds.</p></section>
+<section id="pick"><div class="fil" id="shop" role="group" aria-label="What are you shopping for?"></div><div id="asks"></div><div class="card" id="answer" aria-live="polite"></div></section>
+<section id="all"><h2 data-b="text:apple.productsHeading">Every product, at a glance.</h2><p class="lead" data-b="text:apple.productsLead">Tap one for my reason.</p><div class="lineup" id="lineup"></div></section>
+<section><h2 data-b="text:apple.rulesHeading">Four rules that save you hundreds.</h2><div class="rules" data-list="apple.rules">
+<article class="card"><h3 data-b="text:title">Buy Refurbished or Education</h3><p data-b="text:text">Apple Refurbished basically rebuilds the device. Best Buy also checks theirs. Don't pay full price if you don't have to.</p></article>
+<article class="card"><h3 data-b="text:title">Skip AppleCare+</h3><p data-b="text:text">I don't buy it. Put that money toward 16 GB of memory or a better model instead.</p></article>
+<article class="card"><h3 data-b="text:title">Stop upgrading so fast</h3><p data-b="text:text">A new computer more than once every 4 years is too much. A new iPhone every 2 years is ridiculous.</p></article>
+<article class="card"><h3 data-b="text:title">Don't buy Apple for gaming</h3><p data-b="text:text">Looking for a gaming machine? Don't buy Apple for gaming. That's the whole advice.</p></article>
+</div><p class="lead" style="margin:26px auto 0" data-b="text:apple.footnote">No affiliate links, just what I'd text a friend. Updated Dec 2026.</p></section>
+</main></div>
+<footer id="contact"><svg class="bud peek" viewBox="-.5 -.5 1 1" aria-hidden="true"><circle r=".45"/><g fill="#fff"><circle cx="-.15" cy="-.03" r=".09"/><circle cx=".15" cy="-.03" r=".09"/></g></svg><p data-b="text:contact.heading">Let's talk.</p><nav aria-label="Contact" data-list="contact.links"><a href="mailto:zacfinkelstein@gmail.com" data-b="text:label href:link">Email me</a><a href="https://github.com/zacfink" data-b="text:label href:link">GitHub</a><a href="https://www.linkedin.com/in/zacfinkelstein" data-b="text:label href:link">LinkedIn</a><a href="https://www.instagram.com/zac.finkelstein/" data-b="text:label href:link">Instagram</a><a href="https://x.com/zacfinkelstein" data-b="text:label href:link">X</a><a href="/assets/resume.pdf" data-b="text:label href:link">Résumé</a><a href="/apps/" data-b="text:label href:link">Apps</a><a href="/apple/" data-b="text:label href:link">Apple picks</a></nav></footer>
 <script>
-const LINKS = {
-  refurbMac:   { label: "Apple Refurbished Macs (CA) →", url: "https://www.apple.com/ca/shop/refurbished/mac" },
-  refurbPhone: { label: "Apple Refurbished iPhones (CA) →", url: "https://www.apple.com/ca/shop/refurbished/iphone" },
-  refurbIpad:  { label: "Apple Refurbished iPads (CA) →", url: "https://www.apple.com/ca/shop/refurbished/ipad" },
-  eduStore:    { label: "Apple Education Store (CA) →", url: "https://www.apple.com/ca_edu_93120/store" },
-  appleStore:  { label: "Apple Store (CA) →", url: "https://www.apple.com/ca/store" },
-  bestBuy:     { label: "Check Best Buy Canada →", url: "https://www.bestbuy.ca/en-ca/brand/apple" },
-  homepod:     { label: "Shop HomePod (CA) →", url: "https://www.apple.com/ca/homepod/" },
-  pencil:      { label: "Real Apple Pencil →", url: "https://www.apple.com/ca/apple-pencil/" },
-  moft:        { label: "MOFT iPad Case →", url: "https://www.moft.us/collections/ipad-cases" }
-};
-
-// Single catalog object — edit here when Apple refreshes something.
-const PRODUCTS = [
-  { id: "neo", cat: "Mac", name: "MacBook Neo", verdict: "Buy", vClass: "v-buy",
-    take: "Best laptop for most people. Cheapest Mac, fast enough for almost everything — just get 16 GB of memory.",
-    link: LINKS.eduStore },
-  { id: "air", cat: "Mac", name: "MacBook Air", verdict: "Buy Refurbished", vClass: "v-refurb",
-    take: "Great laptop, just only buy it refurbished (with 16 GB of memory). Paying full retail doesn't make sense.",
-    link: LINKS.refurbMac },
-  { id: "mbp", cat: "Mac", name: "MacBook Pro", verdict: "Only If You Know", vClass: "v-know",
-    take: "If you need the Pro, you already know. If you have to ask, you don't.",
-    link: LINKS.refurbMac },
-  { id: "iphone-value", cat: "iPhone", name: "iPhone 17e / Air / Refurb", verdict: "Buy", vClass: "v-buy",
-    take: "17e for the cheapest new phone, Air if you want thin & light, or Refurbished for best value.",
-    link: LINKS.refurbPhone },
-  { id: "iphone-pro", cat: "iPhone", name: "iPhone Pro", verdict: "Only If You Know", vClass: "v-know",
-    take: "You're paying for a smoother screen and better cameras. Worth it if you actually care about those two things.",
-    link: LINKS.appleStore },
-  { id: "ipad-air", cat: "iPad", name: "iPad Air", verdict: "Buy", vClass: "v-buy",
-    take: "The best iPad available. Great for GoodNotes and movies — pair it with a real Apple Pencil and a MOFT case.",
-    link: LINKS.eduStore },
-  { id: "ipad-mini", cat: "iPad", name: "iPad mini", verdict: "Buy", vClass: "v-buy",
-    take: "Easy pick if you specifically want a smaller screen for reading, notes, or travel.",
-    link: LINKS.refurbIpad },
-  { id: "ipad-pro", cat: "iPad", name: "iPad Pro", verdict: "Only If You Know", vClass: "v-know",
-    take: "Only if you specifically want the smoother screen, Face ID, and extra speed. Still not a laptop.",
-    link: LINKS.refurbIpad },
-  { id: "ipad-base", cat: "iPad", name: "Regular iPad", verdict: "Budget Only", vClass: "v-keep",
-    take: "Very basic. Only get it if you want an iPad and you're on a tight budget. The iPad Air is much nicer to live with.",
-    link: LINKS.bestBuy },
-  { id: "homepod", cat: "Audio & Home", name: "HomePod / HomePod mini", verdict: "Slept On", vClass: "v-slept",
-    take: "People are sleeping on these. Affordable, packed with features, and genuinely worth buying.",
-    link: LINKS.homepod },
-  { id: "airpods", cat: "Audio & Home", name: "AirPods / AirPods Pro", verdict: "Keep Yours", vClass: "v-keep",
-    take: "Every version gets better, so keep your current pair until it feels outdated or the battery turns treacherous.",
-    link: LINKS.bestBuy },
-  { id: "watch", cat: "Watch & TV", name: "Apple Watch", verdict: "Keep Yours", vClass: "v-keep",
-    take: "Same rule as AirPods: keep yours until it's outdated or won't survive a day.",
-    link: LINKS.bestBuy },
-  { id: "atv", cat: "Watch & TV", name: "Apple TV", verdict: "Keep Yours", vClass: "v-keep",
-    take: "It'll let you know when you need a new one — wait until it gets slow or drops apps you use.",
-    link: LINKS.appleStore }
-];
-
-const FLOWS = [
-  {
-    id: "mac", label: "Mac",
-    questions: [
-      { key: "use", label: "What are you actually doing on it?", opts: [
-        { v: "everyday", t: "School, browsing, everyday stuff" },
-        { v: "nice", t: "Same, but I want a nicer thin laptop" },
-        { v: "heavy", t: "Heavy work (I already know I need Pro power)" }
-      ]},
-      { key: "size", label: "Screen size (personal preference)", opts: [
-        { v: "13–14\"", t: "Compact (easy to carry)" },
-        { v: "15–16\"", t: "Bigger screen" }
-      ]},
-      { key: "storage", label: "Storage (personal preference)", opts: [
-        { v: "256 GB", t: "Standard (mostly cloud/browser)" },
-        { v: "512 GB+", t: "Extra room (photos, apps, files)" }
-      ]}
-    ],
-    defaults: { use: "everyday", size: "13–14\"", storage: "512 GB+" },
-    decide(a) {
-      if (a.use === "heavy") return {
-        pick: `MacBook Pro (${a.size}, 16 GB+ memory, ${a.storage})`,
-        why: "You already know you need the Pro — so don't second-guess it. Still check Apple Refurbished first before paying full retail.",
-        keep: "Keep it at least 4 years. Upgrading laptops faster than that is too much.",
-        skip: "Skip AppleCare+.",
-        links: [LINKS.refurbMac, LINKS.eduStore]
-      };
-      if (a.use === "nice") return {
-        pick: `Refurbished MacBook Air (${a.size}, 16 GB memory, ${a.storage})`,
-        why: "I love the Air, but only buy it refurbished. Apple basically rebuilds refurb machines, so paying full price doesn't make sense.",
-        keep: "Get 16 GB of memory so it stays snappy for 4+ years.",
-        skip: "Skip full retail price, skip the Pro, and skip AppleCare+.",
-        links: [LINKS.refurbMac, LINKS.bestBuy]
-      };
-      return {
-        pick: `MacBook Neo (${a.size}, 16 GB memory, ${a.storage})`,
-        why: "My default laptop pick right now. It's the cheapest Mac and has performance close to the M1 chip, which is still plenty fast for school and everyday life.",
-        keep: "Make sure it has 16 GB of memory. Plan to keep it 4+ years.",
-        skip: "Skip the MacBook Pro and skip AppleCare+.",
-        links: [LINKS.eduStore, LINKS.bestBuy]
-      };
-    }
-  },
-  {
-    id: "iphone", label: "iPhone",
-    questions: [
-      { key: "age", label: "How old is your current phone?", opts: [
-        { v: "new", t: "Under 2 years old" },
-        { v: "old", t: "2+ years old / ready for a new one" }
-      ]},
-      { key: "want", label: "What matters most to you?", opts: [
-        { v: "value", t: "Best value / lowest price" },
-        { v: "thin", t: "Thin and light feel" },
-        { v: "pro", t: "Smoother screen + best cameras" }
-      ]}
-    ],
-    defaults: { age: "old", want: "value" },
-    decide(a) {
-      if (a.age === "new") return {
-        pick: "Don't buy a new iPhone yet",
-        why: "Upgrading your iPhone every 2 years is ridiculous. Upgrading is personal — you'll know when your current phone is actually holding you back.",
-        keep: "Hold onto your money until the battery or speed genuinely annoys you.",
-        skip: "Skip the upgrade itch.",
-        links: [LINKS.refurbPhone]
-      };
-      if (a.want === "pro") return {
-        pick: "iPhone Pro",
-        why: "Pro comes down to two things: a smoother screen and better cameras. If those two things matter to you every day, buy the Pro.",
-        keep: "Pick whatever storage fits your photo library. Pros last longer, so no upgrading every 2 years.",
-        skip: "Skip AppleCare+ and skip upgrading again in 2 years.",
-        links: [LINKS.appleStore, LINKS.refurbPhone]
-      };
-      if (a.want === "thin") return {
-        pick: "iPhone Air",
-        why: "Great everyday phone if you want something thinner and lighter without paying for Pro cameras you won't use.",
-        keep: "Check reliable sellers like Best Buy or Apple Refurbished for deals.",
-        skip: "Skip the Pro tax.",
-        links: [LINKS.appleStore, LINKS.bestBuy]
-      };
-      return {
-        pick: "iPhone 17e or Apple Refurbished iPhone",
-        why: "You don't need a Pro phone for everyday life. Grab the 17e for the cheapest new option, or Apple Refurbished for the best deal.",
-        keep: "Buy from Apple Refurbished or a reliable seller like Best Buy (they check devices).",
-        skip: "Skip Pro models and skip AppleCare+.",
-        links: [LINKS.refurbPhone, LINKS.bestBuy]
-      };
-    }
-  },
-  {
-    id: "ipad", label: "iPad",
-    questions: [
-      { key: "job", label: "What do you want it for?", opts: [
-        { v: "notes", t: "GoodNotes, movies, reading" },
-        { v: "laptop", t: "Replacing my laptop" }
-      ]},
-      { key: "pref", label: "Pick your priority", opts: [
-        { v: "best", t: "Best all-around" },
-        { v: "small", t: "Smaller & super portable" },
-        { v: "pro", t: "Smoother screen, Face ID & max speed" },
-        { v: "budget", t: "Strict budget" }
-      ]}
-    ],
-    defaults: { job: "notes", pref: "best" },
-    decide(a) {
-      if (a.job === "laptop") return {
-        pick: "Buy a MacBook Neo or Refurb Air instead",
-        why: "Honestly, I wouldn't use an iPad as a computer. An iPad is for GoodNotes and movies — if you need a real computer, buy a Mac.",
-        keep: "Get a Mac with 16 GB of memory instead of spending $400 on an iPad keyboard.",
-        skip: "Skip trying to turn an iPad into a laptop with a keyboard case.",
-        links: [LINKS.eduStore, LINKS.refurbMac]
-      };
-      if (a.pref === "small") return {
-        pick: "iPad mini + real Apple Pencil + MOFT case",
-        why: "If you want a smaller tablet, the mini works great. Only buy the real Apple Pencil for the extra options, and grab a MOFT case instead of a bulky keyboard.",
-        keep: "Pair with a real Apple Pencil and a MOFT stand case.",
-        skip: "Skip knockoff pencils and skip keyboard attachments.",
-        links: [LINKS.refurbIpad, LINKS.pencil, LINKS.moft]
-      };
-      if (a.pref === "pro") return {
-        pick: "iPad Pro + real Apple Pencil + MOFT case",
-        why: "Worth it specifically if you want the smoother screen, Face ID, and extra power. Still treat it as a tablet, not a laptop.",
-        keep: "Real Apple Pencil + MOFT case is the whole accessory kit you need.",
-        skip: "Skip the Magic Keyboard and skip AppleCare+.",
-        links: [LINKS.refurbIpad, LINKS.pencil, LINKS.moft]
-      };
-      if (a.pref === "budget") return {
-        pick: "Regular iPad (only because of strict budget)",
-        why: "It's very basic, so it's only worth it if you want an iPad and your budget is tight. It still gets the job done for notes and movies.",
-        keep: "Check Apple Education Store or Best Buy deals first — you might find an Air close in price.",
-        skip: "Skip keyboard cases.",
-        links: [LINKS.bestBuy, LINKS.eduStore]
-      };
-      return {
-        pick: "iPad Air + real Apple Pencil + MOFT case",
-        flag: "Screen upgrade expected soon",
-        why: "The best iPad available right now. Awesome for GoodNotes and movies. If you care about a better screen, an update should be coming soon.",
-        keep: "Buy the real Apple Pencil (worth it for the features) and a MOFT case.",
-        skip: "Skip the keyboard case and skip the regular iPad.",
-        links: [LINKS.eduStore, LINKS.pencil, LINKS.moft]
-      };
-    }
-  },
-  {
-    id: "audio", label: "Audio & Home",
-    questions: [
-      { key: "item", label: "What are you looking at?", opts: [
-        { v: "homepod", t: "A speaker for my room / house" },
-        { v: "airpods", t: "AirPods (I already own a pair)" },
-        { v: "airpods-new", t: "AirPods (my first pair / mine died)" }
-      ]}
-    ],
-    defaults: { item: "homepod" },
-    decide(a) {
-      if (a.item === "homepod") return {
-        pick: "HomePod or HomePod mini",
-        flag: "Most slept-on Apple product",
-        why: "People are sleeping on HomePods. They're affordable, packed with features, sound great, and are genuinely worth the money.",
-        keep: "Great upgrade for a bedroom or desk without spending a fortune.",
-        skip: "Skip overpriced random Bluetooth speakers.",
-        links: [LINKS.homepod, LINKS.bestBuy]
-      };
-      if (a.item === "airpods") return {
-        pick: "Keep your current AirPods",
-        why: "I've owned every version and they do keep getting better — but stay with your pair until it feels outdated or the battery life turns treacherous.",
-        keep: "Wait until they actually annoy you, then jump straight to the latest version.",
-        skip: "Skip upgrading just because a new box came out.",
-        links: [LINKS.bestBuy]
-      };
-      return {
-        pick: "Latest AirPods / AirPods Pro",
-        why: "Every new generation gets noticeably better. Since you're starting fresh (or yours finally died), grab the current ones and ride them for years.",
-        keep: "Check Best Buy Canada for regular sales.",
-        skip: "Skip AppleCare+.",
-        links: [LINKS.bestBuy, LINKS.appleStore]
-      };
-    }
-  },
-  {
-    id: "watchtv", label: "Watch & TV",
-    questions: [
-      { key: "which", label: "Which one?", opts: [
-        { v: "watch", t: "Apple Watch" },
-        { v: "tv", t: "Apple TV" }
-      ]},
-      { key: "status", label: "How's your current one doing?", opts: [
-        { v: "fine", t: "Works fine, just curious about new ones" },
-        { v: "bad", t: "Slow, battery is dying, or I don't have one" }
-      ]}
-    ],
-    defaults: { which: "tv", status: "fine" },
-    decide(a) {
-      if (a.status === "fine") return {
-        pick: `Keep your current ${a.which === "watch" ? "Apple Watch" : "Apple TV"}`,
-        why: a.which === "watch"
-          ? "Stay with your watch until it feels outdated or the battery life becomes treacherous."
-          : "Apple TV will let you know when you need a new one — wait until it gets slow or stops supporting apps you use.",
-        keep: "Save your money until it actually stops keeping up.",
-        skip: "Skip upgrading out of boredom.",
-        links: [LINKS.appleStore]
-      };
-      return {
-        pick: a.which === "watch" ? "Current Apple Watch (shop deals)" : "Latest Apple TV 4K",
-        why: a.which === "watch"
-          ? "Once your old watch won't last a day (or you're buying your first), grab a reliable deal at Best Buy or Apple and keep it for years."
-          : "If yours is sluggish or dropped app support, the newest Apple TV fixes it for the next several years.",
-        keep: "Buy once and forget about it until it slows down.",
-        skip: "Skip AppleCare+.",
-        links: [LINKS.bestBuy, LINKS.appleStore]
-      };
-    }
-  },
-  {
-    id: "setup", label: "Whole Setup",
-    questions: [
-      { key: "who", label: "Which sounds most like you?", opts: [
-        { v: "student", t: "Student on a budget" },
-        { v: "everyday", t: "Everyday / buying for family" },
-        { v: "power", t: "Builder / creative who pushes gear" }
-      ]}
-    ],
-    defaults: { who: "student" },
-    decide(a) {
-      if (a.who === "power") return {
-        pick: "Refurb Air or MacBook Pro (16 GB+) + iPhone Pro + iPad Air",
-        why: "Spend where you actually feel it: enough memory on your Mac, Pro phone only if you care about the smoother screen & cameras, and an iPad Air + real Apple Pencil + MOFT case for notes.",
-        keep: "Check Apple Refurbished first. Keep your Mac 4+ years.",
-        skip: "Skip iPad keyboards, skip AppleCare+, skip 2-year phone upgrades.",
-        links: [LINKS.refurbMac, LINKS.refurbPhone, LINKS.moft]
-      };
-      if (a.who === "everyday") return {
-        pick: "MacBook Neo (16 GB) + iPhone 17e / Refurb + HomePod",
-        why: "Simple, reliable, zero wasted money. Covers parents and non-techy family members too — fast enough for everything without paying the Pro tax.",
-        keep: "Buy through Apple Refurbished or Best Buy.",
-        skip: "Skip anything with \"Pro\" in the name and skip AppleCare+.",
-        links: [LINKS.appleStore, LINKS.refurbPhone, LINKS.homepod]
-      };
-      return {
-        pick: "MacBook Neo (16 GB) + iPad Air + real Apple Pencil + MOFT case",
-        why: "The cleanest university setup. Neo handles all your classes for 4+ years, iPad Air handles GoodNotes and movies, and the Education Store saves you cash.",
-        keep: "If you want a MacBook Air instead of the Neo, buy it refurbished.",
-        skip: "Skip the iPad keyboard, skip the base iPad, and skip AppleCare+.",
-        links: [LINKS.eduStore, LINKS.refurbMac, LINKS.moft]
-      };
-    }
-  }
-];
-
-let activeFlow = "mac";
-let answers = {};
-let catFilter = "All";
-
-const $ = s => document.querySelector(s);
-
-function getFlow() { return FLOWS.find(f => f.id === activeFlow) || FLOWS[0]; }
-
-function ensureDefaults() {
-  const f = getFlow();
-  answers = { ...f.defaults, ...answers };
-}
-
-function renderPicker() {
-  const f = getFlow();
-  ensureDefaults();
-
-  $("#cats").innerHTML = FLOWS.map(x =>
-    `<button class="cat-btn ${x.id === activeFlow ? "on" : ""}" data-f="${x.id}">${x.label}</button>`
-  ).join("");
-  document.querySelectorAll("#cats .cat-btn").forEach(b => {
-    b.onclick = () => {
-      activeFlow = b.dataset.f;
-      answers = {};
-      renderPicker();
-      updateHash();
-    };
-  });
-
-  $("#questions").innerHTML = f.questions.map(q => `
-    <div class="q-row">
-      <label>${q.label}</label>
-      <div class="opts">
-        ${q.opts.map(o => `<button class="opt ${answers[q.key] === o.v ? "on" : ""}" data-k="${q.key}" data-v="${o.v}">${o.t}</button>`).join("")}
-      </div>
-    </div>
-  `).join("");
-  document.querySelectorAll("#questions .opt").forEach(b => {
-    b.onclick = () => {
-      answers[b.dataset.k] = b.dataset.v;
-      renderPicker();
-      updateHash();
-    };
-  });
-
-  const r = f.decide(answers);
-  $("#result").innerHTML = `
-    <div class="res-top">
-      <div>
-        <div class="res-kicker">Zac's pick</div>
-        <h2>${r.pick}</h2>
-      </div>
-      ${r.flag ? `<span class="flag">${r.flag}</span>` : ""}
-    </div>
-    <p class="res-why">${r.why}</p>
-    <div class="res-meta">
-      <div class="meta-box"><b>Good to know</b>${r.keep}</div>
-      <div class="meta-box"><b>What to skip</b>${r.skip}</div>
-    </div>
-    <div class="actions">
-      ${r.links.map((l, i) => `<a class="btn ${i === 0 ? "" : "soft"}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
-      <button class="btn soft" id="copy-link">Copy link to this pick</button>
-    </div>
-  `;
-  $("#copy-link").onclick = () => {
-    updateHash();
-    navigator.clipboard?.writeText(location.href).catch(() => {});
-    $("#copy-link").textContent = "Copied!";
-    setTimeout(() => { if ($("#copy-link")) $("#copy-link").textContent = "Copy link to this pick"; }, 1400);
-  };
-}
-
-function renderCatalog() {
-  const cats = ["All", "Mac", "iPhone", "iPad", "Audio & Home", "Watch & TV"];
-  $("#filters").innerHTML = cats.map(c =>
-    `<button class="pill ${catFilter === c ? "on" : ""}" data-c="${c}">${c}</button>`
-  ).join("");
-  document.querySelectorAll("#filters .pill").forEach(b => {
-    b.onclick = () => { catFilter = b.dataset.c; renderCatalog(); };
-  });
-
-  const list = PRODUCTS.filter(p => catFilter === "All" || p.cat === catFilter);
-  $("#cat-count").textContent = `${list.length} product${list.length === 1 ? "" : "s"}`;
-  $("#catalog").innerHTML = list.map(p => `
-    <div class="prod">
-      <div class="prod-hd">
-        <span class="prod-name">${p.name}</span>
-        <span class="vbadge ${p.vClass}">${p.verdict}</span>
-      </div>
-      <p>${p.take}</p>
-      <a class="prod-link" href="${p.link.url}" target="_blank" rel="noopener">${p.link.label}</a>
-    </div>
-  `).join("");
-}
-
-function updateHash() {
-  const p = new URLSearchParams({ f: activeFlow, ...answers });
-  history.replaceState(null, "", "#" + p.toString());
-}
-
-function loadHash() {
-  const h = location.hash.replace(/^#/, "");
-  if (!h) return;
-  const p = new URLSearchParams(h);
-  if (p.get("f") && FLOWS.some(x => x.id === p.get("f"))) {
-    activeFlow = p.get("f");
-    const f = getFlow();
-    answers = { ...f.defaults };
-    f.questions.forEach(q => { const v = p.get(q.key); if (q.opts.some(o => o.v === v)) answers[q.key] = v; });
-  }
-}
-
-loadHash();
-renderPicker();
-renderCatalog();
+/* shared helpers. Sections talk through send() and on(), so one can break or be removed without taking the others down */
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)');
+/* anything that changes the page's height goes through grow(): it plays the change from the old height to the new one,
+   so what's below slides instead of jumping. Plain height animation, because Safari can't do it from CSS alone.
+   keep: an element that stays put on screen meanwhile (the "Show less" button, so the page rolls up above it) */
+const EASE='cubic-bezier(.22,1,.36,1)';
+const grow=(el,change,{keep,to}={})=>{const from=el.getBoundingClientRect().height,y=keep?.getBoundingClientRect().top;el._grow?.cancel();change();if(calm.matches)return Promise.resolve();
+  const end=to?.()??el.getBoundingClientRect().height,d=Math.abs(end-from);if(d<1)return Promise.resolve();
+  el.style.overflow='clip';const a=el._grow=el.animate({height:[from+'px',end+'px']},{duration:Math.min(620,300+d*.35),easing:EASE});
+  if(keep){const hold=()=>{if(el._grow!==a)return;const off=keep.getBoundingClientRect().top-y;if(Math.abs(off)>.5)scrollBy({top:off,behavior:'instant'});if(a.playState==='running')requestAnimationFrame(hold)};hold()}
+  return a.finished.then(()=>{el._grow=null;el.style.overflow='';return true},()=>false)};
+const fadeIn=els=>calm.matches||[...els].forEach((x,i)=>x.animate({opacity:[0,1],transform:['translateY(8px)','none']},{duration:380,delay:Math.min(i,6)*25,easing:EASE,fill:'backwards'}));
+/* dropdowns. In a group (name="…"), opening one closes the other at the same pace */
+document.querySelectorAll('details[name]').forEach(d=>{d.dataset.group=d.getAttribute('name');d.removeAttribute('name')});
+const toggle=(d,open,keep)=>{if(open===(d.open&&!d.classList.contains('closing')))return;const bar=d.querySelector('summary');
+  if(open)grow(d,()=>{d.classList.remove('closing');d.open=true});
+  else grow(d,()=>d.classList.add('closing'),{keep,to:()=>{d.open=false;const h=d.getBoundingClientRect().height;d.open=true;return h}}).then(done=>{if(done!==false){d.classList.remove('closing');d.open=false}});
+  if(open)fadeIn([...d.children].filter(x=>x!==bar))};
+document.addEventListener('click',e=>{const bar=e.target.closest?.('summary'),d=bar?.parentElement;if(!d||d.tagName!=='DETAILS')return;e.preventDefault();const open=!d.open||d.classList.contains('closing');
+  if(open&&d.dataset.group)document.querySelectorAll(`details[data-group="${d.dataset.group}"][open]`).forEach(x=>x!==d&&toggle(x,false,bar));toggle(d,open)});
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+/* ---- words and links from the backend ----
+   data-b="text:home.hero.text href:home.hero.link" fills an element from that field. data-list="setup.prompts" repeats its children, one per item;
+   inside it the names are the item's own. A blank field hides its element, a missing one keeps the copy typed here.
+   Text can hold **bold** and [a link](https://…). Never put markup from the backend on the page without esc() or rich(). */
+const ROOT='/',DB={url:"https://pstkmidnowzkfwinktqn.supabase.co",key:"sb_publishable_QgpbTzYlJd4J4s9VvQAkjA_SYr5IJfH"};
+const link=v=>{const u=String(v??'').trim();return /^(https?:|mailto:|#)/i.test(u)?u:/^[\w-]+\/[\w./-]*$/.test(u)?ROOT+u:''};
+const rich=v=>esc(v).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>link(u)?`<a href="${link(u)}">${t}</a>`:t);
+const at=(o,path)=>path.split('.').reduce((x,k)=>x?.[k],o);
+const bits=el=>el.dataset.b.split(' ').map(x=>{const i=x.indexOf(':');return [x.slice(0,i),x.slice(i+1)]});
+const inside=(root,sel)=>[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)].filter(x=>{const l=x.parentElement?.closest('[data-list]');return !l||l===root.parentElement||!root.contains(l)});
+const fill=(root,data,fresh)=>{
+  inside(root,'[data-b]').forEach(el=>{let hide=false,set=false;bits(el).forEach(([to,path])=>{let v=at(data,path);if(v==null&&fresh)v='';if(v==null||typeof v==='object')return;v=String(v).trim();set=true;
+    if(to==='text'){if(v){if(el.dataset.was!==v){el.innerHTML=rich(v);el.dataset.was=v}}else hide=true}
+    else if(to==='href'||to==='src'){const u=link(v);if(u)el.setAttribute(to,u);else hide=true}
+    else if(to==='alt'||to.startsWith('data-'))el.setAttribute(to,v)});if(set)el.hidden=hide});
+  inside(root,'[data-list]').forEach(box=>{const items=at(data,box.dataset.list);if(!Array.isArray(items)||!items.length)return;
+    const kids=box._kids??=[...box.children],key=el=>{const t=inside(el,'[data-b]').find(x=>bits(x)[0][0]==='text');return [t?.textContent.trim(),bits(t)[0][1]]};kids.forEach(k=>k._key??=key(k)[0]);const name=key(kids[0])[1];
+    box.replaceChildren(...items.filter(x=>x&&typeof x==='object').map(x=>{let k=kids.find(k=>k._key===String(x[name]).trim()),fresh=!k;if(!k){k=kids[0].cloneNode(true);k.querySelectorAll('[data-own]').forEach(o=>o.remove());k.removeAttribute('open')}fill(k,x,fresh);k.querySelectorAll('[data-own]').forEach(o=>o.style.display=x.image?'none':'');return k}))})};
+const send=(name,detail)=>document.dispatchEvent(new CustomEvent(name,{detail}));
+const on=(name,fn)=>document.addEventListener(name,e=>{try{fn(e.detail)}catch(x){console.warn('Kept the built-in copy:',name,x)}});
 </script>
-  <script data-goatcounter="https://zacfinkelstein.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
-</html>
+<script>
+/* apple */
+{
+let D,flow,ans,LINK;
+/* first pick whose "when" matches the answers; {size} in a pick is filled from the answer */
+const decide=()=>{const r=(flow.picks||[]).find(r=>Object.entries(r.when||{}).every(([k,v])=>ans[k]===v))||flow.picks[0];return {...r,pick:String(r.pick).replace(/\{(\w+)\}/g,(m,k)=>ans[k]??m),links:(r.links||[]).map(n=>LINK[n]).filter(l=>l&&link(l.url))}};
+const btn=(t,on,i)=>`<button data-i="${i}" aria-pressed="${on}">${esc(t)}</button>`;
+const shop=()=>$('#shop').innerHTML=D.flows.map((f,i)=>btn(f.label,f===flow,i)).join('');
+const asks=()=>$('#asks').innerHTML=flow.questions.map((q,n)=>`<fieldset class="q" data-n="${n}"><legend>${esc(q.label)}</legend><div class="fil">${q.options.map((o,i)=>btn(o.text,ans[q.key]===o.value,i)).join('')}</div></fieldset>`).join('');
+const press=(box,b)=>box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const answer=()=>{const r=decide();$('#answer').innerHTML=`<span class="m">${esc(D.pickLabel||'')}</span><h2>${esc(r.pick)}</h2>${r.flag?`<strong>${esc(r.flag)}.</strong>`:''}<p>${rich(r.why)}</p><p><strong>${esc(D.keepLabel||'')}</strong> ${rich(r.keep)}</p><p>${rich(r.skip)}</p>
+  <div class="go">${r.links.map((l,i)=>`<a ${i?'':'class="pill"'} href="${link(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}<button id="share">Copy link</button></div>`};
+const save=()=>history.replaceState(null,'','#'+new URLSearchParams({f:flow.id,...ans}));
+$('#shop').onclick=e=>{const b=e.target.closest('button');if(!b||D.flows[b.dataset.i]===flow)return;flow=D.flows[b.dataset.i];ans={...flow.start};press($('#shop'),b);grow($('#asks'),asks);grow($('#answer'),answer);fadeIn($('#asks').children);fadeIn($('#answer').children);save()};
+$('#asks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const box=b.closest('.q'),q=flow.questions[box.dataset.n],v=q.options[b.dataset.i].value;if(ans[q.key]===v)return;ans[q.key]=v;press(box,b);grow($('#answer'),answer);fadeIn($('#answer').children);save()};
+$('#answer').onclick=e=>{if(e.target.id!=='share')return;save();navigator.clipboard?.writeText(location.href).then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy link',1400)},()=>{})};
+const page=d=>{if(!d?.flows?.length)return;D=d;LINK=Object.fromEntries((d.links||[]).map(l=>[l.name,l]));
+  /* the picks live in the address, so a shared link opens on the same answer */
+  const h=new URLSearchParams(location.hash.slice(1));flow=D.flows.find(f=>f.id===h.get('f'))||D.flows[0];ans={...flow.start};if(flow.id===h.get('f'))flow.questions.forEach(q=>{if(q.options.some(o=>o.value===h.get(q.key)))ans[q.key]=h.get(q.key)});
+  shop();asks();answer();const P=(d.products||[]).filter(p=>p?.name);
+  $('#lineup').innerHTML=[...new Set(P.map(p=>p.group))].map(c=>`<h3>${esc(c)}</h3>`+P.filter(p=>p.group===c).map(p=>`<details data-group="lineup"><summary>${esc(p.name)}<span class="${p.recommend?'buy':''}">${esc(p.verdict)}</span></summary><p>${rich(p.text)}</p>${LINK[p.link]?`<a href="${link(LINK[p.link].url)}" target="_blank" rel="noopener">${esc(LINK[p.link].label)}</a>`:''}</details>`).join('')).join('')};
+page({"heading": "What Apple thing should you buy?", "lead": "Tell me what you're shopping for. I'll tell you what to get in 10 seconds.", "productsHeading": "Every product, at a glance.", "productsLead": "Tap one for my reason.", "rulesHeading": "Four rules that save you hundreds.", "footnote": "No affiliate links, just what I'd text a friend. Updated Dec 2026.", "rules": [{"title": "Buy Refurbished or Education", "text": "Apple Refurbished basically rebuilds the device. Best Buy also checks theirs. Don't pay full price if you don't have to."}, {"title": "Skip AppleCare+", "text": "I don't buy it. Put that money toward 16 GB of memory or a better model instead."}, {"title": "Stop upgrading so fast", "text": "A new computer more than once every 4 years is too much. A new iPhone every 2 years is ridiculous."}, {"title": "Don't buy Apple for gaming", "text": "Looking for a gaming machine? Don't buy Apple for gaming. That's the whole advice."}], "pickLabel": "My pick", "keepLabel": "Good to know:", "flows": [{"label": "Mac", "id": "mac", "questions": [{"key": "use", "label": "What are you actually doing on it?", "options": [{"value": "everyday", "text": "School, browsing, everyday stuff"}, {"value": "nice", "text": "Same, but I want a nicer thin laptop"}, {"value": "heavy", "text": "Heavy work (I already know I need Pro power)"}]}, {"key": "size", "label": "Screen size (personal preference)", "options": [{"value": "13–14\"", "text": "Compact (easy to carry)"}, {"value": "15–16\"", "text": "Bigger screen"}]}, {"key": "storage", "label": "Storage (personal preference)", "options": [{"value": "256 GB", "text": "Standard (mostly cloud/browser)"}, {"value": "512 GB+", "text": "Extra room (photos, apps, files)"}]}], "start": {"use": "everyday", "size": "13–14\"", "storage": "512 GB+"}, "picks": [{"when": {"use": "everyday"}, "pick": "MacBook Neo ({size}, 16 GB memory, {storage})", "flag": "", "why": "My default laptop pick right now. It's the cheapest Mac and has performance close to the M1 chip, which is still plenty fast for school and everyday life.", "keep": "Make sure it has 16 GB of memory. Plan to keep it 4+ years.", "skip": "Skip the MacBook Pro and skip AppleCare+.", "links": ["eduStore", "bestBuy"]}, {"when": {"use": "nice"}, "pick": "Refurbished MacBook Air ({size}, 16 GB memory, {storage})", "flag": "", "why": "I love the Air, but only buy it refurbished. Apple basically rebuilds refurb machines, so paying full price doesn't make sense.", "keep": "Get 16 GB of memory so it stays snappy for 4+ years.", "skip": "Skip full retail price, skip the Pro, and skip AppleCare+.", "links": ["refurbMac", "bestBuy"]}, {"when": {"use": "heavy"}, "pick": "MacBook Pro ({size}, 16 GB+ memory, {storage})", "flag": "", "why": "You already know you need the Pro, so don't second-guess it. Still check Apple Refurbished first before paying full retail.", "keep": "Keep it at least 4 years. Upgrading laptops faster than that is too much.", "skip": "Skip AppleCare+.", "links": ["refurbMac", "eduStore"]}]}, {"label": "iPhone", "id": "iphone", "questions": [{"key": "age", "label": "How old is your current phone?", "options": [{"value": "new", "text": "Under 2 years old"}, {"value": "old", "text": "2+ years old / ready for a new one"}]}, {"key": "want", "label": "What matters most to you?", "options": [{"value": "value", "text": "Best value / lowest price"}, {"value": "thin", "text": "Thin and light feel"}, {"value": "pro", "text": "Smoother screen + best cameras"}]}], "start": {"age": "old", "want": "value"}, "picks": [{"when": {"age": "new"}, "pick": "Don't buy a new iPhone yet", "flag": "", "why": "Upgrading your iPhone every 2 years is ridiculous. Upgrading is personal. You'll know when your current phone is actually holding you back.", "keep": "Hold onto your money until the battery or speed genuinely annoys you.", "skip": "Skip the upgrade itch.", "links": ["refurbPhone"]}, {"when": {"age": "old", "want": "value"}, "pick": "iPhone 17e or Apple Refurbished iPhone", "flag": "", "why": "You don't need a Pro phone for everyday life. Grab the 17e for the cheapest new option, or Apple Refurbished for the best deal.", "keep": "Buy from Apple Refurbished or a reliable seller like Best Buy (they check devices).", "skip": "Skip Pro models and skip AppleCare+.", "links": ["refurbPhone", "bestBuy"]}, {"when": {"age": "old", "want": "thin"}, "pick": "iPhone Air", "flag": "", "why": "Great everyday phone if you want something thinner and lighter without paying for Pro cameras you won't use.", "keep": "Check reliable sellers like Best Buy or Apple Refurbished for deals.", "skip": "Skip the Pro tax.", "links": ["appleStore", "bestBuy"]}, {"when": {"age": "old", "want": "pro"}, "pick": "iPhone Pro", "flag": "", "why": "Pro comes down to two things: a smoother screen and better cameras. If those two things matter to you every day, buy the Pro.", "keep": "Pick whatever storage fits your photo library. Pros last longer, so no upgrading every 2 years.", "skip": "Skip AppleCare+ and skip upgrading again in 2 years.", "links": ["appleStore", "refurbPhone"]}]}, {"label": "iPad", "id": "ipad", "questions": [{"key": "job", "label": "What do you want it for?", "options": [{"value": "notes", "text": "GoodNotes, movies, reading"}, {"value": "laptop", "text": "Replacing my laptop"}]}, {"key": "pref", "label": "Pick your priority", "options": [{"value": "best", "text": "Best all-around"}, {"value": "small", "text": "Smaller & super portable"}, {"value": "pro", "text": "Smoother screen, Face ID & max speed"}, {"value": "budget", "text": "Strict budget"}]}], "start": {"job": "notes", "pref": "best"}, "picks": [{"when": {"job": "notes", "pref": "best"}, "pick": "iPad Air + real Apple Pencil + MOFT case", "flag": "Screen upgrade expected soon", "why": "The best iPad available right now. Awesome for GoodNotes and movies. If you care about a better screen, an update should be coming soon.", "keep": "Buy the real Apple Pencil (worth it for the features) and a MOFT case.", "skip": "Skip the keyboard case and skip the regular iPad.", "links": ["eduStore", "pencil", "moft"]}, {"when": {"job": "notes", "pref": "small"}, "pick": "iPad mini + real Apple Pencil + MOFT case", "flag": "", "why": "If you want a smaller tablet, the mini works great. Only buy the real Apple Pencil for the extra options, and grab a MOFT case instead of a bulky keyboard.", "keep": "Pair with a real Apple Pencil and a MOFT stand case.", "skip": "Skip knockoff pencils and skip keyboard attachments.", "links": ["refurbIpad", "pencil", "moft"]}, {"when": {"job": "notes", "pref": "pro"}, "pick": "iPad Pro + real Apple Pencil + MOFT case", "flag": "", "why": "Worth it specifically if you want the smoother screen, Face ID, and extra power. Still treat it as a tablet, not a laptop.", "keep": "Real Apple Pencil + MOFT case is the whole accessory kit you need.", "skip": "Skip the Magic Keyboard and skip AppleCare+.", "links": ["refurbIpad", "pencil", "moft"]}, {"when": {"job": "notes", "pref": "budget"}, "pick": "Regular iPad (only because of strict budget)", "flag": "", "why": "It's very basic, so it's only worth it if you want an iPad and your budget is tight. It still gets the job done for notes and movies.", "keep": "Check Apple Education Store or Best Buy deals first. You might find an Air close in price.", "skip": "Skip keyboard cases.", "links": ["bestBuy", "eduStore"]}, {"when": {"job": "laptop"}, "pick": "Buy a MacBook Neo or Refurb Air instead", "flag": "", "why": "Honestly, I wouldn't use an iPad as a computer. An iPad is for GoodNotes and movies. If you need a real computer, buy a Mac.", "keep": "Get a Mac with 16 GB of memory instead of spending $400 on an iPad keyboard.", "skip": "Skip trying to turn an iPad into a laptop with a keyboard case.", "links": ["eduStore", "refurbMac"]}]}, {"label": "Audio & Home", "id": "audio", "questions": [{"key": "item", "label": "What are you looking at?", "options": [{"value": "homepod", "text": "A speaker for my room / house"}, {"value": "airpods", "text": "AirPods (I already own a pair)"}, {"value": "airpods-new", "text": "AirPods (my first pair / mine died)"}]}], "start": {"item": "homepod"}, "picks": [{"when": {"item": "homepod"}, "pick": "HomePod or HomePod mini", "flag": "Most slept-on Apple product", "why": "People are sleeping on HomePods. They're affordable, packed with features, sound great, and are genuinely worth the money.", "keep": "Great upgrade for a bedroom or desk without spending a fortune.", "skip": "Skip overpriced random Bluetooth speakers.", "links": ["homepod", "bestBuy"]}, {"when": {"item": "airpods"}, "pick": "Keep your current AirPods", "flag": "", "why": "I've owned every version and they do keep getting better, but stay with your pair until it feels outdated or the battery life turns treacherous.", "keep": "Wait until they actually annoy you, then jump straight to the latest version.", "skip": "Skip upgrading just because a new box came out.", "links": ["bestBuy"]}, {"when": {"item": "airpods-new"}, "pick": "Latest AirPods / AirPods Pro", "flag": "", "why": "Every new generation gets noticeably better. Since you're starting fresh (or yours finally died), grab the current ones and ride them for years.", "keep": "Check Best Buy Canada for regular sales.", "skip": "Skip AppleCare+.", "links": ["bestBuy", "appleStore"]}]}, {"label": "Watch & TV", "id": "watchtv", "questions": [{"key": "which", "label": "Which one?", "options": [{"value": "watch", "text": "Apple Watch"}, {"value": "tv", "text": "Apple TV"}]}, {"key": "status", "label": "How's your current one doing?", "options": [{"value": "fine", "text": "Works fine, just curious about new ones"}, {"value": "bad", "text": "Slow, battery is dying, or I don't have one"}]}], "start": {"which": "tv", "status": "fine"}, "picks": [{"when": {"which": "watch", "status": "fine"}, "pick": "Keep your current Apple Watch", "flag": "", "why": "Stay with your watch until it feels outdated or the battery life becomes treacherous.", "keep": "Save your money until it actually stops keeping up.", "skip": "Skip upgrading out of boredom.", "links": ["appleStore"]}, {"when": {"which": "watch", "status": "bad"}, "pick": "Current Apple Watch (shop deals)", "flag": "", "why": "Once your old watch won't last a day (or you're buying your first), grab a reliable deal at Best Buy or Apple and keep it for years.", "keep": "Buy once and forget about it until it slows down.", "skip": "Skip AppleCare+.", "links": ["bestBuy", "appleStore"]}, {"when": {"which": "tv", "status": "fine"}, "pick": "Keep your current Apple TV", "flag": "", "why": "Apple TV will let you know when you need a new one. Wait until it gets slow or stops supporting apps you use.", "keep": "Save your money until it actually stops keeping up.", "skip": "Skip upgrading out of boredom.", "links": ["appleStore"]}, {"when": {"which": "tv", "status": "bad"}, "pick": "Latest Apple TV 4K", "flag": "", "why": "If yours is sluggish or dropped app support, the newest Apple TV fixes it for the next several years.", "keep": "Buy once and forget about it until it slows down.", "skip": "Skip AppleCare+.", "links": ["bestBuy", "appleStore"]}]}, {"label": "Whole Setup", "id": "setup", "questions": [{"key": "who", "label": "Which sounds most like you?", "options": [{"value": "student", "text": "Student on a budget"}, {"value": "everyday", "text": "Everyday / buying for family"}, {"value": "power", "text": "Builder / creative who pushes gear"}]}], "start": {"who": "student"}, "picks": [{"when": {"who": "student"}, "pick": "MacBook Neo (16 GB) + iPad Air + real Apple Pencil + MOFT case", "flag": "", "why": "The cleanest university setup. Neo handles all your classes for 4+ years, iPad Air handles GoodNotes and movies, and the Education Store saves you cash.", "keep": "If you want a MacBook Air instead of the Neo, buy it refurbished.", "skip": "Skip the iPad keyboard, skip the base iPad, and skip AppleCare+.", "links": ["eduStore", "refurbMac", "moft"]}, {"when": {"who": "everyday"}, "pick": "MacBook Neo (16 GB) + iPhone 17e / Refurb + HomePod", "flag": "", "why": "Simple, reliable, zero wasted money. Covers parents and non-techy family members too. Fast enough for everything without paying the Pro tax.", "keep": "Buy through Apple Refurbished or Best Buy.", "skip": "Skip anything with \"Pro\" in the name and skip AppleCare+.", "links": ["appleStore", "refurbPhone", "homepod"]}, {"when": {"who": "power"}, "pick": "Refurb Air or MacBook Pro (16 GB+) + iPhone Pro + iPad Air", "flag": "", "why": "Spend where you actually feel it: enough memory on your Mac, Pro phone only if you care about the smoother screen & cameras, and an iPad Air + real Apple Pencil + MOFT case for notes.", "keep": "Check Apple Refurbished first. Keep your Mac 4+ years.", "skip": "Skip iPad keyboards, skip AppleCare+, skip 2-year phone upgrades.", "links": ["refurbMac", "refurbPhone", "moft"]}]}], "products": [{"group": "Mac", "name": "MacBook Neo", "verdict": "Buy", "recommend": true, "text": "Best laptop for most people. Cheapest Mac, fast enough for almost everything. Just get 16 GB of memory.", "link": "eduStore"}, {"group": "Mac", "name": "MacBook Air", "verdict": "Buy Refurbished", "recommend": true, "text": "Great laptop, just only buy it refurbished (with 16 GB of memory). Paying full retail doesn't make sense.", "link": "refurbMac"}, {"group": "Mac", "name": "MacBook Pro", "verdict": "Only If You Know", "recommend": false, "text": "If you need the Pro, you already know. If you have to ask, you don't.", "link": "refurbMac"}, {"group": "iPhone", "name": "iPhone 17e / Air / Refurb", "verdict": "Buy", "recommend": true, "text": "17e for the cheapest new phone, Air if you want thin & light, or Refurbished for best value.", "link": "refurbPhone"}, {"group": "iPhone", "name": "iPhone Pro", "verdict": "Only If You Know", "recommend": false, "text": "You're paying for a smoother screen and better cameras. Worth it if you actually care about those two things.", "link": "appleStore"}, {"group": "iPad", "name": "iPad Air", "verdict": "Buy", "recommend": true, "text": "The best iPad available. Great for GoodNotes and movies. Pair it with a real Apple Pencil and a MOFT case.", "link": "eduStore"}, {"group": "iPad", "name": "iPad mini", "verdict": "Buy", "recommend": true, "text": "Easy pick if you specifically want a smaller screen for reading, notes, or travel.", "link": "refurbIpad"}, {"group": "iPad", "name": "iPad Pro", "verdict": "Only If You Know", "recommend": false, "text": "Only if you specifically want the smoother screen, Face ID, and extra speed. Still not a laptop.", "link": "refurbIpad"}, {"group": "iPad", "name": "Regular iPad", "verdict": "Budget Only", "recommend": false, "text": "Very basic. Only get it if you want an iPad and you're on a tight budget. The iPad Air is much nicer to live with.", "link": "bestBuy"}, {"group": "Audio & Home", "name": "HomePod / HomePod mini", "verdict": "Slept On", "recommend": true, "text": "People are sleeping on these. Affordable, packed with features, and genuinely worth buying.", "link": "homepod"}, {"group": "Audio & Home", "name": "AirPods / AirPods Pro", "verdict": "Keep Yours", "recommend": false, "text": "Every version gets better, so keep your current pair until it feels outdated or the battery turns treacherous.", "link": "bestBuy"}, {"group": "Watch & TV", "name": "Apple Watch", "verdict": "Keep Yours", "recommend": false, "text": "Same rule as AirPods: keep yours until it's outdated or won't survive a day.", "link": "bestBuy"}, {"group": "Watch & TV", "name": "Apple TV", "verdict": "Keep Yours", "recommend": false, "text": "It'll let you know when you need a new one. Wait until it gets slow or drops apps you use.", "link": "appleStore"}], "links": [{"name": "refurbMac", "label": "Apple Refurbished Macs (CA)", "url": "https://www.apple.com/ca/shop/refurbished/mac"}, {"name": "refurbPhone", "label": "Apple Refurbished iPhones (CA)", "url": "https://www.apple.com/ca/shop/refurbished/iphone"}, {"name": "refurbIpad", "label": "Apple Refurbished iPads (CA)", "url": "https://www.apple.com/ca/shop/refurbished/ipad"}, {"name": "eduStore", "label": "Apple Education Store (CA)", "url": "https://www.apple.com/ca_edu_93120/store"}, {"name": "appleStore", "label": "Apple Store (CA)", "url": "https://www.apple.com/ca/store"}, {"name": "bestBuy", "label": "Check Best Buy Canada", "url": "https://www.bestbuy.ca/en-ca/brand/apple"}, {"name": "homepod", "label": "Shop HomePod (CA)", "url": "https://www.apple.com/ca/homepod/"}, {"name": "pencil", "label": "Real Apple Pencil", "url": "https://www.apple.com/ca/apple-pencil/"}, {"name": "moft", "label": "MOFT iPad Case", "url": "https://www.moft.us/collections/ipad-cases"}]});on('content',d=>page(d.apple));
+}
+</script>
+<script>
+/* the words, live from Supabase: one row per part of the site. Read only: the key is the public one and the table only lets visitors read.
+   The last copy is kept in the browser so a return visit shows the new words straight away. If anything fails, the copy built into the page stays */
+const ROWS=['home','projects','setup','timeline','log','fun','contact','apps','apple'];
+const show=d=>{try{fill(document.body,d)}catch(x){console.warn('Kept the built-in copy:',x)}send('content',d)};
+let last='';try{last=localStorage.getItem('words')||'';if(last)show(JSON.parse(last))}catch{}
+fetch(`${DB.url}/rest/v1/site_content?id=in.(${ROWS})&select=id,data`,{cache:'no-store',headers:{apikey:DB.key,authorization:'Bearer '+DB.key}}).then(r=>r.ok?r.json():null).then(rows=>{
+  if(!Array.isArray(rows)||!rows.length)return;const d=Object.fromEntries(rows.map(r=>[r.id,r.data])),now=JSON.stringify(d);if(now===last)return;show(d);try{localStorage.setItem('words',now)}catch{}}).catch(()=>{});
+</script>
+<script data-goatcounter="https://zacfinkelstein.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

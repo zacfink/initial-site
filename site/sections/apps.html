@@ -1,0 +1,45 @@
+<style>
+.intro{text-align:center;padding:44px 0 8px;margin-bottom:28px}
+.intro h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:650;letter-spacing:-.04em;line-height:1.04;margin:0 auto 12px}
+.intro .lead{margin-bottom:0}
+.name{display:flex;align-items:center;gap:14px}
+.ico{display:block;filter:drop-shadow(0 3px 6px #0002)}
+h2:has(+.get){margin-bottom:22px}
+.get{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.get .card{gap:12px}
+.get .shot{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px}
+.card details{width:100%}
+.card summary{color:var(--accent);padding:10px 0;min-height:44px}
+.cmd{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px;margin:4px 0 8px;width:100%}
+.cmd code{font:13px/1.5 var(--mono);flex:1;min-width:0;overflow-wrap:anywhere}
+.cmd button{background:var(--soft);padding:8px 16px;flex:none}
+.card .cmd+p,.card details p{font-size:15px}
+.home{display:grid;grid-template-columns:repeat(6,1fr);gap:18px 8px;max-width:680px;margin:0 auto}
+.home button{border:0;background:none;padding:8px 0;border-radius:16px;font-size:13.5px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.home button[aria-pressed=true]{background:#4b48d114;font-weight:600}
+.home .ico{width:62px;height:62px}
+#what{max-width:640px;margin:20px auto 0;align-items:center;text-align:center}
+@media(max-width:759px){.home{grid-template-columns:repeat(4,1fr);gap:10px 0}.home button{font-size:12px}}
+</style>
+
+<section class="intro"><h1 data-b="text:apps.heading">Apps I've made.</h1><p class="lead" data-b="text:apps.lead">Two are ready to download, four have open code, and the rest I'm still building.</p></section>
+<section id="get"><h2 data-b="text:apps.readyHeading">Ready to use.</h2><div class="get" data-list="apps.ready">
+<article class="card"><div class="name"><img class="ico" data-b="src:icon" src="../assets/icons/brain.png" alt="" width="64" height="64"><h3 data-b="text:title">Brain</h3></div><p data-b="text:text">A plain-markdown second brain with tiles, nudges and daily briefs. It comes with a phone page you can add to your iPhone Home Screen.</p><a class="pill" href="https://github.com/zacfink/brain/releases/latest" data-b="text:linkLabel href:link">Get Brain</a><details><summary data-b="text:commandLabel">Install with Homebrew</summary><div class="cmd"><code data-b="text:command">brew tap zacfink/tap && brew trust zacfink/tap && brew install brain</code><button>Copy</button></div><p data-b="text:note">Set it up on your Mac first. Then open your repo's mobile page in Safari on your iPhone and choose Share, Add to Home Screen.</p></details><img class="shot" data-b="src:image alt:imageAlt" src="../assets/brain-front-page.png" alt="Brain screenshot" loading="lazy"></article>
+<article class="card"><div class="name"><img class="ico" data-b="src:icon" src="../assets/icons/supa.png" alt="" width="64" height="64"><h3 data-b="text:title">SupaBaseFolder</h3></div><p data-b="text:text">Keeps your Supabase tables as live spreadsheet and JSON files in Finder, syncing both ways. For Apple Silicon Macs.</p><a class="pill" href="https://github.com/zacfink/SupaBaseFolder/releases/latest/download/SupaBaseFolder.zip" data-b="text:linkLabel href:link">Download for Mac</a><details><summary data-b="text:commandLabel">Install with Homebrew</summary><div class="cmd"><code data-b="text:command">brew tap zacfink/tap && brew trust zacfink/tap && brew install --cask supabasefolder</code><button>Copy</button></div><p data-b="text:note">If your Mac warns you the first time you open it, go to System Settings, Privacy &amp; Security, and choose Open Anyway.</p></details><img class="shot" data-b="src:image alt:imageAlt" src="../assets/supabasefolder-table.png" alt="SupaBaseFolder screenshot" loading="lazy"></article>
+</div></section>
+<section id="code"><h2 data-b="text:apps.codeHeading">Build it yourself.</h2><p class="lead" data-b="text:apps.codeLead">No download yet, but the code is all there.</p><div class="get" data-list="apps.code">
+<article class="card"><div class="name"><img class="ico" data-b="src:icon" src="../assets/icons/desk.png" alt="" width="52" height="52"><h3 data-b="text:title">Screen Intelligence</h3></div><p data-b="text:text">Tell your Mac what to do in plain English. It reads the screen, clicks and types, and asks before anything risky.</p><a href="https://github.com/zacfink/screen-intelligence" data-b="text:linkLabel href:link">See the code</a><details><summary data-b="text:commandLabel">Get it with one line</summary><div class="cmd"><code data-b="text:command">git clone https://github.com/zacfink/screen-intelligence.git</code><button>Copy</button></div></details></article>
+<article class="card"><div class="name"><img class="ico" data-b="src:icon" src="../assets/icons/nod.png" alt="" width="52" height="52"><h3 data-b="text:title">Nod</h3></div><p data-b="text:text">Answer Claude's yes or no questions through AirPods with a nod or a shake.</p><a href="https://github.com/zacfink/nod" data-b="text:linkLabel href:link">See the code</a><details><summary data-b="text:commandLabel">Get it with one line</summary><div class="cmd"><code data-b="text:command">git clone https://github.com/zacfink/nod.git</code><button>Copy</button></div></details></article>
+<article class="card"><div class="name"><img class="ico" data-b="src:icon" src="../assets/icons/notch.png" alt="" width="52" height="52"><h3 data-b="text:title">Notch</h3></div><p data-b="text:text">Dynamic Island for MacBook, with a Brain tab and live Claude activity. My version of Boring Notch.</p><a href="https://github.com/zacfink/boring.notch" data-b="text:linkLabel href:link">See the code</a><details><summary data-b="text:commandLabel">Get it with one line</summary><div class="cmd"><code data-b="text:command">git clone https://github.com/zacfink/boring.notch.git</code><button>Copy</button></div></details></article>
+<article class="card"><div class="name"><img class="ico" data-b="src:icon" src="../assets/icons/glisse.png" alt="" width="52" height="52"><h3 data-b="text:title">Glisse</h3></div><p data-b="text:text">A tap from the trackpad when Claude finishes a turn. My version of Glissé.</p><a href="https://github.com/zacfink/glisse" data-b="text:linkLabel href:link">See the code</a><details><summary data-b="text:commandLabel">Get it with one line</summary><div class="cmd"><code data-b="text:command">git clone https://github.com/zacfink/glisse.git</code><button>Copy</button></div></details></article>
+</div></section>
+<section id="soon"><h2 data-b="text:apps.buildingHeading">Still building.</h2><p class="lead" data-b="text:apps.buildingLead">Still in testing. Tap one to see what it does.</p><div class="home" role="group" aria-label="Apps I'm still building"></div><div class="card" id="what" aria-live="polite"></div></section>
+
+<script>
+let SOON=[];const what=x=>`<h3>${esc(x.title)}</h3><p>${rich(x.text)}</p><span class="m">${esc(x.where||'')}</span>`;
+const home=d=>{const L=(d?.building||[]).filter(x=>x?.title);if(!L.length)return;SOON=L;$('.home').innerHTML=L.map((x,i)=>`<button data-i="${i}" aria-pressed="${!i}"><img class="ico" src="${link(x.icon)}" alt="" width="62" height="62">${esc(x.title)}</button>`).join('');$('#what').innerHTML=what(L[0])};
+home(/*data:apps*/);on('content',d=>home(d.apps));
+$('.home').onclick=e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;document.querySelectorAll('.home button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const w=$('#what');grow(w,()=>w.innerHTML=what(SOON[b.dataset.i]));fadeIn(w.children)};
+document.addEventListener('click',e=>{const b=e.target.closest?.('.cmd button');if(b)navigator.clipboard?.writeText(b.previousElementSibling.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)},()=>{})});
+</script>

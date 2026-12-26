@@ -1,0 +1,753 @@
+{
+ "heading": "What Apple thing should you buy?",
+ "lead": "Tell me what you're shopping for. I'll tell you what to get in 10 seconds.",
+ "productsHeading": "Every product, at a glance.",
+ "productsLead": "Tap one for my reason.",
+ "rulesHeading": "Four rules that save you hundreds.",
+ "footnote": "No affiliate links, just what I'd text a friend. Updated Dec 2026.",
+ "rules": [
+  {
+   "title": "Buy Refurbished or Education",
+   "text": "Apple Refurbished basically rebuilds the device. Best Buy also checks theirs. Don't pay full price if you don't have to."
+  },
+  {
+   "title": "Skip AppleCare+",
+   "text": "I don't buy it. Put that money toward 16 GB of memory or a better model instead."
+  },
+  {
+   "title": "Stop upgrading so fast",
+   "text": "A new computer more than once every 4 years is too much. A new iPhone every 2 years is ridiculous."
+  },
+  {
+   "title": "Don't buy Apple for gaming",
+   "text": "Looking for a gaming machine? Don't buy Apple for gaming. That's the whole advice."
+  }
+ ],
+ "pickLabel": "My pick",
+ "keepLabel": "Good to know:",
+ "flows": [
+  {
+   "label": "Mac",
+   "id": "mac",
+   "questions": [
+    {
+     "key": "use",
+     "label": "What are you actually doing on it?",
+     "options": [
+      {
+       "value": "everyday",
+       "text": "School, browsing, everyday stuff"
+      },
+      {
+       "value": "nice",
+       "text": "Same, but I want a nicer thin laptop"
+      },
+      {
+       "value": "heavy",
+       "text": "Heavy work (I already know I need Pro power)"
+      }
+     ]
+    },
+    {
+     "key": "size",
+     "label": "Screen size (personal preference)",
+     "options": [
+      {
+       "value": "13–14\"",
+       "text": "Compact (easy to carry)"
+      },
+      {
+       "value": "15–16\"",
+       "text": "Bigger screen"
+      }
+     ]
+    },
+    {
+     "key": "storage",
+     "label": "Storage (personal preference)",
+     "options": [
+      {
+       "value": "256 GB",
+       "text": "Standard (mostly cloud/browser)"
+      },
+      {
+       "value": "512 GB+",
+       "text": "Extra room (photos, apps, files)"
+      }
+     ]
+    }
+   ],
+   "start": {
+    "use": "everyday",
+    "size": "13–14\"",
+    "storage": "512 GB+"
+   },
+   "picks": [
+    {
+     "when": {
+      "use": "everyday"
+     },
+     "pick": "MacBook Neo ({size}, 16 GB memory, {storage})",
+     "flag": "",
+     "why": "My default laptop pick right now. It's the cheapest Mac and has performance close to the M1 chip, which is still plenty fast for school and everyday life.",
+     "keep": "Make sure it has 16 GB of memory. Plan to keep it 4+ years.",
+     "skip": "Skip the MacBook Pro and skip AppleCare+.",
+     "links": [
+      "eduStore",
+      "bestBuy"
+     ]
+    },
+    {
+     "when": {
+      "use": "nice"
+     },
+     "pick": "Refurbished MacBook Air ({size}, 16 GB memory, {storage})",
+     "flag": "",
+     "why": "I love the Air, but only buy it refurbished. Apple basically rebuilds refurb machines, so paying full price doesn't make sense.",
+     "keep": "Get 16 GB of memory so it stays snappy for 4+ years.",
+     "skip": "Skip full retail price, skip the Pro, and skip AppleCare+.",
+     "links": [
+      "refurbMac",
+      "bestBuy"
+     ]
+    },
+    {
+     "when": {
+      "use": "heavy"
+     },
+     "pick": "MacBook Pro ({size}, 16 GB+ memory, {storage})",
+     "flag": "",
+     "why": "You already know you need the Pro, so don't second-guess it. Still check Apple Refurbished first before paying full retail.",
+     "keep": "Keep it at least 4 years. Upgrading laptops faster than that is too much.",
+     "skip": "Skip AppleCare+.",
+     "links": [
+      "refurbMac",
+      "eduStore"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "iPhone",
+   "id": "iphone",
+   "questions": [
+    {
+     "key": "age",
+     "label": "How old is your current phone?",
+     "options": [
+      {
+       "value": "new",
+       "text": "Under 2 years old"
+      },
+      {
+       "value": "old",
+       "text": "2+ years old / ready for a new one"
+      }
+     ]
+    },
+    {
+     "key": "want",
+     "label": "What matters most to you?",
+     "options": [
+      {
+       "value": "value",
+       "text": "Best value / lowest price"
+      },
+      {
+       "value": "thin",
+       "text": "Thin and light feel"
+      },
+      {
+       "value": "pro",
+       "text": "Smoother screen + best cameras"
+      }
+     ]
+    }
+   ],
+   "start": {
+    "age": "old",
+    "want": "value"
+   },
+   "picks": [
+    {
+     "when": {
+      "age": "new"
+     },
+     "pick": "Don't buy a new iPhone yet",
+     "flag": "",
+     "why": "Upgrading your iPhone every 2 years is ridiculous. Upgrading is personal. You'll know when your current phone is actually holding you back.",
+     "keep": "Hold onto your money until the battery or speed genuinely annoys you.",
+     "skip": "Skip the upgrade itch.",
+     "links": [
+      "refurbPhone"
+     ]
+    },
+    {
+     "when": {
+      "age": "old",
+      "want": "value"
+     },
+     "pick": "iPhone 17e or Apple Refurbished iPhone",
+     "flag": "",
+     "why": "You don't need a Pro phone for everyday life. Grab the 17e for the cheapest new option, or Apple Refurbished for the best deal.",
+     "keep": "Buy from Apple Refurbished or a reliable seller like Best Buy (they check devices).",
+     "skip": "Skip Pro models and skip AppleCare+.",
+     "links": [
+      "refurbPhone",
+      "bestBuy"
+     ]
+    },
+    {
+     "when": {
+      "age": "old",
+      "want": "thin"
+     },
+     "pick": "iPhone Air",
+     "flag": "",
+     "why": "Great everyday phone if you want something thinner and lighter without paying for Pro cameras you won't use.",
+     "keep": "Check reliable sellers like Best Buy or Apple Refurbished for deals.",
+     "skip": "Skip the Pro tax.",
+     "links": [
+      "appleStore",
+      "bestBuy"
+     ]
+    },
+    {
+     "when": {
+      "age": "old",
+      "want": "pro"
+     },
+     "pick": "iPhone Pro",
+     "flag": "",
+     "why": "Pro comes down to two things: a smoother screen and better cameras. If those two things matter to you every day, buy the Pro.",
+     "keep": "Pick whatever storage fits your photo library. Pros last longer, so no upgrading every 2 years.",
+     "skip": "Skip AppleCare+ and skip upgrading again in 2 years.",
+     "links": [
+      "appleStore",
+      "refurbPhone"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "iPad",
+   "id": "ipad",
+   "questions": [
+    {
+     "key": "job",
+     "label": "What do you want it for?",
+     "options": [
+      {
+       "value": "notes",
+       "text": "GoodNotes, movies, reading"
+      },
+      {
+       "value": "laptop",
+       "text": "Replacing my laptop"
+      }
+     ]
+    },
+    {
+     "key": "pref",
+     "label": "Pick your priority",
+     "options": [
+      {
+       "value": "best",
+       "text": "Best all-around"
+      },
+      {
+       "value": "small",
+       "text": "Smaller & super portable"
+      },
+      {
+       "value": "pro",
+       "text": "Smoother screen, Face ID & max speed"
+      },
+      {
+       "value": "budget",
+       "text": "Strict budget"
+      }
+     ]
+    }
+   ],
+   "start": {
+    "job": "notes",
+    "pref": "best"
+   },
+   "picks": [
+    {
+     "when": {
+      "job": "notes",
+      "pref": "best"
+     },
+     "pick": "iPad Air + real Apple Pencil + MOFT case",
+     "flag": "Screen upgrade expected soon",
+     "why": "The best iPad available right now. Awesome for GoodNotes and movies. If you care about a better screen, an update should be coming soon.",
+     "keep": "Buy the real Apple Pencil (worth it for the features) and a MOFT case.",
+     "skip": "Skip the keyboard case and skip the regular iPad.",
+     "links": [
+      "eduStore",
+      "pencil",
+      "moft"
+     ]
+    },
+    {
+     "when": {
+      "job": "notes",
+      "pref": "small"
+     },
+     "pick": "iPad mini + real Apple Pencil + MOFT case",
+     "flag": "",
+     "why": "If you want a smaller tablet, the mini works great. Only buy the real Apple Pencil for the extra options, and grab a MOFT case instead of a bulky keyboard.",
+     "keep": "Pair with a real Apple Pencil and a MOFT stand case.",
+     "skip": "Skip knockoff pencils and skip keyboard attachments.",
+     "links": [
+      "refurbIpad",
+      "pencil",
+      "moft"
+     ]
+    },
+    {
+     "when": {
+      "job": "notes",
+      "pref": "pro"
+     },
+     "pick": "iPad Pro + real Apple Pencil + MOFT case",
+     "flag": "",
+     "why": "Worth it specifically if you want the smoother screen, Face ID, and extra power. Still treat it as a tablet, not a laptop.",
+     "keep": "Real Apple Pencil + MOFT case is the whole accessory kit you need.",
+     "skip": "Skip the Magic Keyboard and skip AppleCare+.",
+     "links": [
+      "refurbIpad",
+      "pencil",
+      "moft"
+     ]
+    },
+    {
+     "when": {
+      "job": "notes",
+      "pref": "budget"
+     },
+     "pick": "Regular iPad (only because of strict budget)",
+     "flag": "",
+     "why": "It's very basic, so it's only worth it if you want an iPad and your budget is tight. It still gets the job done for notes and movies.",
+     "keep": "Check Apple Education Store or Best Buy deals first. You might find an Air close in price.",
+     "skip": "Skip keyboard cases.",
+     "links": [
+      "bestBuy",
+      "eduStore"
+     ]
+    },
+    {
+     "when": {
+      "job": "laptop"
+     },
+     "pick": "Buy a MacBook Neo or Refurb Air instead",
+     "flag": "",
+     "why": "Honestly, I wouldn't use an iPad as a computer. An iPad is for GoodNotes and movies. If you need a real computer, buy a Mac.",
+     "keep": "Get a Mac with 16 GB of memory instead of spending $400 on an iPad keyboard.",
+     "skip": "Skip trying to turn an iPad into a laptop with a keyboard case.",
+     "links": [
+      "eduStore",
+      "refurbMac"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Audio & Home",
+   "id": "audio",
+   "questions": [
+    {
+     "key": "item",
+     "label": "What are you looking at?",
+     "options": [
+      {
+       "value": "homepod",
+       "text": "A speaker for my room / house"
+      },
+      {
+       "value": "airpods",
+       "text": "AirPods (I already own a pair)"
+      },
+      {
+       "value": "airpods-new",
+       "text": "AirPods (my first pair / mine died)"
+      }
+     ]
+    }
+   ],
+   "start": {
+    "item": "homepod"
+   },
+   "picks": [
+    {
+     "when": {
+      "item": "homepod"
+     },
+     "pick": "HomePod or HomePod mini",
+     "flag": "Most slept-on Apple product",
+     "why": "People are sleeping on HomePods. They're affordable, packed with features, sound great, and are genuinely worth the money.",
+     "keep": "Great upgrade for a bedroom or desk without spending a fortune.",
+     "skip": "Skip overpriced random Bluetooth speakers.",
+     "links": [
+      "homepod",
+      "bestBuy"
+     ]
+    },
+    {
+     "when": {
+      "item": "airpods"
+     },
+     "pick": "Keep your current AirPods",
+     "flag": "",
+     "why": "I've owned every version and they do keep getting better, but stay with your pair until it feels outdated or the battery life turns treacherous.",
+     "keep": "Wait until they actually annoy you, then jump straight to the latest version.",
+     "skip": "Skip upgrading just because a new box came out.",
+     "links": [
+      "bestBuy"
+     ]
+    },
+    {
+     "when": {
+      "item": "airpods-new"
+     },
+     "pick": "Latest AirPods / AirPods Pro",
+     "flag": "",
+     "why": "Every new generation gets noticeably better. Since you're starting fresh (or yours finally died), grab the current ones and ride them for years.",
+     "keep": "Check Best Buy Canada for regular sales.",
+     "skip": "Skip AppleCare+.",
+     "links": [
+      "bestBuy",
+      "appleStore"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Watch & TV",
+   "id": "watchtv",
+   "questions": [
+    {
+     "key": "which",
+     "label": "Which one?",
+     "options": [
+      {
+       "value": "watch",
+       "text": "Apple Watch"
+      },
+      {
+       "value": "tv",
+       "text": "Apple TV"
+      }
+     ]
+    },
+    {
+     "key": "status",
+     "label": "How's your current one doing?",
+     "options": [
+      {
+       "value": "fine",
+       "text": "Works fine, just curious about new ones"
+      },
+      {
+       "value": "bad",
+       "text": "Slow, battery is dying, or I don't have one"
+      }
+     ]
+    }
+   ],
+   "start": {
+    "which": "tv",
+    "status": "fine"
+   },
+   "picks": [
+    {
+     "when": {
+      "which": "watch",
+      "status": "fine"
+     },
+     "pick": "Keep your current Apple Watch",
+     "flag": "",
+     "why": "Stay with your watch until it feels outdated or the battery life becomes treacherous.",
+     "keep": "Save your money until it actually stops keeping up.",
+     "skip": "Skip upgrading out of boredom.",
+     "links": [
+      "appleStore"
+     ]
+    },
+    {
+     "when": {
+      "which": "watch",
+      "status": "bad"
+     },
+     "pick": "Current Apple Watch (shop deals)",
+     "flag": "",
+     "why": "Once your old watch won't last a day (or you're buying your first), grab a reliable deal at Best Buy or Apple and keep it for years.",
+     "keep": "Buy once and forget about it until it slows down.",
+     "skip": "Skip AppleCare+.",
+     "links": [
+      "bestBuy",
+      "appleStore"
+     ]
+    },
+    {
+     "when": {
+      "which": "tv",
+      "status": "fine"
+     },
+     "pick": "Keep your current Apple TV",
+     "flag": "",
+     "why": "Apple TV will let you know when you need a new one. Wait until it gets slow or stops supporting apps you use.",
+     "keep": "Save your money until it actually stops keeping up.",
+     "skip": "Skip upgrading out of boredom.",
+     "links": [
+      "appleStore"
+     ]
+    },
+    {
+     "when": {
+      "which": "tv",
+      "status": "bad"
+     },
+     "pick": "Latest Apple TV 4K",
+     "flag": "",
+     "why": "If yours is sluggish or dropped app support, the newest Apple TV fixes it for the next several years.",
+     "keep": "Buy once and forget about it until it slows down.",
+     "skip": "Skip AppleCare+.",
+     "links": [
+      "bestBuy",
+      "appleStore"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Whole Setup",
+   "id": "setup",
+   "questions": [
+    {
+     "key": "who",
+     "label": "Which sounds most like you?",
+     "options": [
+      {
+       "value": "student",
+       "text": "Student on a budget"
+      },
+      {
+       "value": "everyday",
+       "text": "Everyday / buying for family"
+      },
+      {
+       "value": "power",
+       "text": "Builder / creative who pushes gear"
+      }
+     ]
+    }
+   ],
+   "start": {
+    "who": "student"
+   },
+   "picks": [
+    {
+     "when": {
+      "who": "student"
+     },
+     "pick": "MacBook Neo (16 GB) + iPad Air + real Apple Pencil + MOFT case",
+     "flag": "",
+     "why": "The cleanest university setup. Neo handles all your classes for 4+ years, iPad Air handles GoodNotes and movies, and the Education Store saves you cash.",
+     "keep": "If you want a MacBook Air instead of the Neo, buy it refurbished.",
+     "skip": "Skip the iPad keyboard, skip the base iPad, and skip AppleCare+.",
+     "links": [
+      "eduStore",
+      "refurbMac",
+      "moft"
+     ]
+    },
+    {
+     "when": {
+      "who": "everyday"
+     },
+     "pick": "MacBook Neo (16 GB) + iPhone 17e / Refurb + HomePod",
+     "flag": "",
+     "why": "Simple, reliable, zero wasted money. Covers parents and non-techy family members too. Fast enough for everything without paying the Pro tax.",
+     "keep": "Buy through Apple Refurbished or Best Buy.",
+     "skip": "Skip anything with \"Pro\" in the name and skip AppleCare+.",
+     "links": [
+      "appleStore",
+      "refurbPhone",
+      "homepod"
+     ]
+    },
+    {
+     "when": {
+      "who": "power"
+     },
+     "pick": "Refurb Air or MacBook Pro (16 GB+) + iPhone Pro + iPad Air",
+     "flag": "",
+     "why": "Spend where you actually feel it: enough memory on your Mac, Pro phone only if you care about the smoother screen & cameras, and an iPad Air + real Apple Pencil + MOFT case for notes.",
+     "keep": "Check Apple Refurbished first. Keep your Mac 4+ years.",
+     "skip": "Skip iPad keyboards, skip AppleCare+, skip 2-year phone upgrades.",
+     "links": [
+      "refurbMac",
+      "refurbPhone",
+      "moft"
+     ]
+    }
+   ]
+  }
+ ],
+ "products": [
+  {
+   "group": "Mac",
+   "name": "MacBook Neo",
+   "verdict": "Buy",
+   "recommend": true,
+   "text": "Best laptop for most people. Cheapest Mac, fast enough for almost everything. Just get 16 GB of memory.",
+   "link": "eduStore"
+  },
+  {
+   "group": "Mac",
+   "name": "MacBook Air",
+   "verdict": "Buy Refurbished",
+   "recommend": true,
+   "text": "Great laptop, just only buy it refurbished (with 16 GB of memory). Paying full retail doesn't make sense.",
+   "link": "refurbMac"
+  },
+  {
+   "group": "Mac",
+   "name": "MacBook Pro",
+   "verdict": "Only If You Know",
+   "recommend": false,
+   "text": "If you need the Pro, you already know. If you have to ask, you don't.",
+   "link": "refurbMac"
+  },
+  {
+   "group": "iPhone",
+   "name": "iPhone 17e / Air / Refurb",
+   "verdict": "Buy",
+   "recommend": true,
+   "text": "17e for the cheapest new phone, Air if you want thin & light, or Refurbished for best value.",
+   "link": "refurbPhone"
+  },
+  {
+   "group": "iPhone",
+   "name": "iPhone Pro",
+   "verdict": "Only If You Know",
+   "recommend": false,
+   "text": "You're paying for a smoother screen and better cameras. Worth it if you actually care about those two things.",
+   "link": "appleStore"
+  },
+  {
+   "group": "iPad",
+   "name": "iPad Air",
+   "verdict": "Buy",
+   "recommend": true,
+   "text": "The best iPad available. Great for GoodNotes and movies. Pair it with a real Apple Pencil and a MOFT case.",
+   "link": "eduStore"
+  },
+  {
+   "group": "iPad",
+   "name": "iPad mini",
+   "verdict": "Buy",
+   "recommend": true,
+   "text": "Easy pick if you specifically want a smaller screen for reading, notes, or travel.",
+   "link": "refurbIpad"
+  },
+  {
+   "group": "iPad",
+   "name": "iPad Pro",
+   "verdict": "Only If You Know",
+   "recommend": false,
+   "text": "Only if you specifically want the smoother screen, Face ID, and extra speed. Still not a laptop.",
+   "link": "refurbIpad"
+  },
+  {
+   "group": "iPad",
+   "name": "Regular iPad",
+   "verdict": "Budget Only",
+   "recommend": false,
+   "text": "Very basic. Only get it if you want an iPad and you're on a tight budget. The iPad Air is much nicer to live with.",
+   "link": "bestBuy"
+  },
+  {
+   "group": "Audio & Home",
+   "name": "HomePod / HomePod mini",
+   "verdict": "Slept On",
+   "recommend": true,
+   "text": "People are sleeping on these. Affordable, packed with features, and genuinely worth buying.",
+   "link": "homepod"
+  },
+  {
+   "group": "Audio & Home",
+   "name": "AirPods / AirPods Pro",
+   "verdict": "Keep Yours",
+   "recommend": false,
+   "text": "Every version gets better, so keep your current pair until it feels outdated or the battery turns treacherous.",
+   "link": "bestBuy"
+  },
+  {
+   "group": "Watch & TV",
+   "name": "Apple Watch",
+   "verdict": "Keep Yours",
+   "recommend": false,
+   "text": "Same rule as AirPods: keep yours until it's outdated or won't survive a day.",
+   "link": "bestBuy"
+  },
+  {
+   "group": "Watch & TV",
+   "name": "Apple TV",
+   "verdict": "Keep Yours",
+   "recommend": false,
+   "text": "It'll let you know when you need a new one. Wait until it gets slow or drops apps you use.",
+   "link": "appleStore"
+  }
+ ],
+ "links": [
+  {
+   "name": "refurbMac",
+   "label": "Apple Refurbished Macs (CA)",
+   "url": "https://www.apple.com/ca/shop/refurbished/mac"
+  },
+  {
+   "name": "refurbPhone",
+   "label": "Apple Refurbished iPhones (CA)",
+   "url": "https://www.apple.com/ca/shop/refurbished/iphone"
+  },
+  {
+   "name": "refurbIpad",
+   "label": "Apple Refurbished iPads (CA)",
+   "url": "https://www.apple.com/ca/shop/refurbished/ipad"
+  },
+  {
+   "name": "eduStore",
+   "label": "Apple Education Store (CA)",
+   "url": "https://www.apple.com/ca_edu_93120/store"
+  },
+  {
+   "name": "appleStore",
+   "label": "Apple Store (CA)",
+   "url": "https://www.apple.com/ca/store"
+  },
+  {
+   "name": "bestBuy",
+   "label": "Check Best Buy Canada",
+   "url": "https://www.bestbuy.ca/en-ca/brand/apple"
+  },
+  {
+   "name": "homepod",
+   "label": "Shop HomePod (CA)",
+   "url": "https://www.apple.com/ca/homepod/"
+  },
+  {
+   "name": "pencil",
+   "label": "Real Apple Pencil",
+   "url": "https://www.apple.com/ca/apple-pencil/"
+  },
+  {
+   "name": "moft",
+   "label": "MOFT iPad Case",
+   "url": "https://www.moft.us/collections/ipad-cases"
+  }
+ ]
+}

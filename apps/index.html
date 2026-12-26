@@ -1,265 +1,237 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apps — Zac Finkelstein</title>
-<meta name="description" content="Mac and iPhone apps built by Zac Finkelstein — Brain, SupaBaseFolder, Roundtable, Notch, Glisse, Nod, and more.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apps · Zac Finkelstein</title>
+<meta name="description" content="Mac and iPhone apps I've made. Two are ready to download, four have open code, and the rest I'm still building.">
+<link rel="canonical" href="https://zacfinkelstein.ca/apps/">
+<meta name="author" content="Zac Finkelstein">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zacfinkelstein.ca/apps/">
+<meta property="og:site_name" content="Zac Finkelstein">
+<meta property="og:title" content="Apps · Zac Finkelstein">
+<meta property="og:description" content="Mac and iPhone apps I've made. Two are ready to download, four have open code, and the rest I'm still building.">
+<meta property="og:image" content="https://zacfinkelstein.ca/assets/og.png?v=20261116">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/site/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#f5f6f7;--card:#ffffff;--ink:#0a0a0a;--ink2:#4a4e57;--mute:#5a5f66;--line:#e3e5e8;--accent:#3a35ff;--ok:#1f9d55;--display:"Space Grotesk",-apple-system,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#17171e;--ink:#f3f3f8;--ink2:#b8b8c4;--mute:#828290;--line:#262631;--accent:#7572ff}}
+/* shared by every section: colours, type, buttons, cards */
+@font-face{font-family:"Space Grotesk";src:url(/assets/site/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
 *{box-sizing:border-box}
-html{touch-action:manipulation}
-body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-.wrap{max-width:980px;margin:0 auto;padding:26px 20px 72px}
-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
-.brand .mark{width:40px;height:40px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.15))}
-.brand h1{margin:0;font-family:var(--display);font-size:22px;letter-spacing:-.03em;font-weight:700}
-.brand small{display:block;font-size:12px;color:var(--mute);margin-top:-2px}
-.controls{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.back{font-size:12.5px;color:var(--mute);text-decoration:none;font-weight:500}
-.back:hover{color:var(--ink)}
-.seg{display:inline-flex;background:color-mix(in srgb,var(--ink) 6%,transparent);padding:3px;border-radius:11px;gap:2px}
-.seg button{border:0;background:none;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:8px;cursor:pointer}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.hero{background:linear-gradient(135deg,#111118,#231e54);color:#fff;border-radius:22px;padding:24px 26px;display:flex;align-items:center;gap:22px;margin-bottom:28px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:240px;height:240px;background:radial-gradient(circle,#3a35ff66,transparent 70%);pointer-events:none}
-.hero .hicon{width:76px;height:76px;flex:none;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
-.hero .tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#a5b4fc;font-weight:700}
-.hero h2{margin:2px 0 4px;font-family:var(--display);font-size:23px;letter-spacing:-.03em}
-.hero p{margin:0;color:#d4d4e0;font-size:13.5px;max-width:520px}
-.hero .act{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:7px 18px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none;white-space:nowrap}
-.btn.soft{background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent)}
-.btn.muted{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--mute);cursor:default}
-.btn.white{background:#fff;color:#0a0a0a}
-.sec{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 12px}
-.sec h3{margin:0;font-family:var(--display);font-size:17px;letter-spacing:-.02em}
-.sec span{font-size:12px;color:var(--mute)}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(410px,1fr));gap:12px;margin-bottom:28px}
-@media (max-width:640px){.list{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}.hero .act{margin-left:0;align-items:flex-start}}
-.app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px;transition:transform .15s,border-color .15s}
-.app:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
-.aicon{width:58px;height:58px;flex:none;filter:drop-shadow(0 5px 10px rgba(0,0,0,.14))}
-.info{min-width:0;flex:1}
-.info .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.info b{font-family:var(--display);font-size:15.5px;letter-spacing:-.02em}
-.ver{font-size:11px;color:var(--mute);background:color-mix(in srgb,var(--ink) 6%,transparent);padding:1px 6px;border-radius:6px;font-variant-numeric:tabular-nums}
-.ver.live{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);font-weight:600}
-.pill-tag{font-size:10.5px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:1px 7px;border-radius:999px;font-weight:600}
-.info p{margin:3px 0 0;font-size:12.5px;color:var(--ink2)}
-.info small{display:block;margin-top:4px;font-size:11.5px;color:var(--mute)}
-.right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.right small{font-size:10.5px;color:var(--mute)}
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);z-index:40;align-items:center;justify-content:center;padding:18px}
-.modal-bg.open{display:flex}
-.modal{background:var(--card);border:1px solid var(--line);border-radius:22px;max-width:470px;width:100%;padding:22px 24px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
-.mhd{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.mhd .aicon{width:54px;height:54px}
-.mhd h3{margin:0;font-family:var(--display);font-size:19px}
-.mhd small{color:var(--mute);font-size:12px}
-.mhd .x{margin-left:auto;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
-.steps{display:flex;flex-direction:column;gap:10px;margin:14px 0}
-.step{background:color-mix(in srgb,var(--ink) 3.5%,transparent);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px}
-.step b{display:block;margin-bottom:4px;font-size:12.5px}
-.cmd{display:flex;align-items:center;gap:8px;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:11.5px ui-monospace,Menlo,monospace}
-.cmd code{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cmd button{border:0;background:var(--accent);color:#fff;border-radius:6px;padding:3px 9px;font:inherit;font-size:11px;cursor:pointer}
-footer{margin-top:32px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-footer a{color:inherit}
-</style></head><body>
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h3{font-size:1.5rem;font-weight:650}
+button{font:inherit;color:inherit;cursor:pointer}
+.m{color:var(--mute)}
+@keyframes bob{to{margin-top:-4px}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+[hidden]{display:none!important}
+.fil{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.fil .m{font-variant-numeric:tabular-nums}
+.fil [aria-pressed=true] .m{color:inherit;opacity:.7}
+.fil [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
+.seg button,.fil button{transition:background .3s,color .3s,box-shadow .3s}
+a,.play{transition:opacity .2s}
+html[lang],html[lang] body{background:var(--bg)!important}
+@media(max-width:820px){
+  section{padding-top:60px}
+  body{padding-bottom:170px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+.wrap{display:block;max-width:920px;margin:0 auto;padding:0 20px}
+main{display:block;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:0}
+h2{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:650;text-align:center;margin-bottom:12px}
+.lead{text-wrap:balance;text-align:center;max-width:34em;margin:0 auto 24px;color:var(--mute)}
+.pill{display:inline-block;background:var(--accent);color:var(--on)!important;border-radius:99px;padding:12px 26px;font-weight:600}
+.proof{max-width:640px;margin:20px auto 0}
+.proof>summary{cursor:pointer;text-align:center;color:var(--accent);padding:10px}
+.nod,.desk{max-width:440px;margin:0 auto;align-items:center;text-align:center}
+.card button{border:0;border-radius:99px;background:var(--bg);padding:11px 30px;min-height:44px}
+.bud{fill:var(--accent);width:36px;height:36px}
+.bud.yes{animation:y .5s 2}
+.bud.no{animation:n .5s 2}
+@keyframes y{50%{transform:translateY(14px)}}
+@keyframes n{25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card h3{margin:0}
+.card p{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){
+  .bud{animation:none!important}
+}
+.wrap,header.top>div{max-width:920px}
+#about,#log{margin-left:auto;margin-right:auto;max-width:none}
+section{margin:0 0 88px;padding:0;margin-bottom:72px;scroll-margin-top:64px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 16px;align-items:stretch}
+.pair section{display:flex;flex-direction:column}
+.pair .card{flex:1;justify-content:center;width:100%;box-sizing:border-box;max-width:none}
+.pair .lead{min-height:3.2em}
+:root{--bg:light-dark(#fff,#0d0d0f);--soft:light-dark(#f5f5f7,#18181b);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#63636a,#a1a1a8);--line:light-dark(#dedee3,#2c2c31);--accent:light-dark(#4b48d1,#9a98ff);--on:light-dark(#fff,#111);--sans:"Space Grotesk",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;--wall:light-dark(#26253d,#d9d8f5);--floor:light-dark(#f1f0fb,#1d1c2b);--night:light-dark(#c9c6ea,#0a0912);--c1:light-dark(#4b48d1,#7f7cf5);--c2:light-dark(#c8553d,#d9694f);--ease:cubic-bezier(.22,1,.36,1);color-scheme:light}
+@media(max-width:759px){
+  .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none}
+  .grid::-webkit-scrollbar{display:none}
+  .grid .card{flex:0 0 84%;scroll-snap-align:start;box-sizing:border-box}
+}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.12)}}
+html[lang] body{color:var(--ink);font-family:var(--sans);position:relative;background:linear-gradient(180deg,#7c5cff14 0,#e86f9a0f 420px,#0000 900px,#0000 26%,#4f8df50d 38%,#0000 50%,#f08a3c0d 60%,#0000 71%,#2fb47c0a 82%,#0000 90%,#7c5cff12 100%) var(--bg)!important}
+.card{border-radius:22px;padding:22px;overflow:hidden;display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:var(--soft)}
+.fil button{border:1px solid var(--line);border-radius:9px;padding:5px 11px;font-size:14px;background:var(--bg);min-height:38px;flex:none;white-space:nowrap}
+.card[hidden]{display:none}
+@media(max-width:759px){
+  section{margin-bottom:56px}
+}
+/* dropdown arrows turn; buttons press in a little */
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .6em .12em .1em;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(-45deg);transition:transform .35s var(--ease)}
+details[open]:not(.closing)>summary::before{transform:translateY(-.12em) rotate(45deg)}
+button,.pill{transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s,border-color .25s}
+button:active,.pill:active{transform:scale(.96)}
+/* nav */
+.top div{max-width:1160px;margin:auto;padding:0 24px;height:54px;display:flex;align-items:center;gap:26px}
+.brand{font-weight:700;font-size:22px;letter-spacing:-.04em;color:var(--ink);margin-right:auto}
+.brand i{color:var(--accent);font-style:normal}
+.top a:not(.brand){color:var(--ink);font-size:15px}
+@media(max-width:820px){
+  .top div{gap:16px}
+  .top a:not(.brand){font-size:14px}
+}
+@media(max-width:380px){
+  .top div{gap:11px;padding:0 16px}
+  .top a:not(.brand){font-size:13px}
+}
+header.top>div{display:flex;align-items:center;gap:20px;max-width:920px;margin:0 auto;padding:10px 20px}
+header.top .brand{margin-right:auto}
+.pill.sm{padding:5px 14px;font-size:15px}
+header.top a:not(.brand){padding:10px 6px}
+header.top .pill.sm{background:none;color:var(--accent)!important;padding:10px 6px;font-size:inherit}
+header.top{display:block!important;position:sticky;top:0;z-index:9;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);background:color-mix(in srgb,var(--bg) 70%,transparent)!important}
+/* apps */
+.intro{text-align:center;padding:44px 0 8px;margin-bottom:28px}
+.intro h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:650;letter-spacing:-.04em;line-height:1.04;margin:0 auto 12px}
+.intro .lead{margin-bottom:0}
+.name{display:flex;align-items:center;gap:14px}
+.ico{display:block;filter:drop-shadow(0 3px 6px #0002)}
+h2:has(+.get){margin-bottom:22px}
+.get{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.get .card{gap:12px}
+.get .shot{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px}
+.card details{width:100%}
+.card summary{color:var(--accent);padding:10px 0;min-height:44px}
+.cmd{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px;margin:4px 0 8px;width:100%}
+.cmd code{font:13px/1.5 var(--mono);flex:1;min-width:0;overflow-wrap:anywhere}
+.cmd button{background:var(--soft);padding:8px 16px;flex:none}
+.card .cmd+p,.card details p{font-size:15px}
+.home{display:grid;grid-template-columns:repeat(6,1fr);gap:18px 8px;max-width:680px;margin:0 auto}
+.home button{border:0;background:none;padding:8px 0;border-radius:16px;font-size:13.5px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.home button[aria-pressed=true]{background:#4b48d114;font-weight:600}
+.home .ico{width:62px;height:62px}
+#what{max-width:640px;margin:20px auto 0;align-items:center;text-align:center}
+@media(max-width:759px){.home{grid-template-columns:repeat(4,1fr);gap:10px 0}.home button{font-size:12px}}
+/* footer */
+footer{margin-top:72px;border-top:1px solid var(--line);padding:40px 20px 44px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+footer .bud{width:48px;height:48px}
+footer p{font-size:1.7rem;font-weight:650;letter-spacing:-.04em;line-height:1}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;max-width:760px;font-size:16px}
+footer nav a{padding:10px 4px}
+@media(max-width:759px){
+  footer{margin-top:56px;padding:28px 16px 30px;gap:10px}
+  footer .bud{width:40px;height:40px}
+  footer nav{display:grid;grid-template-columns:repeat(4,auto);gap:0 18px;font-size:15px}
+}
+</style>
+</head><body>
+<header class="top"><div><a class="brand" href="/">Zac<i>.</i></a><a href="/#raised" data-b="text:home.menu.work">Work</a><a href="/#log" data-b="text:home.menu.log">Log</a><a class="pill sm" href="#contact" data-b="text:home.menu.contact">Say hi</a></div></header>
 <div class="wrap">
-  <header>
-    <a class="brand" href="/">
-      <div class="mark" id="zmark"></div>
-      <div><h1>Zac's Apps</h1><small id="sub">Mac apps + Mac-paired companions</small></div>
-    </a>
-    <div class="controls">
-      <a class="back" href="/">← zacfinkelstein.ca</a>
-      <div class="seg" id="seg">
-        <button data-p="mac" class="on">Mac Apps</button>
-        <button data-p="phone">iPhone Apps</button>
-      </div>
-    </div>
-  </header>
-
-  <div class="hero" id="hero"></div>
-
-  <div class="sec"><h3 id="sec-title">Mac Apps & Companions</h3><span id="sec-count"></span></div>
-  <div class="list" id="apps"></div>
-
-  <footer>
-    <span>Versions & downloads auto-sync from <a href="https://github.com/zacfink" target="_blank" rel="noopener">github.com/zacfink</a><span id="sync-status"></span></span>
-    <span><a href="/apple/">Apple picks</a> · <a href="/">zacfinkelstein.ca</a></span>
-  </footer>
-</div>
-
-<div class="modal-bg" id="mbg"><div class="modal" id="modal"></div></div>
-
+<main id="top">
+<section class="intro"><h1 data-b="text:apps.heading">Apps I've made.</h1><p class="lead" data-b="text:apps.lead">Two are ready to download, four have open code, and the rest I'm still building.</p></section>
+<section id="get"><h2 data-b="text:apps.readyHeading">Ready to use.</h2><div class="get" data-list="apps.ready">
+<article class="card"><div class="name"><img class="ico" data-b="src:icon" src="/assets/icons/brain.png" alt="" width="64" height="64"><h3 data-b="text:title">Brain</h3></div><p data-b="text:text">A plain-markdown second brain with tiles, nudges and daily briefs. It comes with a phone page you can add to your iPhone Home Screen.</p><a class="pill" href="https://github.com/zacfink/brain/releases/latest" data-b="text:linkLabel href:link">Get Brain</a><details><summary data-b="text:commandLabel">Install with Homebrew</summary><div class="cmd"><code data-b="text:command">brew tap zacfink/tap && brew trust zacfink/tap && brew install brain</code><button>Copy</button></div><p data-b="text:note">Set it up on your Mac first. Then open your repo's mobile page in Safari on your iPhone and choose Share, Add to Home Screen.</p></details><img class="shot" data-b="src:image alt:imageAlt" src="/assets/brain-front-page.png" alt="Brain screenshot" loading="lazy"></article>
+<article class="card"><div class="name"><img class="ico" data-b="src:icon" src="/assets/icons/supa.png" alt="" width="64" height="64"><h3 data-b="text:title">SupaBaseFolder</h3></div><p data-b="text:text">Keeps your Supabase tables as live spreadsheet and JSON files in Finder, syncing both ways. For Apple Silicon Macs.</p><a class="pill" href="https://github.com/zacfink/SupaBaseFolder/releases/latest/download/SupaBaseFolder.zip" data-b="text:linkLabel href:link">Download for Mac</a><details><summary data-b="text:commandLabel">Install with Homebrew</summary><div class="cmd"><code data-b="text:command">brew tap zacfink/tap && brew trust zacfink/tap && brew install --cask supabasefolder</code><button>Copy</button></div><p data-b="text:note">If your Mac warns you the first time you open it, go to System Settings, Privacy &amp; Security, and choose Open Anyway.</p></details><img class="shot" data-b="src:image alt:imageAlt" src="/assets/supabasefolder-table.png" alt="SupaBaseFolder screenshot" loading="lazy"></article>
+</div></section>
+<section id="code"><h2 data-b="text:apps.codeHeading">Build it yourself.</h2><p class="lead" data-b="text:apps.codeLead">No download yet, but the code is all there.</p><div class="get" data-list="apps.code">
+<article class="card"><div class="name"><img class="ico" data-b="src:icon" src="/assets/icons/desk.png" alt="" width="52" height="52"><h3 data-b="text:title">Screen Intelligence</h3></div><p data-b="text:text">Tell your Mac what to do in plain English. It reads the screen, clicks and types, and asks before anything risky.</p><a href="https://github.com/zacfink/screen-intelligence" data-b="text:linkLabel href:link">See the code</a><details><summary data-b="text:commandLabel">Get it with one line</summary><div class="cmd"><code data-b="text:command">git clone https://github.com/zacfink/screen-intelligence.git</code><button>Copy</button></div></details></article>
+<article class="card"><div class="name"><img class="ico" data-b="src:icon" src="/assets/icons/nod.png" alt="" width="52" height="52"><h3 data-b="text:title">Nod</h3></div><p data-b="text:text">Answer Claude's yes or no questions through AirPods with a nod or a shake.</p><a href="https://github.com/zacfink/nod" data-b="text:linkLabel href:link">See the code</a><details><summary data-b="text:commandLabel">Get it with one line</summary><div class="cmd"><code data-b="text:command">git clone https://github.com/zacfink/nod.git</code><button>Copy</button></div></details></article>
+<article class="card"><div class="name"><img class="ico" data-b="src:icon" src="/assets/icons/notch.png" alt="" width="52" height="52"><h3 data-b="text:title">Notch</h3></div><p data-b="text:text">Dynamic Island for MacBook, with a Brain tab and live Claude activity. My version of Boring Notch.</p><a href="https://github.com/zacfink/boring.notch" data-b="text:linkLabel href:link">See the code</a><details><summary data-b="text:commandLabel">Get it with one line</summary><div class="cmd"><code data-b="text:command">git clone https://github.com/zacfink/boring.notch.git</code><button>Copy</button></div></details></article>
+<article class="card"><div class="name"><img class="ico" data-b="src:icon" src="/assets/icons/glisse.png" alt="" width="52" height="52"><h3 data-b="text:title">Glisse</h3></div><p data-b="text:text">A tap from the trackpad when Claude finishes a turn. My version of Glissé.</p><a href="https://github.com/zacfink/glisse" data-b="text:linkLabel href:link">See the code</a><details><summary data-b="text:commandLabel">Get it with one line</summary><div class="cmd"><code data-b="text:command">git clone https://github.com/zacfink/glisse.git</code><button>Copy</button></div></details></article>
+</div></section>
+<section id="soon"><h2 data-b="text:apps.buildingHeading">Still building.</h2><p class="lead" data-b="text:apps.buildingLead">Still in testing. Tap one to see what it does.</p><div class="home" role="group" aria-label="Apps I'm still building"></div><div class="card" id="what" aria-live="polite"></div></section>
+</main></div>
+<footer id="contact"><svg class="bud peek" viewBox="-.5 -.5 1 1" aria-hidden="true"><circle r=".45"/><g fill="#fff"><circle cx="-.15" cy="-.03" r=".09"/><circle cx=".15" cy="-.03" r=".09"/></g></svg><p data-b="text:contact.heading">Let's talk.</p><nav aria-label="Contact" data-list="contact.links"><a href="mailto:zacfinkelstein@gmail.com" data-b="text:label href:link">Email me</a><a href="https://github.com/zacfink" data-b="text:label href:link">GitHub</a><a href="https://www.linkedin.com/in/zacfinkelstein" data-b="text:label href:link">LinkedIn</a><a href="https://www.instagram.com/zac.finkelstein/" data-b="text:label href:link">Instagram</a><a href="https://x.com/zacfinkelstein" data-b="text:label href:link">X</a><a href="/assets/resume.pdf" data-b="text:label href:link">Résumé</a><a href="/apps/" data-b="text:label href:link">Apps</a><a href="/apple/" data-b="text:label href:link">Apple picks</a></nav></footer>
 <script>
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const safeUrl = u => (typeof u === "string" && /^https?:\/\//i.test(u)) ? esc(u) : "";
-const APP_BG = {   // [top, bottom, optional middle]: what each app is about
-  brain:  ["#f49b24", "#f49b24"],              // Brain's own orange
-  supa:   ["#22a872", "#22a872"],              // Supabase green
-  notch:  ["#26262e", "#26262e"],              // the black notch
-  glisse: ["#9a9aa3", "#9a9aa3"],              // trackpad aluminium
-  nod:    ["#3a35ff", "#3a35ff"],              // indigo, like the yes/no prompt
-  desk:   ["#d6246e", "#d6246e"],              // screen pink
-  rt:     ["#2f7d58", "#2f7d58"],              // poker felt
-  scout:  ["#8f8bff", "#8f8bff"],   // rainbow
-  wall:   ["#2b9be8", "#2b9be8"],              // TV sky blue
-};
-// flat icons (one solid tone per shape, like Roundtable) whose background tells the app's story; Zac 2026-12-02
-const APP_ART = {"supa": "<rect width=\"100\" height=\"100\" fill=\"#0f4f34\"/><path d=\"M0 18 Q0 10 8 10 H36 Q42 10 45 16 L48 20 H100 V100 H0 Z\" fill=\"#177850\"/><path d=\"M0 36 Q0 28 8 28 H54 Q60 28 63 34 L66 38 H100 V100 H0 Z\" fill=\"#22a872\"/><path d=\"M0 58 Q0 50 8 50 H72 Q78 50 81 56 L84 60 H100 V100 H0 Z\" fill=\"#34c786\"/><text x=\"42\" y=\"54\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">S</text><circle cx=\"74.5\" cy=\"69.5\" r=\"6.3\" fill=\"#fff\"/>", "scout": "<defs><linearGradient id=\"sc__\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8f8bff\"/><stop offset=\".55\" stop-color=\"#ff7ad9\"/><stop offset=\"1\" stop-color=\"#ffb86b\"/></linearGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(#sc__)\"/><g fill=\"none\" stroke=\"#fff\" stroke-opacity=\".3\" stroke-width=\"3.2\"><circle cx=\"74.5\" cy=\"68.5\" r=\"17\"/><circle cx=\"74.5\" cy=\"68.5\" r=\"31\"/><circle cx=\"74.5\" cy=\"68.5\" r=\"45\"/><circle cx=\"74.5\" cy=\"68.5\" r=\"59\"/></g><text x=\"42\" y=\"53\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">S</text><circle cx=\"74.5\" cy=\"68.5\" r=\"6.3\" fill=\"#fff\"/>", "brain": "<rect width=\"100\" height=\"100\" fill=\"#f49b24\"/><g fill=\"#ffc363\"><rect x=\"6\" y=\"6\" width=\"27\" height=\"27\" rx=\"6\"/><rect x=\"37\" y=\"6\" width=\"57\" height=\"27\" rx=\"6\"/><rect x=\"6\" y=\"37\" width=\"27\" height=\"57\" rx=\"6\"/><rect x=\"37\" y=\"37\" width=\"27\" height=\"27\" rx=\"6\"/><rect x=\"68\" y=\"37\" width=\"26\" height=\"27\" rx=\"6\"/><rect x=\"37\" y=\"68\" width=\"27\" height=\"26\" rx=\"6\"/></g><rect x=\"68\" y=\"68\" width=\"26\" height=\"26\" rx=\"6\" fill=\"#2f855a\"/><text x=\"42\" y=\"53\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"60\" font-weight=\"700\" font-family=\"Georgia,serif\" fill=\"#fff\">B</text><circle cx=\"81\" cy=\"81\" r=\"5.5\" fill=\"#fff\"/>", "notch": "<rect width=\"100\" height=\"100\" fill=\"#26262e\"/><rect x=\"22\" y=\"-12\" width=\"56\" height=\"26\" rx=\"13\" fill=\"#000\"/><circle cx=\"68\" cy=\"5\" r=\"3.2\" fill=\"#30d158\"/><text x=\"42\" y=\"57\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">N</text><circle cx=\"74.5\" cy=\"72\" r=\"6.3\" fill=\"#fff\"/>", "nod": "<rect width=\"100\" height=\"100\" fill=\"#3a35ff\"/><circle cx=\"74.5\" cy=\"35\" r=\"6.3\" fill=\"#5752ff\"/><circle cx=\"74.5\" cy=\"46\" r=\"6.3\" fill=\"#7470ff\"/><circle cx=\"74.5\" cy=\"57\" r=\"6.3\" fill=\"#9a97ff\"/><text x=\"42\" y=\"53\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">N</text><circle cx=\"74.5\" cy=\"68.5\" r=\"6.3\" fill=\"#fff\"/>", "desk": "<rect width=\"100\" height=\"100\" fill=\"#d6246e\"/><rect x=\"8\" y=\"10\" width=\"84\" height=\"80\" rx=\"8\" fill=\"#e8467f\"/><rect x=\"8\" y=\"10\" width=\"84\" height=\"11\" rx=\"4\" fill=\"#f06b95\"/><circle cx=\"74.5\" cy=\"68.5\" r=\"14\" fill=\"#f06b95\"/><g stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M74.5 46v8M74.5 83v8M52 68.5h8M89 68.5h8\"/></g><text x=\"40\" y=\"55\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">D</text><circle cx=\"74.5\" cy=\"68.5\" r=\"6.3\" fill=\"#fff\"/>", "rt": "<rect width=\"100\" height=\"100\" fill=\"#0b0c0e\"/><ellipse cx=\"10.8\" cy=\"48.8\" rx=\"62.9\" ry=\"57.1\" fill=\"#d97757\"/><ellipse cx=\"80\" cy=\"29.6\" rx=\"51.3\" ry=\"46.3\" fill=\"#4f7cff\"/><ellipse cx=\"70\" cy=\"81.3\" rx=\"50.4\" ry=\"45\" fill=\"#10a37f\"/><text x=\"42\" y=\"53\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#f2f3f5\">R</text><circle cx=\"71.8\" cy=\"69.4\" r=\"5.1\" fill=\"#e3e5e8\"/><circle cx=\"80.1\" cy=\"61.1\" r=\"4.3\" fill=\"#e3e5e8\"/><circle cx=\"80\" cy=\"70.3\" r=\"3.8\" fill=\"#e3e5e8\"/>", "wall": "<rect width=\"100\" height=\"100\" fill=\"#0b558c\"/><rect x=\"7\" y=\"9\" width=\"86\" height=\"65\" rx=\"9\" fill=\"#147cc4\"/><path d=\"M39 82 L16 9 H84 L61 82 Z\" fill=\"#0ea5e9\"/><path d=\"M45 82 L29 9 H71 L55 82 Z\" fill=\"#38bdf8\"/><rect x=\"33\" y=\"82\" width=\"34\" height=\"9\" rx=\"4.5\" fill=\"#07375c\"/><circle cx=\"61.5\" cy=\"86.5\" r=\"1.6\" fill=\"#7dd3fc\"/><text x=\"41\" y=\"48.5\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"58\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">W</text><circle cx=\"80.5\" cy=\"63.5\" r=\"5.8\" fill=\"#fff\"/>", "glisse": "<defs><filter id=\"tp__\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\"><feDropShadow dx=\"1.2\" dy=\"2.4\" stdDeviation=\"1.6\" flood-color=\"#000\" flood-opacity=\".25\"/></filter></defs><rect width=\"100\" height=\"100\" fill=\"#c9cad0\"/><rect x=\"7\" y=\"7\" width=\"86\" height=\"86\" rx=\"12\" fill=\"#d6d7dc\"/><g filter=\"url(#tp__)\"><text x=\"42\" y=\"53\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">G</text><circle cx=\"74.5\" cy=\"68.5\" r=\"6.3\" fill=\"#fff\"/><g transform=\"translate(-44 -42) rotate(-38 74.5 68.5)\"><path d=\"M59.5 63 h30 l1.6 1.38l-1.6 1.38l1.6 1.38l-1.6 1.38l1.6 1.38l-1.6 1.38l1.6 1.38l-1.6 1.38 h-30 l-1.6 -1.38l1.6 -1.38l-1.6 -1.38l1.6 -1.38l-1.6 -1.38l1.6 -1.38l-1.6 -1.38l1.6 -1.38 z\" fill=\"#efe2bd\"/></g></g>", "ardesk": "<rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" rx=\"0\" fill=\"#0b3b3a\"/><rect x=\"17\" y=\"9\" width=\"66\" height=\"34\" rx=\"6\" fill=\"#2fb7a3\"/><rect x=\"12\" y=\"55\" width=\"30\" height=\"46\" rx=\"5\" fill=\"#14605b\" transform=\"rotate(-14 27 78)\"/><rect x=\"58\" y=\"55\" width=\"30\" height=\"46\" rx=\"5\" fill=\"#14605b\" transform=\"rotate(14 73 78)\"/><rect x=\"33\" y=\"52\" width=\"34\" height=\"52\" rx=\"5\" fill=\"#1c7f77\"/><text x=\"42.5\" y=\"54\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">A</text><circle cx=\"75.5\" cy=\"69.5\" r=\"6.3\" fill=\"#fff\"/>", "dispatch": "<rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" rx=\"0\" fill=\"#17171c\"/><path d=\"M-5 20 C35 20 65 82 105 82\" fill=\"none\" stroke=\"#2f9e6e\" stroke-width=\"15\"/><path d=\"M-5 82 C35 82 65 20 105 20\" fill=\"none\" stroke=\"#7c5cff\" stroke-width=\"15\"/><path d=\"M-5 51 H105\" fill=\"none\" stroke=\"#e8962e\" stroke-width=\"15\"/><text x=\"41\" y=\"54\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">D</text><circle cx=\"76\" cy=\"69.5\" r=\"6.3\" fill=\"#fff\"/>", "playroom": "<rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" rx=\"0\" fill=\"#17171c\"/><rect x=\"6\" y=\"8\" width=\"38\" height=\"24\" rx=\"6\" fill=\"#8f7bff\"/><rect x=\"52\" y=\"6\" width=\"42\" height=\"20\" rx=\"6\" fill=\"#ff5fb8\"/><rect x=\"58\" y=\"33\" width=\"36\" height=\"30\" rx=\"6\" fill=\"#ff9f4a\"/><rect x=\"6\" y=\"40\" width=\"30\" height=\"30\" rx=\"6\" fill=\"#3aa0ff\"/><rect x=\"6\" y=\"77\" width=\"46\" height=\"17\" rx=\"6\" fill=\"#ffc53d\"/><rect x=\"60\" y=\"72\" width=\"34\" height=\"22\" rx=\"6\" fill=\"#2fae74\"/><text x=\"41\" y=\"54\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">P</text><circle cx=\"74.5\" cy=\"69.5\" r=\"6.3\" fill=\"#fff\"/>", "set": "<rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" rx=\"0\" fill=\"#121214\"/><circle cx=\"14\" cy=\"24\" r=\"44\" fill=\"#ff8a1f\"/><circle cx=\"14\" cy=\"24\" r=\"27\" fill=\"#d96a08\"/><circle cx=\"14\" cy=\"24\" r=\"10\" fill=\"#121214\"/><circle cx=\"88\" cy=\"80\" r=\"44\" fill=\"#e5383b\"/><circle cx=\"88\" cy=\"80\" r=\"27\" fill=\"#b3202a\"/><circle cx=\"88\" cy=\"80\" r=\"10\" fill=\"#121214\"/><text x=\"42.5\" y=\"54\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">S</text><circle cx=\"74\" cy=\"69.5\" r=\"6.3\" fill=\"#fff\"/>", "themer": "<rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" rx=\"0\" fill=\"#3a35ff\"/><path d=\"M74.5 50 C84 50 82 38 80 30 C77 16 98 8 102 24 L110 60 L104 110 H40 C28 110 30 92 44 90 C54 88 55 80 55 70 C55 58 64 50 74.5 50 Z\" fill=\"#ff8a3d\"/><circle cx=\"58\" cy=\"14\" r=\"9\" fill=\"#ff8a3d\"/><circle cx=\"16\" cy=\"90\" r=\"8\" fill=\"#ff8a3d\"/><text x=\"38\" y=\"54\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">T</text><circle cx=\"74.5\" cy=\"69.5\" r=\"6.3\" fill=\"#fff\"/>", "cstatus": "<rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" rx=\"0\" fill=\"#e9e9ee\"/><rect x=\"0\" y=\"0\" width=\"100\" height=\"80\" rx=\"0\" fill=\"#303036\"/><rect x=\"8\" y=\"14\" width=\"118\" height=\"54\" rx=\"27\" fill=\"#6155f5\"/><path d=\"M35 14 H52 V68 H35 A27 27 0 0 1 35 14 Z\" fill=\"#938dff\"/><g transform=\"translate(6 -13)\"><text x=\"46\" y=\"54\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">C</text><circle cx=\"79\" cy=\"69.5\" r=\"6.3\" fill=\"#fff\"/></g><rect x=\"8\" y=\"87\" width=\"34\" height=\"6\" rx=\"3\" fill=\"#b9b9c4\"/><rect x=\"48\" y=\"87\" width=\"20\" height=\"6\" rx=\"3\" fill=\"#b9b9c4\"/>", "wb": "<rect x=\"0\" y=\"0\" width=\"100\" height=\"100\" rx=\"0\" fill=\"#ff4fb6\"/><path d=\"M-6 30 C14 -6 34 2 26 30 C18 60 40 66 54 34 C64 10 84 12 76 42 C68 74 86 82 108 56\" fill=\"none\" stroke=\"#c81f83\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M-4 88 H58\" stroke=\"#c81f83\" stroke-width=\"13\" stroke-linecap=\"round\"/><text x=\"41\" y=\"54\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"64\" font-weight=\"700\" font-family=\"Space Grotesk\" fill=\"#fff\">W</text><circle cx=\"82\" cy=\"69.5\" r=\"6.3\" fill=\"#fff\"/>"};
-function iconSvg({letter, dot, bg1="#ffffff", bg2="#f3f3f8", ink="#3a35ff", serif=false, dark=false, xOff=-6, dotX=74.5, dotY=68.5, dotR=6.3, multi=false, mid, id}) {
-  // each app has its own background; the letter and dot(s) are always white, so two apps can share a letter
-  const key = id.replace(/^[a-z]+-/, "").replace(/-m$/, "");
-  if (APP_ART[key]) return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c-${id}"><rect width="100" height="100" rx="22.5"/></clipPath></defs><g clip-path="url(#c-${id})">${APP_ART[key].replaceAll("__", "-" + id)}</g></svg>`;
-  if (APP_BG[key]) { [bg1, bg2, mid] = APP_BG[key]; ink = "#ffffff"; dot = "#ffffff"; }
-  const fam = serif ? 'Georgia,"New York",serif' : '"Space Grotesk",-apple-system,sans-serif';
-  const dotEl = multi
-    ? `<circle cx="71.5" cy="69.5" r="4.9" fill="#fff"/><circle cx="79.8" cy="61.2" r="4.1" fill="#fff"/><circle cx="79.8" cy="70.5" r="3.6" fill="#fff"/>`
-    : `<circle cx="${dotX}" cy="${dotY}" r="${dotR}" fill="${dot}"/>`;
-  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="g-${id}" x1="0" y1="0" x2="${mid?1:0}" y2="1"><stop offset="0%" stop-color="${bg1}"/>${mid?`<stop offset="55%" stop-color="${mid}"/>`:""}<stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
-    <rect x="1" y="1" width="98" height="98" rx="22.5" fill="url(#g-${id})" stroke="${dark?'rgba(255,255,255,.12)':'rgba(0,0,0,.07)'}" stroke-width="1"/>
-    <text x="${50+xOff}" y="53" text-anchor="middle" dominant-baseline="central" font-size="${serif?60:64}" font-weight="700" font-family='${fam}' fill="${ink}">${letter}</text>
-    ${dotEl}
-  </svg>`;
+/* shared helpers. Sections talk through send() and on(), so one can break or be removed without taking the others down */
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)');
+/* anything that changes the page's height goes through grow(): it plays the change from the old height to the new one,
+   so what's below slides instead of jumping. Plain height animation, because Safari can't do it from CSS alone.
+   keep: an element that stays put on screen meanwhile (the "Show less" button, so the page rolls up above it) */
+const EASE='cubic-bezier(.22,1,.36,1)';
+const grow=(el,change,{keep,to}={})=>{const from=el.getBoundingClientRect().height,y=keep?.getBoundingClientRect().top;el._grow?.cancel();change();if(calm.matches)return Promise.resolve();
+  const end=to?.()??el.getBoundingClientRect().height,d=Math.abs(end-from);if(d<1)return Promise.resolve();
+  el.style.overflow='clip';const a=el._grow=el.animate({height:[from+'px',end+'px']},{duration:Math.min(620,300+d*.35),easing:EASE});
+  if(keep){const hold=()=>{if(el._grow!==a)return;const off=keep.getBoundingClientRect().top-y;if(Math.abs(off)>.5)scrollBy({top:off,behavior:'instant'});if(a.playState==='running')requestAnimationFrame(hold)};hold()}
+  return a.finished.then(()=>{el._grow=null;el.style.overflow='';return true},()=>false)};
+const fadeIn=els=>calm.matches||[...els].forEach((x,i)=>x.animate({opacity:[0,1],transform:['translateY(8px)','none']},{duration:380,delay:Math.min(i,6)*25,easing:EASE,fill:'backwards'}));
+/* dropdowns. In a group (name="…"), opening one closes the other at the same pace */
+document.querySelectorAll('details[name]').forEach(d=>{d.dataset.group=d.getAttribute('name');d.removeAttribute('name')});
+const toggle=(d,open,keep)=>{if(open===(d.open&&!d.classList.contains('closing')))return;const bar=d.querySelector('summary');
+  if(open)grow(d,()=>{d.classList.remove('closing');d.open=true});
+  else grow(d,()=>d.classList.add('closing'),{keep,to:()=>{d.open=false;const h=d.getBoundingClientRect().height;d.open=true;return h}}).then(done=>{if(done!==false){d.classList.remove('closing');d.open=false}});
+  if(open)fadeIn([...d.children].filter(x=>x!==bar))};
+document.addEventListener('click',e=>{const bar=e.target.closest?.('summary'),d=bar?.parentElement;if(!d||d.tagName!=='DETAILS')return;e.preventDefault();const open=!d.open||d.classList.contains('closing');
+  if(open&&d.dataset.group)document.querySelectorAll(`details[data-group="${d.dataset.group}"][open]`).forEach(x=>x!==d&&toggle(x,false,bar));toggle(d,open)});
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+/* ---- words and links from the backend ----
+   data-b="text:home.hero.text href:home.hero.link" fills an element from that field. data-list="setup.prompts" repeats its children, one per item;
+   inside it the names are the item's own. A blank field hides its element, a missing one keeps the copy typed here.
+   Text can hold **bold** and [a link](https://…). Never put markup from the backend on the page without esc() or rich(). */
+const ROOT='/',DB={url:"https://pstkmidnowzkfwinktqn.supabase.co",key:"sb_publishable_QgpbTzYlJd4J4s9VvQAkjA_SYr5IJfH"};
+const link=v=>{const u=String(v??'').trim();return /^(https?:|mailto:|#)/i.test(u)?u:/^[\w-]+\/[\w./-]*$/.test(u)?ROOT+u:''};
+const rich=v=>esc(v).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>link(u)?`<a href="${link(u)}">${t}</a>`:t);
+const at=(o,path)=>path.split('.').reduce((x,k)=>x?.[k],o);
+const bits=el=>el.dataset.b.split(' ').map(x=>{const i=x.indexOf(':');return [x.slice(0,i),x.slice(i+1)]});
+const inside=(root,sel)=>[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)].filter(x=>{const l=x.parentElement?.closest('[data-list]');return !l||l===root.parentElement||!root.contains(l)});
+const fill=(root,data,fresh)=>{
+  inside(root,'[data-b]').forEach(el=>{let hide=false,set=false;bits(el).forEach(([to,path])=>{let v=at(data,path);if(v==null&&fresh)v='';if(v==null||typeof v==='object')return;v=String(v).trim();set=true;
+    if(to==='text'){if(v){if(el.dataset.was!==v){el.innerHTML=rich(v);el.dataset.was=v}}else hide=true}
+    else if(to==='href'||to==='src'){const u=link(v);if(u)el.setAttribute(to,u);else hide=true}
+    else if(to==='alt'||to.startsWith('data-'))el.setAttribute(to,v)});if(set)el.hidden=hide});
+  inside(root,'[data-list]').forEach(box=>{const items=at(data,box.dataset.list);if(!Array.isArray(items)||!items.length)return;
+    const kids=box._kids??=[...box.children],key=el=>{const t=inside(el,'[data-b]').find(x=>bits(x)[0][0]==='text');return [t?.textContent.trim(),bits(t)[0][1]]};kids.forEach(k=>k._key??=key(k)[0]);const name=key(kids[0])[1];
+    box.replaceChildren(...items.filter(x=>x&&typeof x==='object').map(x=>{let k=kids.find(k=>k._key===String(x[name]).trim()),fresh=!k;if(!k){k=kids[0].cloneNode(true);k.querySelectorAll('[data-own]').forEach(o=>o.remove());k.removeAttribute('open')}fill(k,x,fresh);k.querySelectorAll('[data-own]').forEach(o=>o.style.display=x.image?'none':'');return k}))})};
+const send=(name,detail)=>document.dispatchEvent(new CustomEvent(name,{detail}));
+const on=(name,fn)=>document.addEventListener(name,e=>{try{fn(e.detail)}catch(x){console.warn('Kept the built-in copy:',name,x)}});
+</script>
+<script>
+/* apps */
+{
+let SOON=[];const what=x=>`<h3>${esc(x.title)}</h3><p>${rich(x.text)}</p><span class="m">${esc(x.where||'')}</span>`;
+const home=d=>{const L=(d?.building||[]).filter(x=>x?.title);if(!L.length)return;SOON=L;$('.home').innerHTML=L.map((x,i)=>`<button data-i="${i}" aria-pressed="${!i}"><img class="ico" src="${link(x.icon)}" alt="" width="62" height="62">${esc(x.title)}</button>`).join('');$('#what').innerHTML=what(L[0])};
+home({"heading": "Apps I've made.", "lead": "Two are ready to download, four have open code, and the rest I'm still building.", "readyHeading": "Ready to use.", "codeHeading": "Build it yourself.", "codeLead": "No download yet, but the code is all there.", "buildingHeading": "Still building.", "buildingLead": "Still in testing. Tap one to see what it does.", "ready": [{"icon": "assets/icons/brain.png", "title": "Brain", "text": "A plain-markdown second brain with tiles, nudges and daily briefs. It comes with a phone page you can add to your iPhone Home Screen.", "linkLabel": "Get Brain", "link": "https://github.com/zacfink/brain/releases/latest", "commandLabel": "Install with Homebrew", "command": "brew tap zacfink/tap && brew trust zacfink/tap && brew install brain", "note": "Set it up on your Mac first. Then open your repo's mobile page in Safari on your iPhone and choose Share, Add to Home Screen.", "image": "assets/brain-front-page.png", "imageAlt": "Brain screenshot"}, {"icon": "assets/icons/supa.png", "title": "SupaBaseFolder", "text": "Keeps your Supabase tables as live spreadsheet and JSON files in Finder, syncing both ways. For Apple Silicon Macs.", "linkLabel": "Download for Mac", "link": "https://github.com/zacfink/SupaBaseFolder/releases/latest/download/SupaBaseFolder.zip", "commandLabel": "Install with Homebrew", "command": "brew tap zacfink/tap && brew trust zacfink/tap && brew install --cask supabasefolder", "note": "If your Mac warns you the first time you open it, go to System Settings, Privacy & Security, and choose Open Anyway.", "image": "assets/supabasefolder-table.png", "imageAlt": "SupaBaseFolder screenshot"}], "code": [{"icon": "assets/icons/desk.png", "title": "Screen Intelligence", "text": "Tell your Mac what to do in plain English. It reads the screen, clicks and types, and asks before anything risky.", "linkLabel": "See the code", "link": "https://github.com/zacfink/screen-intelligence", "commandLabel": "Get it with one line", "command": "git clone https://github.com/zacfink/screen-intelligence.git"}, {"icon": "assets/icons/nod.png", "title": "Nod", "text": "Answer Claude's yes or no questions through AirPods with a nod or a shake.", "linkLabel": "See the code", "link": "https://github.com/zacfink/nod", "commandLabel": "Get it with one line", "command": "git clone https://github.com/zacfink/nod.git"}, {"icon": "assets/icons/notch.png", "title": "Notch", "text": "Dynamic Island for MacBook, with a Brain tab and live Claude activity. My version of Boring Notch.", "linkLabel": "See the code", "link": "https://github.com/zacfink/boring.notch", "commandLabel": "Get it with one line", "command": "git clone https://github.com/zacfink/boring.notch.git"}, {"icon": "assets/icons/glisse.png", "title": "Glisse", "text": "A tap from the trackpad when Claude finishes a turn. My version of Glissé.", "linkLabel": "See the code", "link": "https://github.com/zacfink/glisse", "commandLabel": "Get it with one line", "command": "git clone https://github.com/zacfink/glisse.git"}], "building": [{"title": "Roundtable", "icon": "assets/icons/rt.png", "where": "Mac and iPhone", "text": "A group chat with several AI models at once: breakout tables, live source checks and debates."}, {"title": "Dispatch", "icon": "assets/icons/dispatch.png", "where": "Mac", "text": "One box for any question. A tiny on-device model picks who answers: a Mac tool, a private local model, or a bigger one in the cloud."}, {"title": "Scout", "icon": "assets/icons/scout.png", "where": "iPhone, needs a Mac", "text": "Hold to talk to Claude on your Mac. Anything that sends or changes something waits for \"Do it\"."}, {"title": "AR Desk", "icon": "assets/icons/ardesk.png", "where": "iPhone, needs a Mac", "text": "Pins floating screens to playing cards on your real desk. The Mac app picks what each card shows."}, {"title": "Whiteboard", "icon": "assets/icons/wb.png", "where": "Mac", "text": "Floating white windows Claude draws live diagrams in. Draw back with the pink pen and Claude reads it."}, {"title": "Claude Status", "icon": "assets/icons/cstatus.png", "where": "Mac", "text": "A menu bar badge showing what Claude Code is doing right now, filling up as the steps go by."}, {"title": "Wall", "icon": "assets/icons/wall.png", "where": "Apple TV, needs a Mac", "text": "Living clock faces, a pet creature, deadlines and leave-for-class alerts on the TV."}, {"title": "Copilot", "icon": "assets/icons/copilot.png", "where": "iPhone and CarPlay", "text": "A driving companion: For you, Next up and Drives, with far fewer taps."}, {"title": "Set", "icon": "assets/icons/set.png", "where": "Mac", "text": "A two-deck DJ app played on the trackpad. Hold a key and each finger becomes a fader, filter or pad."}, {"title": "Themer", "icon": "assets/icons/themer.png", "where": "Mac and iPhone", "text": "A themed browser where tabs are blobs, and search pulls in open tabs, Brain notes and quick answers."}, {"title": "Playroom", "icon": "assets/icons/playroom.png", "where": "Mac", "text": "A sandbox that collects UI pieces from every project onto shelves you can poke at."}]});on('content',d=>home(d.apps));
+$('.home').onclick=e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;document.querySelectorAll('.home button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const w=$('#what');grow(w,()=>w.innerHTML=what(SOON[b.dataset.i]));fadeIn(w.children)};
+document.addEventListener('click',e=>{const b=e.target.closest?.('.cmd button');if(b)navigator.clipboard?.writeText(b.previousElementSibling.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)},()=>{})});
 }
-
-const APPS = {
-  mac: [
-    {id:"brain", repo:"brain", name:"Brain", ver:"v1.0.0", companion:"Mac + iPhone", desc:"Plain-markdown second brain with tiles, nudges, daily briefs, and a phone web app.", note:"Open source · auto-checks GitHub Releases", size:"macOS · GitHub Release", url:"https://github.com/zacfink/brain/releases/latest", cmd:"brew tap zacfink/tap && brew trust zacfink/tap && brew install brain", pair:"Set up on Mac first, then add the synced mobile page to your iPhone Home Screen.", icon:{letter:"B", dot:"#2f855a", bg1:"#ffc363", bg2:"#f49b24", ink:"#1a1204", serif:true, xOff:-6.5, dotX:75}},
-    {id:"supa", repo:"SupaBaseFolder", name:"SupaBaseFolder", ver:"v1.1.0", desc:"Keep Supabase tables live as .xlsx and .json files right in Finder, syncing both ways.", note:"Direct .zip download or Homebrew · Apple Silicon", size:"macOS · .zip", url:"https://github.com/zacfink/SupaBaseFolder/releases/latest", cmd:"brew tap zacfink/tap && brew trust zacfink/tap && brew install --cask supabasefolder", icon:{letter:"S", dot:"#3ecf8e", xOff:-5.5, dotX:74}},
-    {id:"notch", repo:"boring.notch", name:"Notch", ver:"source", desc:"Dynamic Island for MacBook with a Brain tab, top nudge, and live Claude activity.", note:"Public fork · build with Xcode", size:"macOS · Swift", url:"https://github.com/zacfink/boring.notch", cmd:"git clone https://github.com/zacfink/boring.notch.git", icon:{letter:"N", dot:"#4f7cff", bg1:"#1d1d24", bg2:"#111116", ink:"#fff", dark:true, dotX:77}},
-    {id:"glisse", repo:"glisse", name:"Glisse", ver:"source", desc:"Trackpad haptic feedback when Claude finishes a turn.", note:"Public fork · macOS", size:"macOS · Swift", url:"https://github.com/zacfink/glisse", cmd:"git clone https://github.com/zacfink/glisse.git", icon:{letter:"G", dot:"#8b5cf6", xOff:-6, dotX:77}},
-    {id:"nod", repo:"nod", name:"Nod", ver:"source", desc:"Answer Claude yes/no aloud through AirPods with a nod or shake — no voice needed.", note:"Public repo · macOS + AirPods", size:"macOS · Swift", url:"https://github.com/zacfink/nod", cmd:"git clone https://github.com/zacfink/nod.git", icon:{letter:"N", dot:"#f59e0b", xOff:-6, dotX:77}},
-    {id:"desk", repo:"screen-intelligence", name:"Screen Intelligence", ver:"source", desc:"Tell your Mac what to do in plain English. It reads the screen, clicks and types, and asks before anything risky.", note:"Public repo · app + CLI", size:"macOS · Python", url:"https://github.com/zacfink/screen-intelligence", cmd:"git clone https://github.com/zacfink/screen-intelligence.git", icon:{letter:"D", dot:"#06b6d4", xOff:-6, dotX:76}},
-    {id:"rt", name:"Roundtable", ver:"private", companion:"Mac + iPhone", private:true, desc:"Multi-model group chat with breakout tables, live source checks, debates, and Claude/Gemini/GPT side by side.", note:"In testing · public release coming soon", size:"macOS + iOS", icon:{letter:"R", multi:true, xOff:-8}},
-    {id:"scout", name:"Scout", ver:"private", companion:"Mac → iPhone", private:true, desc:"Phone companion for Claude on your Mac: remote control, Ghost drafts, and hot-mail alerts.", note:"In testing · requires Mac bridge", size:"macOS + iOS", icon:{letter:"S", dot:"#ffffff", bg1:"#8f8bff", mid:"#ff7ad9", bg2:"#ffb86b", ink:"#ffffff", xOff:-6}},
-    {id:"wall", name:"Wall", ver:"private", companion:"Mac → Apple TV", private:true, desc:"Living clock faces, pet creature, deadlines, and leave-for-class alerts on Apple TV.", note:"In testing · requires Mac feed", size:"macOS + tvOS", icon:{letter:"W", dot:"#0ea5e9", xOff:-6, dotX:81, dotR:5.8}},
-    {id:"wb", name:"Whiteboard", ver:"private", private:true, desc:"Floating, headerless white windows Claude draws live diagrams in. Draw back with the pink pen and Claude reads it.", note:"Local · CLI pop-up", size:"macOS · CLI", icon:{letter:"W", dot:"#ec4899", xOff:-6, dotX:81, dotR:5.8}},
-    {id:"ardesk", name:"AR Desk", ver:"private", companion:"Mac → iPhone", private:true, desc:"Pins floating screens to playing cards on your real desk. The Mac app picks what each card shows.", note:"In testing · needs an iPhone with ARKit", size:"macOS + iOS", icon:{letter:"A", dot:"#14b8a6", xOff:-6, dotX:77}},
-    {id:"dispatch", name:"Dispatch", ver:"private", private:true, desc:"One box for any question. A tiny on-device model picks who answers: a Mac tool, a private local model, or a bigger one in the cloud.", note:"Local · Apple Silicon", size:"macOS · Swift", icon:{letter:"D", dot:"#3a35ff", xOff:-6, dotX:76}},
-    {id:"cstatus", name:"Claude Status", ver:"private", private:true, desc:"A menu bar badge showing what Claude Code is doing right now, filling up as the steps go by.", note:"Local · menu bar", size:"macOS · Swift", icon:{letter:"C", dot:"#f97316", xOff:-6, dotX:76}},
-    {id:"playroom", name:"Playroom", ver:"private", private:true, desc:"Component sandbox that harvests UI pieces from every project onto shelves you can poke at.", note:"Local · CLI + web", size:"macOS · Web", icon:{letter:"P", dot:"#a855f7", xOff:-5, dotX:76}},
-    {id:"set", name:"Set", ver:"private", private:true, desc:"Two-deck DJ app played on the trackpad: hold a key and each finger becomes a fader, filter or pad.", note:"Local · Apple Silicon", size:"macOS · Swift", icon:{letter:"S", dot:"#ef4444", xOff:-5.5, dotX:74}},
-    {id:"themer", name:"Themer", ver:"private", private:true, desc:"A themed browser where tabs are blobs and search pulls in open tabs, Brain notes and quick answers.", note:"Local · Mac + iPhone", size:"macOS · Swift", icon:{letter:"T", dot:"#f59e0b", xOff:-5, dotX:76}},
-  ],
-  phone: [
-    {id:"brain-m", repo:"brain", name:"Brain for iPhone", ver:"v1.0.0", companion:"Mac + iPhone", desc:"Swipe strip, quick capture, nudges, and live tiles on your phone — works offline as a Home Screen app.", note:"Set up Brain on Mac, then Add to Home Screen", size:"iOS · PWA", url:"https://github.com/zacfink/brain/releases/latest", pair:"Install Brain on your Mac first, then open your repo's mobile page in Safari → Share → Add to Home Screen.", icon:{letter:"B", dot:"#2f855a", bg1:"#ffc363", bg2:"#f49b24", ink:"#1a1204", serif:true, xOff:-6.5, dotX:75}},
-    {id:"rt-m", name:"Roundtable Mobile", ver:"private", companion:"Needs Mac setup", private:true, desc:"Full multi-model rooms, breakout tables, and clickable source reader synced with your Mac.", note:"In testing · served over Tailscale", size:"iOS · Companion", icon:{letter:"R", multi:true, xOff:-8}},
-    {id:"scout-m", name:"Scout", ver:"private", companion:"Needs Mac setup", private:true, desc:"Native iPhone app: hold to talk to Claude on your Mac. Anything that sends or changes something waits for Do it, and Apple's on-device model answers when the Mac is off.", note:"In testing · talks to your Mac over Tailscale", size:"iOS · native app", icon:{letter:"S", dot:"#ffffff", bg1:"#8f8bff", mid:"#ff7ad9", bg2:"#ffb86b", ink:"#ffffff", xOff:-6}},
-    {id:"copilot", name:"Copilot", ver:"private", private:true, desc:"iPhone + CarPlay driving companion: For you, Next up and Drives, with far fewer taps.", note:"In testing · CarPlay", size:"iOS · CarPlay", icon:{letter:"C", dot:"#22c55e", xOff:-6, dotX:76}},
-  ]
-};
-
-const releases = {};
-let ghFallback = false;
-let plat = /iPhone|iPad|Android/i.test(navigator.userAgent) ? "phone" : "mac";
-
-function openInstall(a){
-  const rel = a.repo && releases[a.repo];
-  const dlUrl = safeUrl((rel && rel.assetUrl) || a.url);
-  const relHtmlUrl = safeUrl(rel && rel.htmlUrl);
-  const dlName = esc((rel && rel.assetName) || (a.ver === "source" ? "View on GitHub" : "Download latest release"));
-  const relTag = esc((rel && rel.tag) || a.ver);
-  const relAssetName = rel && rel.assetName ? esc(rel.assetName) : "";
-  const isDirectZip = Boolean((rel && rel.assetUrl) || (a.size && a.size.includes(".zip")));
-  $("#modal").innerHTML = `
-    <div class="mhd">
-      <div class="aicon">${iconSvg({...a.icon, id:"m-"+a.id})}</div>
-      <div><h3>${esc(a.name)}</h3><small>${relTag} · ${esc(a.size)}</small></div>
-      <button class="x" id="mx" aria-label="Close">✕</button>
-    </div>
-    <p style="margin:0;font-size:13px;color:var(--ink2)">${esc(a.desc)}</p>
-    <div class="steps">
-      ${dlUrl ? `<div class="step"><b>1. ${rel && rel.assetUrl ? "Direct download (easiest)" : "Get from GitHub"}</b>
-        ${relAssetName ? `Download <code>${relAssetName}</code> and open it.` : `Grab the latest release or source from GitHub.`}
-        <div style="margin-top:9px;display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn" href="${dlUrl}" target="_blank" rel="noopener">${dlName}</a>
-          ${relHtmlUrl && rel && rel.assetUrl ? `<a class="btn soft" href="${relHtmlUrl}" target="_blank" rel="noopener">Release notes</a>` : ""}
-        </div>
-        ${isDirectZip ? `<div style="margin-top:7px;font-size:11.5px;color:var(--mute)">First launch on macOS: if Gatekeeper warns, open System Settings → Privacy &amp; Security → Open Anyway.</div>` : ""}
-      </div>` : ""}
-      ${a.cmd ? `<div class="step"><b>Or via Terminal</b><div class="cmd"><code>${esc(a.cmd)}</code><button id="mcopy">Copy</button></div></div>` : ""}
-      ${a.pair ? `<div class="step"><b>Companion setup</b>${esc(a.pair)}</div>` : ""}
-    </div>`;
-  $("#mbg").classList.add("open");
-  $("#mx").onclick = () => $("#mbg").classList.remove("open");
-  const copyBtn = $("#mcopy");
-  if (copyBtn) copyBtn.onclick = () => { navigator.clipboard?.writeText(a.cmd); copyBtn.textContent = "Copied"; };
-}
-
-function render(){
-  $("#zmark").innerHTML = iconSvg({letter:"Z", dot:"#3a35ff", id:"zm", xOff:-6, dotX:74});
-  document.querySelectorAll("#seg button").forEach(b => b.classList.toggle("on", b.dataset.p === plat));
-  $("#sub").textContent = plat === "mac" ? "Mac apps + Mac-paired companions · live GitHub Releases" : "iPhone web apps & Mac companions";
-  const list = APPS[plat];
-  const feat = list[0], rel = feat.repo && releases[feat.repo];
-  const featTag = esc((rel && rel.tag) || feat.ver);
-  $("#hero").innerHTML = `<div class="hicon">${iconSvg({...feat.icon, id:"h-"+feat.id})}</div>
-    <div><div class="tag">${plat === "mac" ? "Featured · Open Source" : "Featured · iPhone PWA"}</div>
-      <h2>${esc(feat.name)} ${featTag}</h2><p>${esc(feat.desc)}</p></div>
-    <div class="act"><button class="btn white" id="hbtn">${rel && rel.assetUrl ? "Download " + esc(rel.tag) : "Get " + esc(feat.name)}</button></div>`;
-  $("#hbtn").onclick = () => openInstall(feat);
-  $("#sec-title").textContent = plat === "mac" ? "Mac Apps & Companions" : "iPhone Apps";
-  $("#sec-count").textContent = `${list.length} apps`;
-  $("#apps").innerHTML = list.map((a, i) => {
-    const r = a.repo && releases[a.repo];
-    const verRaw = (r && r.tag) || a.ver;
-    const isRel = String(verRaw).startsWith("v");
-    const btn = a.private
-      ? `<span class="btn muted">Soon</span>`
-      : `<button class="btn ${isRel ? "" : "soft"}" data-i="${i}">${isRel ? "Get" : "Source"}</button>`;
-    return `<div class="app">
-      <div class="aicon">${iconSvg({...a.icon, id:"a-"+a.id})}</div>
-      <div class="info">
-        <div class="row"><b>${esc(a.name)}</b><span class="ver ${isRel ? "live" : ""}">${esc(verRaw)}</span>${a.companion ? `<span class="pill-tag">${esc(a.companion)}</span>` : ""}</div>
-        <p>${esc(a.desc)}</p><small>${esc(a.note)}</small>
-      </div>
-      <div class="right">${btn}<small>${esc(a.size)}</small></div>
-    </div>`;
-  }).join("");
-  document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => openInstall(list[Number(b.dataset.i)]));
-  const st = $("#sync-status");
-  if (st) st.textContent = ghFallback ? " · live check unavailable, showing defaults" : "";
-}
-
-$("#seg").onclick = e => { const b = e.target.closest("button"); if (b) { plat = b.dataset.p; render(); } };
-$("#mbg").onclick = e => { if (e.target.id === "mbg") $("#mbg").classList.remove("open"); };
-document.addEventListener("keydown", e => { if (e.key === "Escape") $("#mbg").classList.remove("open"); });
-render();
-
-// Auto-fetch latest GitHub Releases for public release repos (cached in sessionStorage)
-["brain", "SupaBaseFolder"].forEach(repo => {
-  const key = "gh-rel:" + repo;
-  try {
-    const cached = sessionStorage.getItem(key);
-    if (cached) {
-      const parsed = JSON.parse(cached);
-      if (parsed && parsed.tag) { releases[repo] = parsed; render(); return; }
-    }
-  } catch {}
-  fetch(`https://api.github.com/repos/zacfink/${repo}/releases/latest`)
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(d => {
-      if (!d || !d.tag_name) return;
-      const asset = (d.assets || []).find(a => /\.(dmg|zip|pkg)$/i.test(a.name)) || (d.assets || [])[0];
-      const info = {tag: d.tag_name, htmlUrl: d.html_url, assetUrl: asset && asset.browser_download_url, assetName: asset && asset.name};
-      releases[repo] = info;
-      try { sessionStorage.setItem(key, JSON.stringify(info)); } catch {}
-      render();
-    }).catch(() => { ghFallback = true; render(); });
-});
-</script>  <script data-goatcounter="https://zacfinkelstein.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</script>
+<script>
+/* the words, live from Supabase: one row per part of the site. Read only: the key is the public one and the table only lets visitors read.
+   The last copy is kept in the browser so a return visit shows the new words straight away. If anything fails, the copy built into the page stays */
+const ROWS=['home','projects','setup','timeline','log','fun','contact','apps','apple'];
+const show=d=>{try{fill(document.body,d)}catch(x){console.warn('Kept the built-in copy:',x)}send('content',d)};
+let last='';try{last=localStorage.getItem('words')||'';if(last)show(JSON.parse(last))}catch{}
+fetch(`${DB.url}/rest/v1/site_content?id=in.(${ROWS})&select=id,data`,{cache:'no-store',headers:{apikey:DB.key,authorization:'Bearer '+DB.key}}).then(r=>r.ok?r.json():null).then(rows=>{
+  if(!Array.isArray(rows)||!rows.length)return;const d=Object.fromEntries(rows.map(r=>[r.id,r.data])),now=JSON.stringify(d);if(now===last)return;show(d);try{localStorage.setItem('words',now)}catch{}}).catch(()=>{});
+</script>
+<script data-goatcounter="https://zacfinkelstein.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

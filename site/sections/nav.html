@@ -1,0 +1,22 @@
+<style>
+.top div{max-width:1160px;margin:auto;padding:0 24px;height:54px;display:flex;align-items:center;gap:26px}
+.brand{font-weight:700;font-size:22px;letter-spacing:-.04em;color:var(--ink);margin-right:auto}
+.brand i{color:var(--accent);font-style:normal}
+.top a:not(.brand){color:var(--ink);font-size:15px}
+@media(max-width:820px){
+  .top div{gap:16px}
+  .top a:not(.brand){font-size:14px}
+}
+@media(max-width:380px){
+  .top div{gap:11px;padding:0 16px}
+  .top a:not(.brand){font-size:13px}
+}
+header.top>div{display:flex;align-items:center;gap:20px;max-width:920px;margin:0 auto;padding:10px 20px}
+header.top .brand{margin-right:auto}
+.pill.sm{padding:5px 14px;font-size:15px}
+header.top a:not(.brand){padding:10px 6px}
+header.top .pill.sm{background:none;color:var(--accent)!important;padding:10px 6px;font-size:inherit}
+header.top{display:block!important;position:sticky;top:0;z-index:9;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);background:color-mix(in srgb,var(--bg) 70%,transparent)!important}
+</style>
+
+<header class="top"><div><a class="brand" href="#top">Zac<i>.</i></a><a href="#raised" data-b="text:home.menu.work">Work</a><a href="#log" data-b="text:home.menu.log">Log</a><a class="pill sm" href="#contact" data-b="text:home.menu.contact">Say hi</a></div></header>

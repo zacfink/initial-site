@@ -1,0 +1,93 @@
+{
+ "heading": "More I've made.",
+ "items": [
+  {
+   "kind": "AI",
+   "icon": "assets/icons/brain.png",
+   "title": "Brain",
+   "text": "A markdown second brain, so my AI stops re-learning my life.",
+   "linkLabel": "Code",
+   "link": "https://github.com/zacfink/brain",
+   "note": "",
+   "image": "assets/brain-front-page.png",
+   "imageAlt": "Brain screenshot"
+  },
+  {
+   "kind": "AI",
+   "icon": "assets/icons/dispatch.png",
+   "title": "Dispatch",
+   "text": "One box for any question. A tiny model I trained picks who answers.",
+   "linkLabel": "Code",
+   "link": "",
+   "note": "Private",
+   "image": "",
+   "imageAlt": ""
+  },
+  {
+   "kind": "AI",
+   "icon": "assets/icons/rt.png",
+   "title": "Roundtable",
+   "text": "A group chat with AI models. I post once and Claude, Gemini, GPT and a few others each answer, argue when they disagree, and split into breakout tables on big questions.",
+   "linkLabel": "Code",
+   "link": "",
+   "note": "Private",
+   "image": "assets/roundtable-chat.png",
+   "imageAlt": "Roundtable screenshot"
+  },
+  {
+   "kind": "AI",
+   "icon": "assets/icons/wb.png",
+   "title": "Whiteboard",
+   "text": "White pop-up windows Claude draws in to explain things to me: diagrams I can click, arrows at things on my screen, and a pen so I can draw back.",
+   "linkLabel": "Code",
+   "link": "",
+   "note": "Private",
+   "image": "assets/whiteboard-board.png",
+   "imageAlt": "Whiteboard screenshot"
+  },
+  {
+   "kind": "Apps",
+   "icon": "assets/icons/ardesk.png",
+   "title": "AR Desk",
+   "text": "Pins floating screens from my Mac to playing cards on my real desk.",
+   "linkLabel": "Code",
+   "link": "",
+   "note": "Private",
+   "image": "assets/site/ar-desk.jpg",
+   "imageAlt": "AR Desk on an iPhone: a Mac screen floating above a playing card, 3D recreation"
+  },
+  {
+   "kind": "Apps",
+   "icon": "assets/icons/scout.png",
+   "title": "Scout",
+   "text": "My iPhone app for Claude. I hold to talk and a Claude running on my Mac answers. Anything that would send or change something waits until I tap Do it.",
+   "linkLabel": "Code",
+   "link": "",
+   "note": "Private",
+   "image": "assets/scout-app.png",
+   "imageAlt": "Scout screenshot"
+  },
+  {
+   "kind": "Web",
+   "icon": "",
+   "title": "qweb.dev",
+   "text": "I co-chair Queen's Web Dev with a team of seven. We rebuilt the site so execs can edit it without code.",
+   "linkLabel": "Visit qweb.dev",
+   "link": "https://www.qweb.dev",
+   "note": "",
+   "image": "assets/site/qweb.jpg",
+   "imageAlt": "The Queen's Web Development Club homepage"
+  },
+  {
+   "kind": "Web",
+   "icon": "assets/icons/supa.png",
+   "title": "SupaBaseFolder",
+   "text": "Turns my Supabase backends into spreadsheet and JSON files on my Mac. Save a file and the site updates, so an AI agent can run a backend just by editing files.",
+   "linkLabel": "Code",
+   "link": "https://github.com/zacfink/SupaBaseFolder",
+   "note": "",
+   "image": "assets/supabasefolder-table.png",
+   "imageAlt": "SupaBaseFolder screenshot"
+  }
+ ]
+}

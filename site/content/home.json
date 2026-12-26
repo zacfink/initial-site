@@ -1,0 +1,49 @@
+{
+ "menu": {
+  "work": "Work",
+  "log": "Log",
+  "contact": "Say hi"
+ },
+ "hero": {
+  "headline": "I build things that",
+  "headlineColoured": "don't exist yet.",
+  "text": "I'm Zac Finkelstein, from Toronto. Computing and cognitive science at Queen's, co-chair of QWeb, joining AMD in May 2027.",
+  "button": "Say hi",
+  "workLink": "See my work",
+  "resumeLabel": "Résumé",
+  "resume": "assets/resume.pdf"
+ },
+ "raised": {
+  "heading": "Meet the little guy.",
+  "lead": "It started blank and learned to stay alive. Now I'm testing whether upbringing changes it: attentive AI parents, busy ones or none.",
+  "caption": "A neural network learning to stay alive. This is one of its lives.",
+  "trainedButton": "Trained brain",
+  "randomButton": "Random moves",
+  "credit": "A recorded life from Raised, replayed step by step.",
+  "proofTitle": "Does it really learn?",
+  "chartTitle": "Health in 40 test lives",
+  "note": "I track markers of consciousness, without claiming it's conscious."
+ },
+ "nod": {
+  "heading": "Nod at it.",
+  "lead": "Nod answers my AI through AirPods. No hands, no talking. Try it with a tap.",
+  "question": "Want to see my Mac do something?",
+  "afterYes": "Good nod. Watch my Mac.",
+  "afterNo": "Fair. Shake received.",
+  "yes": "Yes",
+  "no": "No",
+  "linkLabel": "Code",
+  "link": "https://github.com/zacfink/nod"
+ },
+ "ask": {
+  "heading": "Just ask.",
+  "lead": "desk runs my Mac from plain English and checks that every click changed something.",
+  "command": "$ desk do \"Open Safari, search kingston weather\"",
+  "step1": "read screen   found search field",
+  "step2": "typed query   pressed return",
+  "done": "✓ done in 3 steps",
+  "button": "Run it",
+  "linkLabel": "Code",
+  "link": "https://github.com/zacfink/screen-intelligence"
+ }
+}
