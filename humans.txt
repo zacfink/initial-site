@@ -5,7 +5,7 @@ GitHub: zacfink
 Location: Toronto, Ontario, Canada
 
 /* SITE */
-Last update: 2026-11-07
+Last update: 2026-12-29
 Standards: HTML5, CSS3, JavaScript
 Content: Supabase
 Hosting: GitHub Pages
