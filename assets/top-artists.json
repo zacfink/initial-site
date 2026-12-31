@@ -27,16 +27,16 @@
           "url": "https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4"
         },
         {
-          "name": "J. Cole",
-          "genre": "",
-          "image": "https://i.scdn.co/image/ab6761610000f178c401ea77e86ee984b1ba9fc2",
-          "url": "https://open.spotify.com/artist/6l3HvQ5sa6mXTsMTB19rO5"
-        },
-        {
           "name": "Jimi Hendrix",
           "genre": "",
           "image": "https://i.scdn.co/image/ab6761610000f17890c8b988fa6e6b40e0d0bf81",
           "url": "https://open.spotify.com/artist/776Uo845nYHJpNaStv1Ds4"
+        },
+        {
+          "name": "J. Cole",
+          "genre": "",
+          "image": "https://i.scdn.co/image/ab6761610000f178c401ea77e86ee984b1ba9fc2",
+          "url": "https://open.spotify.com/artist/6l3HvQ5sa6mXTsMTB19rO5"
         },
         {
           "name": "EsDeeKid",
